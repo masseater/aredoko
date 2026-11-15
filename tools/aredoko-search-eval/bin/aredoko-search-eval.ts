@@ -3,10 +3,10 @@ import { Effect, Layer, Record, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 import { FetchHttpClient } from "effect/http";
 
-import { CONDITIONS, libraryAssets } from "./conditions.ts";
-import { evaluate } from "./evaluate.ts";
-import { readLibrary, readQueries } from "./fixtures.ts";
-import { printComparison, writeReport } from "./report.ts";
+import { CONDITIONS, libraryAssets } from "#/conditions.ts";
+import { evaluate } from "#/evaluate.ts";
+import { readLibrary, readQueries } from "#/fixtures.ts";
+import { printComparison, writeReport } from "#/report.ts";
 
 const evaluateAll = Effect.gen(function* evaluateAll() {
   const library = yield* readLibrary;

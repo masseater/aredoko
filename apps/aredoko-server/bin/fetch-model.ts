@@ -1,9 +1,8 @@
 import { runMain } from "@masseater.dev/node-main";
 import { Command, Flag } from "effect/cli";
 
+import { VERSION } from "#/app/rpc/handlers.ts";
 import { fetchModel } from "#/shared/embedding/index.ts";
-
-import { VERSION } from "./rpc/handlers.ts";
 
 const command = Command.make(
   "aredoko-fetch-model",
