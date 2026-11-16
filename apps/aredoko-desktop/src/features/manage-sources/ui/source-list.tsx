@@ -1,7 +1,7 @@
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { useFolderName, useSources } from "#/features/library/api/queries.ts";
+import { useFolderName, useSources } from "#/features/manage-sources/api/queries.ts";
 import { Loading } from "#/shared/ui/loading.tsx";
 import { Notice } from "#/shared/ui/notice.tsx";
 

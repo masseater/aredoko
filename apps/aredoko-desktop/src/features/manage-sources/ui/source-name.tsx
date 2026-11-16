@@ -2,7 +2,7 @@ import type { Source } from "@masseater.dev/aredoko-protocol";
 import { Option } from "effect";
 import type { ReactNode } from "react";
 
-import type { NamedFolder } from "#/features/library/api/queries.ts";
+import type { NamedFolder } from "#/features/manage-sources/api/queries.ts";
 import { Badge } from "#/shared/ui/badge.tsx";
 
 const KIND_LABELS: Readonly<Record<(typeof Source.Type)["kind"], string>> = {

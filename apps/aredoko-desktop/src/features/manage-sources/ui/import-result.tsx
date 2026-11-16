@@ -1,7 +1,7 @@
 import { CircleAlert, CircleCheck } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { useLastImport } from "#/features/library/api/queries.ts";
+import { useLastImport } from "#/features/manage-sources/api/queries.ts";
 import { Notice } from "#/shared/ui/notice.tsx";
 
 const NOTHING = "取り込めるアセットがありませんでした";
