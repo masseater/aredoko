@@ -18,12 +18,11 @@ import {
   pipe,
 } from "effect";
 
-import { guidOf, pathnameOf } from "./conditions.ts";
-import type { Condition, LibraryAsset, Placed } from "./conditions.ts";
-import type { Query } from "./fixtures.ts";
-import { imageOf } from "./images.ts";
-import { score } from "./metrics.ts";
-import { startServer } from "./server.ts";
+import { guidOf, pathnameOf, imageOf } from "#/entities/condition/index.ts";
+import type { Condition, LibraryAsset, Placed } from "#/entities/condition/index.ts";
+import type { Query } from "#/entities/fixture/index.ts";
+import { score } from "#/entities/score/index.ts";
+import { startServer } from "#/shared/api/index.ts";
 
 const PROJECT_ROOT = "/aredoko-eval";
 const UPLOAD_BATCH = 10;

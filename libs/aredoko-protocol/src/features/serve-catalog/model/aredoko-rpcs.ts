@@ -11,7 +11,7 @@ import {
   Source,
   SourceKind,
   Status,
-} from "./models.ts";
+} from "#/entities/catalog/index.ts";
 
 const MAX_RESULTS = 200;
 const FIRST_OFFSET = 0;

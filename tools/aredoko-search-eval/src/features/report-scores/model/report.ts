@@ -1,6 +1,6 @@
 import { Array, Console, Effect, FileSystem, Number, Option, Record, Schema, pipe } from "effect";
 
-import type { Scores } from "./metrics.ts";
+import type { Scores } from "#/entities/score/index.ts";
 
 const BASELINE_FILE = "fixtures/baseline.json";
 const REPORT_DIRECTORY = "report";
