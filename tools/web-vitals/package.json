@@ -1,9 +1,0 @@
-{
-  "name": "web-vitals",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "devDependencies": {
-    "@r_masseater/web-vitals-flow": "catalog:"
-  }
-}

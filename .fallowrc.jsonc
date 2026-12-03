@@ -1,8 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
   "production": true,
-  "entry": ["apps/server/src/app/fetch-model.ts"],
+  "entry": ["*/*/bin/*.ts", "**/*.test.html"],
+  "dynamicallyLoaded": ["**/*.d.*.ts"],
+  "ignoreExports": [{ "file": "**/generated/**", "exports": ["*"] }],
+  "overrides": [{ "files": ["**/generated/**"], "rules": { "unused-enum-members": "off" } }],
+  "ignoreDependencies": ["@effect/language-service", "fallow-similar-code", "oxlint-tsgolint"],
   "typeAware": { "enabled": true, "require": "complete" },
+  "ignoreExportsUsedInFile": true,
   "failOnParseError": true,
   "ignorePatterns": [".claude/**"],
   "audit": { "gate": "all" },
@@ -58,21 +63,13 @@
       ],
     },
   },
-  "boundaries": {
-    "zones": [
-      { "name": "apps", "autoDiscover": ["apps"] },
-      { "name": "libs", "patterns": ["libs/**"] },
-      { "name": "tools", "patterns": ["tools/**"], "autoDiscover": ["tools"] },
-      { "name": "infra", "patterns": ["infra/**"], "autoDiscover": ["infra"] },
-    ],
-    "rules": [
-      { "from": "apps", "allow": ["libs", "infra"] },
-      { "from": "libs", "allow": [] },
-      { "from": "tools", "allow": ["libs"] },
-      { "from": "infra", "allow": ["libs"] },
-    ],
+  "health": {
+    "ignore": ["**/generated/**"],
   },
-  "duplicates": { "threshold": 1, "ignore": ["**/generated/**"] },
+  "duplicates": {
+    "threshold": 1,
+    "ignore": ["**/generated/**", "**/routeTree.gen.ts"],
+  },
   "flags": {
     "sdkPatterns": [
       { "function": "getBooleanValue", "nameArg": 0, "provider": "OpenFeature" },
@@ -88,49 +85,76 @@
   },
   "framework": [
     {
+      "name": "buf",
+      "enablers": ["@bufbuild/buf"],
+      "configPatterns": ["**/buf.gen.yaml"],
+      "toolingDependencies": ["@bufbuild/buf"],
+    },
+    {
       "name": "tanstack-start-fsd",
       "enablers": ["@tanstack/react-start"],
       "entryPointRole": "runtime",
       "entryPoints": [
-        "src/app/{router,start,client,server}.{ts,tsx}",
+        "src/app/{,start/}{router,start,client,server}.{ts,tsx}",
         "src/app/server/index.{ts,tsx}",
-        "src/app/routes/**/*.{ts,tsx}",
+        "src/app/{,start/}routes/**/*.{ts,tsx}",
       ],
-      "alwaysUsed": ["src/app/routeTree.gen.ts"],
+      "alwaysUsed": ["src/app/{,start/}routeTree.gen.ts"],
     },
     {
-      "name": "alchemy",
+      // A plain Vite build of an app, loaded by its index.html.
+      "name": "vite-spa-fsd",
+      "enablers": ["vite-plus"],
+      "entryPointRole": "runtime",
+      "entryPoints": ["src/app/*/main.{ts,tsx}"],
+    },
+    {
+      "name": "remotion-fsd",
+      "enablers": ["@remotion/cli"],
+      "entryPointRole": "runtime",
+      "entryPoints": ["src/app/index.{ts,tsx}", "src/pages/*/*.{ts,tsx}"],
+    },
+    {
+      "name": "effect-ui-site",
+      "enablers": ["@effect/ui"],
+      "entryPointRole": "runtime",
+      "entryPoints": ["src/app/entry.{server,client}.ts"],
+    },
+    {
+      "name": "plover",
+      "enablers": ["@masseater.dev/plover"],
+      "entryPointRole": "runtime",
+      "entryPoints": ["src/**/*.server.ts"],
+      "alwaysUsed": ["src/app/generated/plover.ts", "src/app/styles.css"],
+    },
+    {
+      "name": "alchemy-stacks",
       "enablers": ["alchemy"],
-      "entryPoints": ["alchemy.run.ts", "*.worker.ts"],
+      "entryPoints": ["alchemy.*.ts"],
     },
     {
       "name": "vite-plus",
       "enablers": ["vite-plus"],
       "entryPoints": ["vite.config.ts"],
-      "toolingDependencies": [
-        "@ast-grep/cli",
-        "eslint-plugin-drizzle",
-        "eslint-plugin-no-comments",
-        "oxlint-plugin-eslint",
-      ],
+      "toolingDependencies": ["@ast-grep/cli", "eslint-plugin-no-comments", "publint"],
     },
     {
-      "name": "syncpack-ts",
-      "enablers": ["syncpack"],
-      "entryPoints": ["syncpack.config.ts"],
-    },
-    {
-      "name": "textlint",
-      "enablers": ["textlint"],
-      "configPatterns": [".textlintrc"],
+      "name": "vite-plus-adopt",
+      "enablers": ["@r_masseater/msch"],
       "toolingDependencies": [
+        "@commitlint/config-conventional",
         "@textlint-ja/textlint-rule-preset-ai-writing",
         "textlint-rule-preset-ja-technical-writing",
       ],
     },
     {
+      "name": "better-auth-cli",
+      "enablers": ["auth"],
+      "entryPoints": ["auth.config.ts"],
+    },
+    {
       "name": "oxlint-plugin-decision",
-      "enablers": ["@r_masseater/oxlint-plugin-decision"],
+      "enablers": ["@r_masseater/msch"],
       "entryPoints": ["decision-rules.ts"],
     },
     {
@@ -146,9 +170,10 @@
       "toolingDependencies": ["@tanstack/intent"],
     },
     {
-      "name": "steiger",
-      "enablers": ["steiger"],
-      "alwaysUsed": ["steiger.config.{ts,js,mjs}"],
+      "name": "tauri",
+      "enablers": ["@tauri-apps/cli"],
+      "configPatterns": ["src-tauri/tauri.conf.json"],
+      "toolingDependencies": ["@tauri-apps/cli"],
     },
   ],
   "rules": {

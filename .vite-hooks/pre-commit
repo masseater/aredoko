@@ -1,2 +1,0 @@
-vp staged
-vp run gitleaks --pre-commit --staged

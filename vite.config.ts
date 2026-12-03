@@ -1,253 +1,146 @@
-import baselineJs from "eslint-plugin-baseline-js";
+import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
+import { repositoryConfig } from "@r_masseater/msch/config";
+import { INSTRUMENTATION, decisionRules, requiredStack, tracedRules } from "@r_masseater/msch/lint";
+import { workspaceSettings } from "@r_masseater/msch/workspace-settings";
 import { defineConfig } from "vite-plus";
 
-import {
-  baselineJsRules,
-  decisionPluginName,
-  decisionRules,
-  effectRules,
-  eslintReactRules,
-  generated,
-  htmlReactRules,
-  reactHooksRules,
-  restrictedImports,
-  shadcnRules,
-  tanstackRules,
-  turnedOff,
-} from "./lint.config.ts";
-import { readonlyParameterRule } from "./readonly-parameters.config.ts";
+const workspace = await workspaceSettings({
+  root: import.meta.dirname,
+  ruleSets: { decision: decisionRules, traced: tracedRules },
+  dependencySets: { instrumentation: requiredStack[INSTRUMENTATION] ?? [] },
+});
+
+const repository = repositoryConfig({
+  workspace,
+  cargo: { inputs: await cargoInputs({ directory: import.meta.dirname }) },
+  overrides: [{ files: [...workspace.lint.deployEntries], rules: tracedRules }],
+});
 
 export default defineConfig({
-  test: { projects: ["apps/*", "libs/*", "tools/*", "infra/*"], passWithNoTests: true },
-  staged: {
-    "!(*.md)": "vp check --fix",
-    "*.md": ["markdownlint-cli2 --fix", "vp check --fix"],
-  },
-  fmt: {
-    ignorePatterns: generated,
-    sortImports: true,
-    sortTailwindcss: true,
-    sortPackageJson: true,
-  },
-  lint: {
-    ignorePatterns: generated,
-    plugins: [
-      "eslint",
-      "typescript",
-      "unicorn",
-      "oxc",
-      "import",
-      "react",
-      "react-perf",
-      "jsx-a11y",
-      "jsdoc",
-      "promise",
-      "node",
-      "effecttsgo",
-    ],
-    categories: {
-      correctness: "error",
-      suspicious: "error",
-      pedantic: "error",
-      perf: "error",
-      style: "error",
-      restriction: "error",
-      nursery: "error",
+  ...repository,
+  skills: {
+    "artouc/stop-describe-ui": {
+      commit: "251a859f6e40645030e1ae69fa4b501c851eac9c",
+      root: "skills",
+      skills: ["stop-describing-ui"],
     },
-    jsPlugins: [
-      { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
-      { name: "tanstack-query", specifier: "@tanstack/eslint-plugin-query" },
-      { name: "tanstack-router", specifier: "@tanstack/eslint-plugin-router" },
-      { name: "tanstack-start", specifier: "@r_masseater/oxlint-typed-rules/tanstack-start" },
-      { name: "drizzle", specifier: "eslint-plugin-drizzle" },
-      { name: "react-hooks-js", specifier: "eslint-plugin-react-hooks" },
-      { name: "@eslint-react", specifier: "@eslint-react/eslint-plugin" },
-      { name: "shadcn", specifier: "@shadcn/lint" },
-      { name: "no-comments", specifier: "eslint-plugin-no-comments" },
-      { name: "baseline-js", specifier: "eslint-plugin-baseline-js" },
-      { name: "@html-eslint/react", specifier: "@html-eslint/eslint-plugin-react" },
-      { name: decisionPluginName, specifier: "./decision-rules.ts" },
-      { name: "eslint-js", specifier: "oxlint-plugin-eslint" },
-    ],
-    rules: {
-      "vite-plus/prefer-vite-plus-imports": "error",
-      "no-comments/disallowComments": [
-        "error",
-        { allow: ["oxlint-disable", "eslint-disable", String.raw`\* @internal \*?$`] },
+    "better-auth/skills": {
+      commit: "20c9e88a5c007461a703f1c213572b073196113e",
+      skills: [
+        "better-auth-best-practices",
+        "better-auth-security-best-practices",
+        "email-and-password-best-practices",
       ],
-      ...tanstackRules,
-      "drizzle/enforce-delete-with-where": "error",
-      "drizzle/enforce-update-with-where": "error",
-      ...shadcnRules,
-      ...baselineJsRules,
-      ...baselineJs.configs.recommended().rules,
-      ...htmlReactRules,
-      ...reactHooksRules,
-      ...eslintReactRules,
-      ...effectRules,
-      "eslint/sort-imports": "off",
-      "eslint/sort-keys": "off",
-      "import/no-named-export": "off",
-      "import/prefer-default-export": "off",
-      "react/react-in-jsx-scope": "off",
-      "eslint/no-undef": "off",
-      "typescript/promise-function-async": "off",
-      "react/forbid-component-props": "off",
-      "oxc/no-rest-spread-properties": "off",
-      "node/no-top-level-await": "off",
-      "eslint/one-var": ["error", "never"],
-      "eslint/no-restricted-imports": ["error", restrictedImports],
-      "typescript/prefer-readonly-parameter-types": readonlyParameterRule,
-      "eslint/no-duplicate-imports": ["error", { allowSeparateTypeImports: true }],
-      "react/function-component-definition": [
-        "error",
-        { namedComponents: "arrow-function", unnamedComponents: "arrow-function" },
-      ],
-      "eslint/new-cap": [
-        "error",
-        {
-          capIsNewExceptions: ["App", "CloudflareApiLive", "Secret", "Stack"],
-          capIsNewExceptionPattern: String.raw`^(Config|Context|Data|Schema|AnalyticsEngine|ApiToken|D1|Logpush|R2|Ruleset|Rules|Website|Workers|Zone)\.`,
-        },
-      ],
-      "typescript/no-empty-interface": ["error", { allowSingleExtends: true }],
-      "typescript/no-empty-object-type": ["error", { allowInterfaces: "with-single-extends" }],
-      "react/jsx-filename-extension": ["error", { extensions: [".tsx"] }],
-      "react/only-export-components": ["error", { allowExportNames: ["Route"] }],
     },
-    overrides: [
-      {
-        files: ["**/*.config.ts", "**/alchemy.run.ts", "**/*.worker.ts", "decision-rules.ts"],
-        rules: { "import/no-default-export": "off" },
-      },
-      {
-        files: ["**/alchemy.*.ts"],
-        rules: {
-          "eslint-js/no-restricted-syntax": [
-            "error",
-            {
-              selector:
-                'CallExpression[callee.name="Stack"]:not([arguments.0.name="APP_NAME"]):not([arguments.0.type="TemplateLiteral"][arguments.0.quasis.0.value.raw=""][arguments.0.expressions.0.name="PREFIX"])',
-              message:
-                "スタック名には app-name.ts の APP_NAME か、PREFIX で始まるテンプレートリテラルを渡す",
-            },
-            {
-              selector:
-                'Program:not(:has(YieldExpression[delegate=true] > Identifier.argument[name="requireAppPrefix"]))',
-              message:
-                "スタックの最後で app-name.ts の requireAppPrefix を yield* して、リソース名の prefix を検査する",
-            },
-            {
-              selector:
-                'CallExpression[callee.name="Stack"] > .arguments:nth-child(3):not(:has(FunctionExpression > BlockStatement > ExpressionStatement:nth-last-child(2) > YieldExpression[delegate=true] > Identifier.argument[name="requireAppPrefix"]))',
-              message:
-                "スタックの最後で app-name.ts の requireAppPrefix を yield* して、リソース名の prefix を検査する",
-            },
-          ],
-        },
-      },
-      {
-        files: ["**/shared/ui/**", "libs/ui/src/**"],
-        rules: { "shadcn/no-restyle": "off", "react/jsx-props-no-spreading": "off" },
-      },
-      {
-        files: ["apps/server/src/app/**"],
-        rules: { "import/no-nodejs-modules": ["error", { allow: ["node:worker_threads"] }] },
-      },
-      {
-        files: ["**/*.test.ts"],
-        rules: turnedOff(decisionRules),
-      },
-    ],
-    settings: {
-      [decisionPluginName]: { model: "openrouter/typesafe/jev-1.14" },
+    "cloudflare/skills": {
+      commit: "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      root: "skills",
+      skills: ["cloudflare", "workers-best-practices"],
     },
-    options: {
-      typeAware: true,
-      typeCheck: true,
-      denyWarnings: true,
-      reportUnusedDisableDirectives: "error",
+    "Effect-TS/skills": {
+      commit: "155c50c911f9c99c294ef8a4461981c5bbe6453e",
+      root: "skills",
+      skills: ["effect-ts"],
+    },
+    "elysiajs/skills": {
+      commit: "1466d85aa4f2a0fec91f71311e65bbfa91aa7dc5",
+      skills: ["elysiajs"],
+    },
+    "feature-sliced/skills": {
+      commit: "5e95aaebb84541742686e56352b7569acf4306f1",
+      skills: ["feature-sliced-design"],
+    },
+    "masseater/skills": {
+      commit: "ec7a81eb2c1c955dad5512ed9b965eec502e56ea",
+      root: ["plugins/mstyle/skills", "plugins/mstyle-principles/skills"],
+      skills: "all",
+    },
+    "mkosir/typescript-style-guide": {
+      commit: "170074a0df9b07f4a4a78e3596ec1edf06a14da7",
+      root: "skills",
+      skills: ["typescript-discriminated-unions", "typescript-variables"],
+    },
+    "nanaism/yomiyasu": {
+      commit: "3979c750b5e1fe9892bd47bb354f0fb51d534ff2",
+      root: "skills",
+      skills: ["yomiyasu"],
+    },
+    "obra/superpowers": {
+      commit: "22f0b463e7a5e579904dd6211a520321035526f7",
+      root: "skills",
+      skills: ["systematic-debugging", "verification-before-completion"],
+    },
+    "philtzjp/skills": {
+      commit: "c564444ab816e9f1eb69f6625831ceb3a4bcadad",
+      root: ".agents/skills",
+      skills: [
+        "analytics",
+        "api-design",
+        "commit-and-git",
+        "conventions",
+        "cursor-hook-authoring",
+        "data-migration",
+        "db",
+        "e2e-testing",
+        "e2etest",
+        "errorpage",
+        "github",
+        "google-analytics",
+        "hono",
+        "issue-branch-pr-flow",
+        "japanese",
+        "japanese-writing",
+        "knowledge-elicitation",
+        "m4l-project",
+        "refresh-skills",
+        "skill-escalation",
+        "skill-selection",
+        "turborepo",
+        "typescript-monorepo",
+      ],
+    },
+    "remotion-dev/skills": {
+      commit: "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      root: "skills",
+      skills: [
+        "remotion-best-practices",
+        "remotion-captions",
+        "remotion-markup",
+        "remotion-multimedia",
+        "remotion-render",
+        "remotion-studio",
+      ],
+    },
+    "shadcn-ui/ui": {
+      commit: "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      root: "skills",
+      skills: ["shadcn"],
     },
   },
-  run: {
-    cache: true,
-    tasks: {
-      "markdown-lint": [
-        'markdownlint-cli2 "**/*.md"',
-        'textlint "**/*.md"',
-        `git -c core.quotePath=false ls-files -co --exclude-standard '*.md' | git -c core.quotePath=false -c core.excludesFile=.textlintignore check-ignore --no-index --stdin -nv | awk -F '\\t' '$1 == "::" { print $2 }' | tr '\\n' '\\0' | xargs -0 -r -n 1 -P 4 python3 "$(skills ls --json | jq -r '.[] | select(.name == "yomiyasu").path')/scripts/yomiyasu_lint.py" --strict`,
-      ],
-      renovate: "renovate-config-validator --strict",
-      fallow: [
-        "fallow --skip dupes --fail-on-issues --quiet --format compact",
-        "fallow dead-code --no-production --fail-on-issues --quiet --format compact",
-        "fallow dead-code --no-production --quiet --format json | jq -e '[.prop_drilling_chains, .thin_wrappers, .duplicate_prop_shapes] | all(length == 0)' > /dev/null",
-        "fallow dupes --fail-on-issues --quiet --format compact",
-        "fallow security --fail-on-issues --quiet",
-      ],
-      "actions-lint": {
-        command:
-          'uvx --from actionlint-py@1.7.12.25 actionlint && uvx zizmor@1.32.0 $(test -n "$CLAUDE_CODE_REMOTE" && echo --no-online-audits) .github && ast-grep scan --rule .github/rules/no-full-history-checkout.yml .github/workflows',
-        cache: {
-          env: ["CLAUDE_CODE_REMOTE"],
-          untrackedEnv: [
-            "GH_TOKEN",
-            "HTTPS_PROXY",
-            "https_proxy",
-            "NO_PROXY",
-            "no_proxy",
-            "SSL_CERT_FILE",
-          ],
-        },
-      },
-      verify: {
-        command: "vp check --deny-warnings",
-        cache: {
-          env: ["OPENROUTER_API_KEY"],
-          untrackedEnv: [
-            "CLAUDECODE",
-            "CLAUDE_CODE_REMOTE",
-            "HTTPS_PROXY",
-            "https_proxy",
-            "NO_PROXY",
-            "no_proxy",
-            "SSL_CERT_FILE",
-            "NODE_EXTRA_CA_CERTS",
-          ],
-        },
-        dependsOn: [
-          "test",
-          "syncpack",
-          "markdown-lint",
-          "renovate",
-          "actions-lint",
-          "steiger",
-          "codegen-check-all",
-          "cs-check-all",
-          "fallow",
-          "audit",
-          "rustfmt",
-          "clippy",
-        ],
-      },
-      test: "vp test run",
-      rustfmt: "cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --check",
-      clippy:
-        "cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml --all-targets --locked",
-      syncpack: "syncpack lint",
-      steiger: 'for src in apps/*/src; do steiger "$src" || exit 1; done',
-      "codegen-check-all": "vp run -r codegen:check",
-      "cs-check-all": "vp run -r cs:check",
-      audit: {
-        command:
-          'before="$(cksum pnpm-workspace.yaml)"; vp pm audit --fix || exit; if [ "$before" != "$(cksum pnpm-workspace.yaml)" ]; then echo "vp pm audit --fix rewrote pnpm-workspace.yaml. Run vp install and commit the diff." >&2; exit 1; fi',
-        cache: false,
-      },
-      gitleaks: {
-        command:
-          'go run github.com/zricethezav/gitleaks/v8@v8.30.1 git --redact --no-banner --log-opts="$(git rev-parse -q --verify "$GITLEAKS_BASE" || echo origin/main)..HEAD"',
-        cache: false,
+  tools: {
+    "open-telemetry/opentelemetry-collector-releases": {
+      version: "0.166.0",
+      bin: ["otelcol"],
+      assets: {
+        "darwin-arm64": "otelcol_{version}_darwin_arm64.tar.gz",
+        "darwin-x64": "otelcol_{version}_darwin_amd64.tar.gz",
+        "linux-arm64": "otelcol_{version}_linux_arm64.tar.gz",
+        "linux-x64": "otelcol_{version}_linux_amd64.tar.gz",
+        "win32-x64": "otelcol_{version}_windows_amd64.tar.gz",
       },
     },
+    "open-telemetry/weaver": {
+      version: "0.28.0",
+      assets: {
+        "darwin-arm64": "weaver-aarch64-apple-darwin.tar.xz",
+        "darwin-x64": "weaver-x86_64-apple-darwin.tar.xz",
+        "linux-arm64": "weaver-aarch64-unknown-linux-gnu.tar.xz",
+        "linux-x64": "weaver-x86_64-unknown-linux-gnu.tar.xz",
+        "win32-x64": "weaver-x86_64-pc-windows-msvc.zip",
+      },
+    },
+  },
+  msch: {
+    workspaceAgentsMd: true,
   },
 });

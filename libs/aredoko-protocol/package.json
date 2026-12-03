@@ -1,0 +1,22 @@
+{
+  "name": "aredoko-protocol",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Effect Schema types shared by the parts of aredoko; the C# and Rust types are generated from them.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/app/index.ts"
+  },
+  "dependencies": {
+    "@r_masseater/masseater-utils": "catalog:",
+    "effect": "catalog:stack",
+    "quicktype-core": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}

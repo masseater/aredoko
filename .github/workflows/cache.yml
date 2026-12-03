@@ -1,0 +1,65 @@
+name: cache
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
+  VP_REMOTE_CACHE: read-write
+
+jobs:
+  cache:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: cache-${{ github.ref }}
+    env:
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://127.0.0.1:4318
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          session-path: "true"
+          rust-cache: "false"
+          sccache: "true"
+          telemetry: "true"
+      - uses: masseater/ecosystems/.github/shared-actions/verify@e4489d044394d552044bea8304cf4b497ab68b82
+        with:
+          github-token: ${{ github.token }}
+          task: verify
+          full-history: "true"
+          share: "false"
+      - if: always()
+        uses: $/.github/actions/telemetry-files
+
+  ci-telemetry:
+    needs: [cache, caches]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@e4489d044394d552044bea8304cf4b497ab68b82
+        with:
+          github-token: ${{ github.token }}
+
+  caches:
+    needs: [cache]
+    if: always() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      actions: write
+      contents: read
+    uses: masseater/ecosystems/.github/workflows/maintain-caches.yml@e4489d044394d552044bea8304cf4b497ab68b82
+    secrets:
+      TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
