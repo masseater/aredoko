@@ -1,7 +1,12 @@
-import { tauriAppConfig, tauriAppTasks, tauriCargoTest } from "@masseater.dev/tauri-app/vite";
+import {
+  bundleCollect,
+  tauriAppConfig,
+  tauriAppTasks,
+  tauriCargoTest,
+} from "@r_masseater/masseater-utils/desktop-shell/vite";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { Option } from "effect";
-import { lapse } from "lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 const app = tauriAppConfig({ devPort: 1420, viewport: Option.none() });
@@ -12,6 +17,13 @@ const crate = {
 };
 
 export default defineConfig({
+  msch: {
+    dependencies: {
+      "Browsers are auto-instrumented only by the official OpenTelemetry Browser SDK": {
+        use: ["instrumentation"],
+      },
+    },
+  },
   ...mergeConfig(app, {
     plugins: [lapse()],
     test: { server: { deps: { inline: ["@effect/vitest"] } } },
@@ -27,7 +39,7 @@ export default defineConfig({
         cache: false,
       },
       "release:windows": {
-        command: "bundle-collect nsis",
+        command: bundleCollect(["nsis"]),
         dependsOn: ["installer"],
         cache: false,
       },

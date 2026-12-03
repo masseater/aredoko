@@ -1,4 +1,4 @@
-import { pathPartsOf } from "@masseater.dev/aredoko-protocol";
+import { pathPartsOf } from "aredoko-protocol";
 import { Array, Effect, FileSystem, Path, Schema, String, pipe } from "effect";
 import { Hex } from "effect/encoding";
 import { SqlClient } from "effect/sql";

@@ -1,4 +1,4 @@
-import type { PackageKind } from "@masseater.dev/aredoko-protocol";
+import type { PackageKind } from "aredoko-protocol";
 import { Effect } from "effect";
 import { SqlClient } from "effect/sql";
 

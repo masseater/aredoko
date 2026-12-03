@@ -10,11 +10,11 @@
 
 aredoko は、検索を受け持つ管理アプリと、Unity のエディタ拡張の 2 つでできている。
 
-1. [Releases](https://github.com/masseater/masseater.dev/releases?q=aredoko) の `aredoko_x.y.z_x64-setup.exe` を実行する。管理アプリは起動するとタスクトレイに常駐する。
+1. [Releases](https://github.com/masseater/aredoko/releases) の `aredoko_x.y.z_x64-setup.exe` を実行する。管理アプリは起動するとタスクトレイに常駐する。
 2. Unity の Window → Package Manager を開き、左上の「+」の「Add package from git URL...」に次の URL を入れる。
 
 ```text
-https://github.com/masseater/masseater.dev.git?path=apps/aredoko-unity/Packages/dev.masseater.aredoko
+https://github.com/masseater/aredoko.git?path=apps/aredoko-unity/Packages/dev.masseater.aredoko
 ```
 
 ## 使い方

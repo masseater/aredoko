@@ -1,4 +1,4 @@
-import { fileNameOf } from "@masseater.dev/aredoko-protocol";
+import { fileNameOf } from "aredoko-protocol";
 import { Array, Effect, HashMap, Option, String, pipe } from "effect";
 import type { Scope } from "effect";
 import { LoadingManager } from "three";

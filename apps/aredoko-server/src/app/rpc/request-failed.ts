@@ -1,4 +1,4 @@
-import { RequestFailed, failed } from "@masseater.dev/local-server";
+import { RequestFailed, failed } from "@r_masseater/masseater-utils/local-server";
 import { Array, Effect, pipe } from "effect";
 
 export const firstOr =

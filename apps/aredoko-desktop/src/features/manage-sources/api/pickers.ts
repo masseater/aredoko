@@ -1,5 +1,5 @@
-import { ARCHIVE_EXTENSIONS, LOOSE_EXTENSIONS } from "@masseater.dev/aredoko-protocol";
 import { open } from "@tauri-apps/plugin-dialog";
+import { ARCHIVE_EXTENSIONS, LOOSE_EXTENSIONS } from "aredoko-protocol";
 import { Array, Effect, Option, Record, pipe } from "effect";
 
 const FILTER = {

@@ -1,6 +1,6 @@
-import type { Status } from "@masseater.dev/aredoko-protocol";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UseQueryResult } from "@tanstack/react-query";
+import type { Status } from "aredoko-protocol";
 
 import { getStatus } from "./aredoko.ts";
 

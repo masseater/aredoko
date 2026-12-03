@@ -1,4 +1,4 @@
-import type { BoothItem } from "@masseater.dev/aredoko-protocol";
+import type { BoothItem } from "aredoko-protocol";
 import { Array, Effect, Schema, pipe } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 

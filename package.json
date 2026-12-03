@@ -1,0 +1,40 @@
+{
+  "name": "aredoko-repository",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Repository of yakusu, a desktop app that translates text with PLaMo 3 Translate on the user's own PC.",
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "masseater",
+    "url": "https://github.com/masseater"
+  },
+  "type": "module",
+  "scripts": {
+    "prepare": "vp config && effect-tsgo patch --typescript --oxlint --tsrs && msch --prepare"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "catalog:stack",
+    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/msch": "catalog:",
+    "@tanstack/intent": "catalog:",
+    "@types/node": "catalog:",
+    "effect": "catalog:stack",
+    "fallow": "catalog:stack",
+    "fallow-similar-code": "catalog:stack",
+    "fallow-type-aware": "catalog:stack",
+    "oxlint-tsgolint": "catalog:",
+    "tsrs": "catalog:stack",
+    "typescript": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.24.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": "v26.13.1"
+  }
+}

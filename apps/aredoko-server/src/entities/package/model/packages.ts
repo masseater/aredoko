@@ -1,5 +1,5 @@
-import { BoothItem, PackageKind, Summary } from "@masseater.dev/aredoko-protocol";
-import type { Package } from "@masseater.dev/aredoko-protocol";
+import { BoothItem, PackageKind, Summary } from "aredoko-protocol";
+import type { Package } from "aredoko-protocol";
 import { Array, Effect, Option, Record, Schema, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 

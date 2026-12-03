@@ -1,4 +1,4 @@
-import { AredokoClient, SERVER_FLAGS } from "@masseater.dev/aredoko-protocol";
+import { AredokoClient, SERVER_FLAGS } from "aredoko-protocol";
 import { Duration, Effect, Schedule } from "effect";
 import { ChildProcess } from "effect/process";
 

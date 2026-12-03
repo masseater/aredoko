@@ -4,7 +4,7 @@ import {
   ServerUrl,
   aredokoClientLayer,
   awaitEndpoint,
-} from "@masseater.dev/aredoko-protocol";
+} from "aredoko-protocol";
 import {
   Array,
   Duration,

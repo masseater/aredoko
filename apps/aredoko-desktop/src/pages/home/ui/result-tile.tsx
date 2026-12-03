@@ -1,5 +1,5 @@
-import type { SearchResult } from "@masseater.dev/aredoko-protocol";
-import { fileNameOf } from "@masseater.dev/aredoko-protocol";
+import type { SearchResult } from "aredoko-protocol";
+import { fileNameOf } from "aredoko-protocol";
 import { Option } from "effect";
 import { useCallback } from "react";
 import type { ReactNode } from "react";

@@ -1,4 +1,4 @@
-import { Button } from "@masseater.dev/ui/button";
+import { Button } from "@r_masseater/masseater-utils/ui/button";
 import { FilePlus } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 

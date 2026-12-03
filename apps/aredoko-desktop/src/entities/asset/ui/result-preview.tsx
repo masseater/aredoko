@@ -1,4 +1,4 @@
-import type { SearchResult } from "@masseater.dev/aredoko-protocol";
+import type { SearchResult } from "aredoko-protocol";
 import { FileQuestion } from "lucide-react";
 import type { ReactNode } from "react";
 

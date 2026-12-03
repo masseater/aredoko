@@ -1,5 +1,5 @@
-import type { AssetKind } from "@masseater.dev/aredoko-protocol";
-import { Button } from "@masseater.dev/ui/button";
+import { Button } from "@r_masseater/masseater-utils/ui/button";
+import type { AssetKind } from "aredoko-protocol";
 import { Array } from "effect";
 import { useCallback } from "react";
 import type { ReactNode } from "react";

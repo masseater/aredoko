@@ -1,4 +1,4 @@
-import { pathPartsOf } from "@masseater.dev/aredoko-protocol";
+import { pathPartsOf } from "aredoko-protocol";
 import { Array, String, pipe } from "effect";
 
 import { hasExtension } from "./file-name.ts";

@@ -1,4 +1,4 @@
-import { pathPartsOf } from "@masseater.dev/aredoko-protocol";
+import { pathPartsOf } from "aredoko-protocol";
 import { Array, Effect, Number, Option, Order, Path, Record, pipe } from "effect";
 
 import { isLoose } from "#/entities/package/index.ts";

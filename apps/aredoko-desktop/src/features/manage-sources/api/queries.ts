@@ -1,6 +1,6 @@
-import type { Source } from "@masseater.dev/aredoko-protocol";
 import { queryOptions, useMutation, useMutationState, useQuery } from "@tanstack/react-query";
 import type { UseMutationResult, UseQueryResult } from "@tanstack/react-query";
+import type { Source } from "aredoko-protocol";
 import { Array, Option, pipe } from "effect";
 
 import { NO_IMPORT, lastImportOf } from "#/features/manage-sources/model/last-import.ts";

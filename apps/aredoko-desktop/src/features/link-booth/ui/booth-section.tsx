@@ -1,4 +1,4 @@
-import type { Package } from "@masseater.dev/aredoko-protocol";
+import type { Package } from "aredoko-protocol";
 import type { ReactNode } from "react";
 
 import { BoothBody } from "./booth-body.tsx";

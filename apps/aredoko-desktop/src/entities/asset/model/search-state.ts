@@ -1,5 +1,5 @@
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
-import type { AssetKind, SearchResult } from "@masseater.dev/aredoko-protocol";
+import type { AssetKind, SearchResult } from "aredoko-protocol";
 import { Array, Option, pipe } from "effect";
 import { Atom } from "effect/reactivity";
 

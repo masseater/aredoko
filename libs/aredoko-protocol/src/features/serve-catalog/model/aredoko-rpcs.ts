@@ -1,4 +1,4 @@
-import { RequestFailed } from "@masseater.dev/local-server";
+import { RequestFailed } from "@r_masseater/masseater-utils/local-server";
 import { Schema } from "effect";
 import { Rpc, RpcGroup } from "effect/rpc";
 

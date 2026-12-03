@@ -1,4 +1,4 @@
-import { RequestFailed } from "@masseater.dev/local-server";
+import { RequestFailed } from "@r_masseater/masseater-utils/local-server";
 import { Array, Effect, Exit, Option, Predicate, Schema, pipe } from "effect";
 import { RpcSerialization } from "effect/rpc";
 import { expect, test } from "vite-plus/test";

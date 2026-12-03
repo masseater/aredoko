@@ -1,4 +1,4 @@
-import type { SearchResult } from "@masseater.dev/aredoko-protocol";
+import type { SearchResult } from "aredoko-protocol";
 import { Option, pipe } from "effect";
 
 import { usePackage } from "#/entities/asset/index.ts";

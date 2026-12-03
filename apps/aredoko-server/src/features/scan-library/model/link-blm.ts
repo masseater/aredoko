@@ -1,4 +1,4 @@
-import type { BoothItem } from "@masseater.dev/aredoko-protocol";
+import type { BoothItem } from "aredoko-protocol";
 import type { Cause } from "effect";
 import { Array, Effect, HashMap, HashSet, Option, Path, Ref, Schema, String, pipe } from "effect";
 import { SqlClient } from "effect/sql";

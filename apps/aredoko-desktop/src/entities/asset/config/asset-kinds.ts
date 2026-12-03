@@ -1,4 +1,4 @@
-import type { AssetKind } from "@masseater.dev/aredoko-protocol";
+import type { AssetKind } from "aredoko-protocol";
 
 export const KIND_LABELS: Readonly<Record<typeof AssetKind.Type, string>> = {
   texture: "テクスチャ",

@@ -1,4 +1,4 @@
-import type { Summary } from "@masseater.dev/aredoko-protocol";
+import type { Summary } from "aredoko-protocol";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 

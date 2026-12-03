@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_ENABLE_FUNCTION_HOOKS": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "deny": ["Bash(pnpm *)", "Bash(pnpx *)", "Bash(pn *)", "Bash(pnx *)"]
+  },
+  "enabledMcpjsonServers": ["fallow"],
+  "extraKnownMarketplaces": {
+    "masseater-dev": {
+      "source": {
+        "source": "github",
+        "repo": "masseater/masseater.dev"
+      }
+    },
+    "masseater": {
+      "source": {
+        "source": "github",
+        "repo": "masseater/skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "cc-jev-teacher@masseater": true,
+    "kogane@masseater-dev": true,
+    "watashi@masseater-dev": true,
+    "repo-gates@masseater": true,
+    "principle-md@masseater": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh",
+            "timeout": 600,
+            "statusMessage": "依存関係をインストール中"
+          }
+        ]
+      }
+    ]
+  }
+}

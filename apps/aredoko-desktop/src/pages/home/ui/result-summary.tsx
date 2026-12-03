@@ -1,5 +1,5 @@
-import type { SearchResult } from "@masseater.dev/aredoko-protocol";
-import { fileNameOf } from "@masseater.dev/aredoko-protocol";
+import type { SearchResult } from "aredoko-protocol";
+import { fileNameOf } from "aredoko-protocol";
 import type { ReactNode } from "react";
 
 import { originOf, ResultPreview } from "#/entities/asset/index.ts";

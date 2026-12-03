@@ -1,5 +1,5 @@
-import type { SearchResult } from "@masseater.dev/aredoko-protocol";
-import { cn } from "@masseater.dev/ui/cn";
+import { cn } from "@r_masseater/masseater-utils/ui/cn";
+import type { SearchResult } from "aredoko-protocol";
 import type { ReactNode } from "react";
 
 import { ResultPreview } from "#/entities/asset/index.ts";

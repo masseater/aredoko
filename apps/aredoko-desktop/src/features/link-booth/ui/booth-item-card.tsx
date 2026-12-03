@@ -1,4 +1,4 @@
-import type { BoothItem } from "@masseater.dev/aredoko-protocol";
+import type { BoothItem } from "aredoko-protocol";
 import type { ReactNode } from "react";
 
 import { OpenerButton } from "#/shared/ui/opener-button.tsx";

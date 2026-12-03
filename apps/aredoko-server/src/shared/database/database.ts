@@ -1,4 +1,4 @@
-import { sqliteLayer } from "@masseater.dev/local-server/node";
+import { sqliteLayer } from "@r_masseater/masseater-utils/local-server/node";
 import { Effect, Layer } from "effect";
 import { getLoadablePath } from "sqlite-vec";
 

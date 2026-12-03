@@ -1,4 +1,4 @@
-import type { SearchResult } from "@masseater.dev/aredoko-protocol";
+import type { SearchResult } from "aredoko-protocol";
 
 import { KIND_LABELS } from "#/entities/asset/config/asset-kinds.ts";
 

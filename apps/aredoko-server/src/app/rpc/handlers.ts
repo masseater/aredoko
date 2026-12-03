@@ -1,5 +1,5 @@
-import { AredokoRpcs, RequestFailed } from "@masseater.dev/aredoko-protocol";
-import { failed } from "@masseater.dev/local-server";
+import { failed } from "@r_masseater/masseater-utils/local-server";
+import { AredokoRpcs, RequestFailed } from "aredoko-protocol";
 import { Effect, Option, pipe } from "effect";
 
 import { ensureLibraryFolder, intake, rememberAssetStore } from "#/features/import-assets/index.ts";

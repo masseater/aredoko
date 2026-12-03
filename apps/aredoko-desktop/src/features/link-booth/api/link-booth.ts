@@ -1,6 +1,6 @@
-import type { Package } from "@masseater.dev/aredoko-protocol";
 import { useMutation } from "@tanstack/react-query";
 import type { UseMutationResult } from "@tanstack/react-query";
+import type { Package } from "aredoko-protocol";
 
 import { linkBooth, useRefreshLibrary } from "#/shared/api/index.ts";
 

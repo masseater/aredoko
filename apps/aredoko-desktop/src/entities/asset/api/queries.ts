@@ -1,4 +1,3 @@
-import type { AssetKind, Package, SearchResult } from "@masseater.dev/aredoko-protocol";
 import {
   infiniteQueryOptions,
   queryOptions,
@@ -6,6 +5,7 @@ import {
   useQuery,
 } from "@tanstack/react-query";
 import type { UseInfiniteQueryResult, UseQueryResult, InfiniteData } from "@tanstack/react-query";
+import type { AssetKind, Package, SearchResult } from "aredoko-protocol";
 import { Array, Effect, Number, Option, String, pipe } from "effect";
 import { useCallback } from "react";
 

@@ -1,11 +1,13 @@
 import { layerGlobal } from "@effect/opentelemetry/OtelTracer";
+import { convertFileSrc } from "@tauri-apps/api/core";
+import { appLocalDataDir, join } from "@tauri-apps/api/path";
 import {
   AredokoClient,
   ENDPOINT_FILE,
   ServerUrl,
   aredokoClientLayer,
   awaitEndpoint,
-} from "@masseater.dev/aredoko-protocol";
+} from "aredoko-protocol";
 import type {
   AssetKind,
   Package,
@@ -13,9 +15,7 @@ import type {
   Source,
   SourceKind,
   Status,
-} from "@masseater.dev/aredoko-protocol";
-import { convertFileSrc } from "@tauri-apps/api/core";
-import { appLocalDataDir, join } from "@tauri-apps/api/path";
+} from "aredoko-protocol";
 import { Array, Duration, Effect, Layer, ManagedRuntime, Option, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 

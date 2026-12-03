@@ -9,7 +9,7 @@ import {
   TOKEN_PARAMETER,
   aredokoClientLayer,
   awaitEndpoint,
-} from "@masseater.dev/aredoko-protocol";
+} from "aredoko-protocol";
 import { Effect, FileSystem, Layer, Option, Path, Schema, String, pipe } from "effect";
 
 import { Settings } from "#/shared/settings/index.ts";

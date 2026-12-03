@@ -12,7 +12,7 @@ name = "aredoko_desktop"
 tauri-build = { version = "=2.7.6", features = [] }
 
 [dependencies]
-desktop-shell = { path = "../../../libs/desktop-shell" }
+desktop-shell = { path = "../../../node_modules/.pnpm-config/@r_masseater/masseater-utils/native/desktop-shell" }
 dunce = "=1.0.5"
 tauri = { version = "=2.12.7", features = ["protocol-asset", "tray-icon"] }
 tauri-plugin-autostart = "=2.7.0"

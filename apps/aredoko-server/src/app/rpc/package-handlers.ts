@@ -1,6 +1,6 @@
-import { RequestFailed } from "@masseater.dev/aredoko-protocol";
-import type { ProjectAsset } from "@masseater.dev/aredoko-protocol";
-import { failed } from "@masseater.dev/local-server";
+import { failed } from "@r_masseater/masseater-utils/local-server";
+import { RequestFailed } from "aredoko-protocol";
+import type { ProjectAsset } from "aredoko-protocol";
 import { Array, Effect, Option, Path, pipe } from "effect";
 
 import { fetchItem } from "#/entities/booth/index.ts";

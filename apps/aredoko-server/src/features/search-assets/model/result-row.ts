@@ -1,5 +1,5 @@
-import { AssetKind, PackageKind } from "@masseater.dev/aredoko-protocol";
-import type { SearchResult } from "@masseater.dev/aredoko-protocol";
+import { AssetKind, PackageKind } from "aredoko-protocol";
+import type { SearchResult } from "aredoko-protocol";
 import { Array, Effect, HashMap, Option, Schema, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 

@@ -1,4 +1,4 @@
-import { badgeOf } from "@masseater.dev/ui/badge";
+import { badgeOf } from "@r_masseater/masseater-utils/ui/badge";
 
 export const Badge = badgeOf({
   base: "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3",

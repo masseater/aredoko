@@ -8,8 +8,8 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@masseater.dev/aredoko-protocol": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
+    "aredoko-protocol": "workspace:*",
     "effect": "catalog:stack"
   },
   "devDependencies": {

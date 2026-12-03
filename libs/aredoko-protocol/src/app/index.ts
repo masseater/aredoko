@@ -6,7 +6,7 @@ export {
   ServerUrl,
   TOKEN_PARAMETER,
   awaitEndpoint,
-} from "@masseater.dev/local-server";
+} from "@r_masseater/masseater-utils/local-server";
 export { AredokoRpcs } from "#/features/serve-catalog/index.ts";
 export { ARCHIVE_EXTENSIONS, LOOSE_EXTENSIONS } from "#/entities/catalog/index.ts";
 export { AredokoClient, aredokoClientLayer } from "#/features/serve-catalog/index.ts";

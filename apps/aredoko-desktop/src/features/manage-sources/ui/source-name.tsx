@@ -1,4 +1,4 @@
-import type { Source } from "@masseater.dev/aredoko-protocol";
+import type { Source } from "aredoko-protocol";
 import { Option } from "effect";
 import type { ReactNode } from "react";
 

@@ -1,4 +1,4 @@
-import type { Source } from "@masseater.dev/aredoko-protocol";
+import type { Source } from "aredoko-protocol";
 import { Array, Effect, Option, Schema, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
