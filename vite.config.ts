@@ -14,6 +14,7 @@ const repository = repositoryConfig({
   workspace,
   cargo: { inputs: await cargoInputs({ directory: import.meta.dirname }) },
   overrides: [{ files: [...workspace.lint.deployEntries], rules: tracedRules }],
+  run: { remoteCache: "https://task-cache.masseater.dev/projects/aredoko" },
 });
 
 export default defineConfig({
