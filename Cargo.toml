@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = ["apps/aredoko-desktop/src-tauri"]
-exclude = ["patches/crates/proc-macro-crate", "patches/crates/tauri-macros"]
+exclude = ["patches/crates/tauri-macros"]
 
 [workspace.package]
 version = "0.0.0"
@@ -41,5 +41,4 @@ debug = true
 strip = "none"
 
 [patch.crates-io]
-proc-macro-crate = { path = "patches/crates/proc-macro-crate" } # exit: crate:tauri requires tao@>=0.38
 tauri-macros = { path = "patches/crates/tauri-macros" } # exit: crate:tauri-macros@>2.8.0

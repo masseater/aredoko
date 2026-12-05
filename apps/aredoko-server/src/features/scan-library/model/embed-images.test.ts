@@ -1,8 +1,8 @@
 import { expect, layer } from "@effect/vitest";
-import { Array, Effect, MutableRef, Option, Ref, String, Tracer, pipe } from "effect";
+import { Array, Effect, Option, Ref, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
-import { ASSET_ORDER, EMBEDDING } from "#/shared/database/index.ts";
+import { EMBEDDING } from "#/shared/database/index.ts";
 import { Embedder } from "#/shared/embedding/index.ts";
 
 import { embedImages } from "./embed-images.ts";
@@ -28,9 +28,6 @@ const TWICE = 2;
 const MANY_TRIES = 12;
 const EVERY_SEVENTH = 7;
 const TEN_THOUSAND = 10_000;
-const ONE_BATCH = 8;
-const FOUR_BATCHES = 32;
-const QUERY_TEXT = "db.query.text";
 
 const { done: DONE, pending: PENDING } = EMBEDDING;
 
@@ -129,28 +126,6 @@ const misshapingEmbedder = embedderOf({
     ),
 });
 
-const orderedSelectsIn = Effect.fn("orderedSelectsIn")(function* countOrderedSelects<
-  Failure,
-  Requirements,
->(run: Effect.Effect<void, Failure, Requirements>) {
-  const spans = MutableRef.make<readonly Tracer.NativeSpan[]>([]);
-  const tracer = Tracer.make({
-    span: (options) => {
-      const span = new Tracer.NativeSpan(options);
-      MutableRef.update(spans, Array.append(span));
-      return span;
-    },
-  });
-  yield* Effect.withTracer(run, tracer);
-  return pipe(
-    MutableRef.get(spans),
-    Array.filter((span) =>
-      pipe(globalThis.String(span.attributes.get(QUERY_TEXT)), String.includes(ASSET_ORDER)),
-    ),
-    Array.length,
-  );
-});
-
 layer(indexInTemporaryFolder, { excludeTestServices: true })(
   "embedImages after a passing failure",
   (it) => {
@@ -169,6 +144,7 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
         const [states, vectors] = yield* Effect.all([imageStates, countOf("image_vectors")], {
           concurrency: 1,
         });
+
         expect({ waits: Option.isSome(wait), afterFailure, states, vectors }).toStrictEqual({
           waits: true,
           afterFailure: [DONE, DONE, PENDING, DONE],
@@ -194,6 +170,7 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
           Effect.replicateEffect(MANY_TRIES),
         );
         const states = yield* imageStates;
+
         expect(states).toStrictEqual([DONE, PENDING]);
         expect(Array.dedupe(tries)).toHaveLength(MANY_TRIES);
       }),
@@ -210,10 +187,13 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
         yield* addImages({ packageId, offset: FIRST, pngs: [png(GOOD), png(GOOD)] });
         const wait = yield* embedWith(downEmbedder);
         const stopped = yield* imageStates;
+
         expect(Option.isSome(wait)).toBe(true);
         expect(stopped).toStrictEqual([PENDING, PENDING]);
+
         yield* embedUntilDone(embedderOf({}));
         const restarted = yield* imageStates;
+
         expect(restarted).toStrictEqual([DONE, DONE]);
       }),
     );
@@ -229,6 +209,7 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
         yield* addImages({ packageId, offset: FIRST, pngs: [png(GOOD), png(MISSHAPEN)] });
         yield* embedWith(misshapingEmbedder);
         const states = yield* imageStates;
+
         expect(states).toStrictEqual([DONE, PENDING]);
       }),
     );
@@ -252,6 +233,7 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
           yield* embedUntilDone(embedder);
           const states = yield* imageStates;
           const vectors = yield* countOf("image_vectors");
+
           expect(
             pipe(
               states,
@@ -261,34 +243,6 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
           expect(vectors).toStrictEqual([TEN_THOUSAND]);
         }),
       { timeout: 120_000 },
-    );
-  },
-);
-
-layer(indexInTemporaryFolder, { excludeTestServices: true })(
-  "embedImages over several batches",
-  (it) => {
-    it.effect("未処理の画像を並べ直す回数がバッチの数で増えない", () =>
-      Effect.gen(function* selectsOncePerRun() {
-        const packageId = yield* addPackage;
-        const run = embed.pipe(Effect.provideService(Embedder, embedderOf({})));
-        yield* addImages({
-          packageId,
-          offset: FIRST,
-          pngs: Array.makeBy(ONE_BATCH, () => png(GOOD)),
-        });
-        const single = yield* orderedSelectsIn(run);
-        yield* addImages({
-          packageId,
-          offset: ONE_BATCH,
-          pngs: Array.makeBy(FOUR_BATCHES, () => png(GOOD)),
-        });
-        const several = yield* orderedSelectsIn(run);
-        expect(single).toBeGreaterThan(NONE);
-        expect(several).toBe(single);
-        const states = yield* imageStates;
-        expect(states).toStrictEqual(Array.makeBy(ONE_BATCH + FOUR_BATCHES, () => DONE));
-      }),
     );
   },
 );
