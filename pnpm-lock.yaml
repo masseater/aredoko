@@ -228,8 +228,8 @@ catalogs:
       specifier: 0.13.0
       version: 0.13.0
     '@r_masseater/msch':
-      specifier: 0.163.1
-      version: 0.163.1
+      specifier: 0.164.1
+      version: 0.164.1
     '@tailwindcss/vite':
       specifier: 4.3.5
       version: 4.3.5
@@ -382,7 +382,7 @@ importers:
         version: 0.13.0(65f5025b51d9fe416b2eb7a2ef07abaa)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.163.1(7b8d95f571e5c08fa653f2130cd46e2b)
+        version: 0.164.1(7b8d95f571e5c08fa653f2130cd46e2b)
       '@tanstack/intent':
         specifier: 'catalog:'
         version: 0.5.6(patch_hash=6a437296d250871cc7a7bf8a24c623bc98963f6b76ce91ae6ef37bd765613196)
@@ -506,7 +506,7 @@ importers:
         version: 4.2.0(effect@4.2.0)(vitest@5.1.2)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.163.1(7b8d95f571e5c08fa653f2130cd46e2b)
+        version: 0.164.1(7b8d95f571e5c08fa653f2130cd46e2b)
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -2242,8 +2242,8 @@ packages:
       '@effect/platform-node': ^4.1.0
       effect: ^4.1.0
 
-  '@r_masseater/msch@0.163.1':
-    resolution: {integrity: sha512-D47pKAIWPY+uMkzwtrCzym9+Kfp4USIpMKwqrWKqRllsSII0pgxBZlnsnCblma7y3gtEMd8pke8JCjQ+Tg04zg==}
+  '@r_masseater/msch@0.164.1':
+    resolution: {integrity: sha512-ypnuq7ynM1BXwnIEfiLuIaTN/mKdmXHnh0mX0ZcjS+gAhBjYaI6UE54xjqKemX4t+RQVls+FROtNcqgxJMErgA==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -8137,7 +8137,7 @@ snapshots:
       - vite
       - vite-plus
 
-  '@r_masseater/msch@0.163.1(7b8d95f571e5c08fa653f2130cd46e2b)':
+  '@r_masseater/msch@0.164.1(7b8d95f571e5c08fa653f2130cd46e2b)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/types': 21.3.0
