@@ -1,3 +1,3 @@
-import { runFetchModel } from "#/app/fetch-model-command.ts";
+import { runFetchModel } from "#/fetch-model-command.ts";
 
 runFetchModel();

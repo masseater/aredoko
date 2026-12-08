@@ -44,7 +44,7 @@ catalog:
   class-variance-authority: 0.7.1
   "@effect/platform-node": 4.2.0
   "@r_masseater/masseater-utils": 0.13.0
-  "@r_masseater/msch": 0.129.1
+  "@r_masseater/msch": 0.164.1
   "@effect/vitest": 4.2.0
   "@types/node": 26.6.11
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0

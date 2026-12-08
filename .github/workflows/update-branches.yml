@@ -1,33 +1,14 @@
 name: update-branches
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions: {}
 
-concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: false
-
 jobs:
-  update:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: masseater/ecosystems/.github/shared-actions/update-branches@742846ce158d656dffdb4336c253c58f5de1a9f3
-
-  ci-telemetry:
-    needs: [update]
-    if: always()
-    runs-on: ubuntu-latest
+  update-branches:
     permissions:
       actions: read
       contents: read
-    steps:
-      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@742846ce158d656dffdb4336c253c58f5de1a9f3
-        with:
-          github-token: ${{ github.token }}
+      id-token: write
+    uses: masseater/ecosystems/.github/workflows/update-branches.yml@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690

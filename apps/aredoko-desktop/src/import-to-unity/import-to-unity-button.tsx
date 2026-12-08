@@ -1,0 +1,35 @@
+import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { useMutation } from "@tanstack/react-query";
+import { Check, Import } from "lucide-react";
+import { useCallback } from "react";
+import type { ReactNode } from "react";
+
+import { importToUnity } from "#/import-to-unity/import-to-unity.ts";
+
+/** @hime5 aredoko-desktop.import-to-unity-button.label */
+const LABEL = "Unity に読み込む";
+
+/** @hime5 aredoko-desktop.import-to-unity-button.sent */
+const SENT = "ファイルを Unity に渡しました";
+
+export const ImportToUnityButton = ({ assetId }: Readonly<{ assetId: number }>): ReactNode => {
+  const { mutate, isPending, error, data, isSuccess } = useMutation({ mutationFn: importToUnity });
+  const onClick = useCallback(() => {
+    mutate(assetId);
+  }, [mutate, assetId]);
+  return (
+    <>
+      <Button className="self-start" onClick={onClick} disabled={isPending}>
+        <Import />
+        {LABEL}
+      </Button>
+      {error !== null && <p className="text-destructive text-xs">{error.message}</p>}
+      {isSuccess && (
+        <p className="text-muted-foreground flex items-center gap-1 text-xs">
+          <Check className="size-3" />
+          {`${data.toString()} ${SENT}`}
+        </p>
+      )}
+    </>
+  );
+};

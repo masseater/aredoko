@@ -9,8 +9,10 @@ import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 
+/** @hime5 aredoko-desktop.vite-config.app */
 const app = tauriAppConfig({ devPort: 1420, viewport: Option.none() });
 
+/** @hime5 aredoko-desktop.vite-config.crate */
 const crate = {
   crate: "aredoko-desktop",
   input: await cargoInputs({ directory: import.meta.dirname }),
