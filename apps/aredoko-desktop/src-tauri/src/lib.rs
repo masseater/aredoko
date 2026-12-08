@@ -1,5 +1,7 @@
-mod app;
-mod features;
-pub mod shared;
+mod build_tray;
+mod builder;
+pub mod protocol;
+mod run_server;
+pub mod ui;
 
-pub use app::run;
+pub use builder::run;

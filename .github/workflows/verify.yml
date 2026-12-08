@@ -28,37 +28,34 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
         with:
+          cache: "true"
+          save: "false"
           session-path: "true"
+          native: "true"
+          tools: ""
           rust-cache: "false"
           sccache: "true"
           telemetry: "true"
-      - uses: masseater/ecosystems/.github/shared-actions/verify@742846ce158d656dffdb4336c253c58f5de1a9f3
+      - uses: masseater/ecosystems/.github/shared-actions/verify@aa2ce3cb6cd98b40a55964761d5648caa7380d13
         timeout-minutes: 30
         with:
-          github-token: ${{ github.token }}
           full-history: "true"
+          task: ci
+          save-caches: "true"
+          share: "true"
+          shard: "0"
+          shards: "1"
       - if: always()
-        uses: $/.github/actions/telemetry-files
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+        with:
+          suffix: ""
 
-  wake:
+  finished:
     needs: [verify]
-    if: failure()
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-    steps:
-      - uses: masseater/ecosystems/.github/shared-actions/wake@742846ce158d656dffdb4336c253c58f5de1a9f3
-
-  ci-telemetry:
-    needs: [verify, wake]
     if: always()
-    runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
-    steps:
-      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@742846ce158d656dffdb4336c253c58f5de1a9f3
-        with:
-          github-token: ${{ github.token }}
+    uses: masseater/ecosystems/.github/workflows/finished.yml@aa2ce3cb6cd98b40a55964761d5648caa7380d13

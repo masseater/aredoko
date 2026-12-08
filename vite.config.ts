@@ -1,26 +1,30 @@
-import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { repositoryConfig } from "@r_masseater/msch/config";
-import { INSTRUMENTATION, decisionRules, requiredStack, tracedRules } from "@r_masseater/msch/lint";
-import { workspaceSettings } from "@r_masseater/msch/workspace-settings";
 import { defineConfig } from "vite-plus";
 
-const workspace = await workspaceSettings({
-  root: import.meta.dirname,
-  ruleSets: { decision: decisionRules, traced: tracedRules },
-  dependencySets: { instrumentation: requiredStack[INSTRUMENTATION] ?? [] },
-});
-
-const repository = repositoryConfig({
-  workspace,
-  commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
-  usage: { endpoint: "https://telemetry.masseater.dev" },
-  cargo: { inputs: await cargoInputs({ directory: import.meta.dirname }) },
-  overrides: [{ files: [...workspace.lint.deployEntries], rules: tracedRules }],
-  run: { remoteCache: "https://task-cache.masseater.dev/projects/aredoko" },
-});
-
 export default defineConfig({
-  ...repository,
+  ...(await repositoryConfig({
+    root: import.meta.dirname,
+    usage: { endpoint: "https://telemetry.masseater.dev" },
+    fallow: {
+      production: true,
+      entry: ["**/*.test.html"],
+      ignoreDependencies: ["@effect/language-service"],
+      ignoreExports: [{ file: "**/generated/**", exports: ["*"] }],
+      overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
+      duplicates: { ignore: ["**/generated/**"] },
+      health: { ignore: ["**/generated/**"] },
+      framework: [
+        {
+          name: "tauri",
+          enablers: ["@tauri-apps/cli"],
+          configPatterns: ["src-tauri/tauri.conf.json"],
+          toolingDependencies: ["@tauri-apps/cli"],
+        },
+      ],
+      rules: { "coverage-gaps": "off" },
+    },
+    run: { remoteCache: "https://task-cache.masseater.dev/projects/aredoko" },
+  })),
   skills: {
     "artouc/stop-describe-ui": {
       commit: "251a859f6e40645030e1ae69fa4b501c851eac9c",
@@ -58,11 +62,6 @@ export default defineConfig({
       root: "skills",
       skills: ["typescript-discriminated-unions", "typescript-variables"],
     },
-    "nanaism/yomiyasu": {
-      commit: "3979c750b5e1fe9892bd47bb354f0fb51d534ff2",
-      root: "skills",
-      skills: ["yomiyasu"],
-    },
     "obra/superpowers": {
       commit: "22f0b463e7a5e579904dd6211a520321035526f7",
       root: "skills",
@@ -99,30 +98,5 @@ export default defineConfig({
       skills: ["shadcn"],
     },
   },
-  tools: {
-    "open-telemetry/opentelemetry-collector-releases": {
-      version: "0.166.0",
-      bin: ["otelcol"],
-      assets: {
-        "darwin-arm64": "otelcol_{version}_darwin_arm64.tar.gz",
-        "darwin-x64": "otelcol_{version}_darwin_amd64.tar.gz",
-        "linux-arm64": "otelcol_{version}_linux_arm64.tar.gz",
-        "linux-x64": "otelcol_{version}_linux_amd64.tar.gz",
-        "win32-x64": "otelcol_{version}_windows_amd64.tar.gz",
-      },
-    },
-    "open-telemetry/weaver": {
-      version: "0.28.0",
-      assets: {
-        "darwin-arm64": "weaver-aarch64-apple-darwin.tar.xz",
-        "darwin-x64": "weaver-x86_64-apple-darwin.tar.xz",
-        "linux-arm64": "weaver-aarch64-unknown-linux-gnu.tar.xz",
-        "linux-x64": "weaver-x86_64-unknown-linux-gnu.tar.xz",
-        "win32-x64": "weaver-x86_64-pc-windows-msvc.zip",
-      },
-    },
-  },
-  msch: {
-    workspaceAgentsMd: true,
-  },
+  msch: {},
 });

@@ -1,3 +1,3 @@
-import { runInstallerResources } from "#/app/installer-resources-command.ts";
+import { runInstallerResources } from "#/installer-resources-command.ts";
 
 runInstallerResources();

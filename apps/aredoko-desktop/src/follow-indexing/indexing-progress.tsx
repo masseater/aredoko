@@ -1,0 +1,27 @@
+import { cn } from "@r_masseater/masseater-utils/ui/cn";
+import { LoaderCircle } from "lucide-react";
+import type { ReactNode } from "react";
+
+import { useStatus } from "#/api/index.ts";
+
+/** @hime5 aredoko-desktop.indexing-progress.sizes */
+const SIZES = {
+  xs: { text: "text-xs", icon: "size-4" },
+  sm: { text: "text-sm", icon: "size-5" },
+} as const;
+
+export const IndexingProgress = ({ size }: Readonly<{ size: keyof typeof SIZES }>): ReactNode => {
+  const status = useStatus();
+  if (!status.isSuccess || !status.data.indexing) {
+    return false;
+  }
+  const { done, total } = status.data.step;
+  return (
+    <p
+      className={cn("text-muted-foreground flex items-center gap-2 tabular-nums", SIZES[size].text)}
+    >
+      <LoaderCircle aria-hidden className={cn("animate-spin", SIZES[size].icon)} />
+      {`${done.toString()} / ${total.toString()}`}
+    </p>
+  );
+};

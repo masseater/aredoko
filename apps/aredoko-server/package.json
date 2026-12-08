@@ -8,7 +8,7 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/main.ts"
+    ".": "./src/main.ts"
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",

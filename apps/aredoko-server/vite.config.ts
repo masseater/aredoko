@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [lapse()],
   test: { server: { deps: { inline: ["@effect/vitest"] } } },
   pack: {
-    entry: { main: "src/app/main.ts", "embedder-worker": "src/app/embedder-worker.ts" },
+    entry: { main: "src/main.ts", "embedder-worker": "src/embedder-worker.ts" },
     outDir: "dist",
     platform: "node",
     format: "esm",
@@ -26,7 +26,7 @@ export default defineConfig({
         cache: false,
       },
       serve: {
-        command: "node src/app/main.ts",
+        command: "node src/main.ts",
         cache: false,
       },
     },

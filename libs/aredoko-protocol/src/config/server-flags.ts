@@ -1,0 +1,6 @@
+/** @hime5 aredoko-protocol.server-flags.server-flags */
+export const SERVER_FLAGS = {
+  dataDirectory: "data-dir",
+  modelDirectory: "model-dir",
+  parentPid: "parent-pid",
+} as const;
