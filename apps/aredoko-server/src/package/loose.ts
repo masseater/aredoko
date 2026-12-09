@@ -1,11 +1,14 @@
-import { pathPartsOf } from "aredoko-protocol";
+import { AssetKind, pathPartsOf } from "aredoko-protocol";
 import { Array, String, pipe } from "effect";
 
 import { hasExtension } from "./file-name.ts";
 import { kindOf } from "./kind.ts";
 
-/** @hime5 aredoko-server.loose.loose-kinds */
-const LOOSE_KINDS = ["texture", "model", "audio"] as const;
+const LOOSE_KINDS = [
+  AssetKind.enums.texture,
+  AssetKind.enums.model,
+  AssetKind.enums.audio,
+] as const;
 
 /** @hime5 aredoko-server.loose.companion-extensions */
 const COMPANION_EXTENSIONS = [".mtl", ".bin"] as const;

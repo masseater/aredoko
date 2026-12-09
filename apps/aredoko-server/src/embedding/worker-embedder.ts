@@ -27,7 +27,10 @@ const throughWorker = <Value>(
 ): Effect.Effect<Value, EmbeddingFailed> =>
   request.pipe(Effect.catchTag("RpcClientError", (cause) => cause.pipe(failed, Effect.fail)));
 
-/** @hime5 aredoko-server.worker-embedder.worker-embedder-layer @internal */
+/**
+ * @hime5 aredoko-server.worker-embedder.worker-embedder-layer
+ * @internal
+ */
 export const workerEmbedderLayer = Layer.effect(
   Embedder,
   Effect.gen(function* workerEmbedder() {

@@ -112,6 +112,7 @@ export const addSource = (source: {
 export const removeSource = (id: number): Promise<void> =>
   call(({ RemoveSource: removeSourceRpc }) => removeSourceRpc({ id }));
 
+/** @hime5 aredoko-desktop.aredoko.library-info */
 export interface LibraryInfo {
   readonly path: string;
   readonly assetStore: Option.Option<string>;
@@ -198,6 +199,7 @@ const partsFrom = <Failure>(
   );
 };
 
+/** @hime5 aredoko-desktop.aredoko.whole-file */
 interface WholeFile {
   readonly assetId: number;
   readonly file: string | null;

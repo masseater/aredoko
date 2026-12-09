@@ -1,5 +1,6 @@
 import { queryOptions, useMutation, useMutationState, useQuery } from "@tanstack/react-query";
 import type { UseMutationResult, UseQueryResult } from "@tanstack/react-query";
+import { SourceKind } from "aredoko-protocol";
 import type { Source } from "aredoko-protocol";
 import { Array, Option, pipe } from "effect";
 
@@ -33,7 +34,7 @@ export const useSources = (): UseQueryResult<readonly (typeof Source.Type)[]> =>
   );
 
 const addFolder = (path: string): Promise<typeof Source.Type> =>
-  addSource({ path, kind: "folder" });
+  addSource({ path, kind: SourceKind.enums.folder });
 
 export const useAddFolder = (): UseMutationResult<typeof Source.Type, Error, string> => {
   const refresh = useRefreshLibrary();
@@ -48,6 +49,7 @@ export const useRemoveSource = (): UseMutationResult<void, Error, number> => {
 const useLibrary = (): UseQueryResult<LibraryInfo> =>
   useQuery(queryOptions({ queryKey: LIBRARY_KEY, queryFn: getLibrary, retry: false }));
 
+/** @hime5 aredoko-desktop.queries.named-folder */
 export interface NamedFolder {
   readonly name: string;
   readonly removable: boolean;

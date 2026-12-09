@@ -1,6 +1,7 @@
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 
+/** @hime5 aredoko-desktop.booth-draft.draft */
 export type Draft = Readonly<{ packageId: number; url: string }>;
 
 /** @hime5 aredoko-desktop.booth-draft.no-package */

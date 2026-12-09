@@ -19,10 +19,13 @@ const MAX_RESULTS = 200;
 /** @hime5 aredoko-protocol.aredoko-rpcs.first-offset */
 const FIRST_OFFSET = 0;
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.sources */
 const Sources = Schema.Struct({ sources: Schema.Array(Source) });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.packages */
 const Packages = Schema.Struct({ packages: Schema.Array(Package) });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.limit */
 const Limit = Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: MAX_RESULTS }));
 
 /** @hime5 aredoko-protocol.aredoko-rpcs.search-query */
@@ -41,36 +44,46 @@ const BrowseQuery = {
   limit: Limit,
 };
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.browsed */
 const Browsed = Schema.Struct({ assets: Schema.Array(SearchResult), total: Schema.Int });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.search-results */
 const SearchResults = Schema.Struct({ results: Schema.Array(SearchResult) });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.preview */
 const Preview = Schema.Struct({ png: Schema.Uint8ArrayFromBase64 });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.extracted */
 const Extracted = Schema.Struct({
   path: Schema.String,
   assets: Schema.Int,
   missing: Schema.Array(Schema.String),
 });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.library */
 const Library = Schema.Struct({
   path: Schema.String,
   assetStore: Schema.NullOr(Schema.String),
   blm: Schema.NullOr(Schema.String),
 });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.render-job */
 const RenderJob = Schema.Struct({ assetId: Id, pathname: Schema.String }).annotate({
   identifier: "RenderJob",
 });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.render-jobs */
 const RenderJobs = Schema.Struct({ jobs: Schema.Array(RenderJob) });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.size */
 const Size = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_OFFSET));
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.model-file */
 const ModelFile = Schema.Struct({ name: Schema.String, size: Size }).annotate({
   identifier: "ModelFile",
 });
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.model-files */
 const ModelFiles = Schema.Struct({
   name: Schema.String,
   size: Size,
@@ -80,6 +93,7 @@ const ModelFiles = Schema.Struct({
 /** @hime5 aredoko-protocol.aredoko-rpcs.model-part-query */
 const ModelPartQuery = { assetId: Id, file: Schema.NullOr(Schema.String), offset: Size };
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.model-part */
 const ModelPart = Schema.Struct({ data: Schema.Uint8ArrayFromBase64 });
 
 /** @hime5 aredoko-protocol.aredoko-rpcs.rendered */
@@ -88,6 +102,7 @@ const Rendered = {
   pngs: Schema.Array(Schema.Uint8ArrayFromBase64),
 };
 
+/** @hime5 aredoko-protocol.aredoko-rpcs.imported */
 const Imported = Schema.Struct({ packages: Schema.Int });
 
 /** @hime5 aredoko-protocol.aredoko-rpcs.project-assets */

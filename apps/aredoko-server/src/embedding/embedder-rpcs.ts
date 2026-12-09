@@ -3,9 +3,13 @@ import { Rpc, RpcGroup } from "effect/rpc";
 
 import { EmbeddingFailed } from "./embedding-failed.ts";
 
+/** @hime5 aredoko-server.embedder-rpcs.vector-schema */
 const VectorSchema = Schema.Array(Schema.Finite);
 
-/** @internal */
+/**
+ * @internal
+ * @hime5 aredoko-server.embedder-rpcs.worker-settings
+ */
 export const WorkerSettings = Schema.Struct({ modelDirectory: Schema.Option(Schema.String) });
 
 /** @internal */

@@ -1,5 +1,4 @@
-import { LOOSE_EXTENSIONS } from "aredoko-protocol";
-import type { AssetKind as AssetKindSchema } from "aredoko-protocol";
+import { AssetKind as AssetKindSchema, LOOSE_EXTENSIONS } from "aredoko-protocol";
 import { Array, Option, Record, String, pipe } from "effect";
 
 import { capture } from "#/text/index.ts";
@@ -29,5 +28,8 @@ export const kindOf = (pathname: string): AssetKind =>
         Array.findFirst(([, extensions]) => pipe(extensions, Array.contains(extension))),
       ),
     ),
-    Option.match({ onNone: (): AssetKind => "other", onSome: ([kind]) => kind }),
+    Option.match({
+      onNone: (): AssetKind => AssetKindSchema.enums.other,
+      onSome: ([kind]) => kind,
+    }),
   );

@@ -4,11 +4,13 @@ import type { Edge } from "./blend-edges.ts";
 import { dot, normalIn } from "./blend-geometry.ts";
 import type { Face, Point, Shape } from "./blend-geometry.ts";
 
+/** @hime5 aredoko-server.blend-bevel.bevel */
 export interface Bevel {
   readonly limit: "all" | "angle" | "weight" | "none";
   readonly angle: number;
 }
 
+/** @hime5 aredoko-server.blend-bevel.side */
 interface Side {
   readonly from: number;
   readonly to: number;

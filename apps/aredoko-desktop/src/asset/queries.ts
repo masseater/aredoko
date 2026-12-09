@@ -30,6 +30,7 @@ const FIRST_PAGE = 0;
 
 export type Kind = typeof AssetKind.Type;
 
+/** @hime5 aredoko-desktop.queries.asset-page */
 export interface AssetPage {
   readonly assets: readonly (typeof SearchResult.Type)[];
   readonly total: number;

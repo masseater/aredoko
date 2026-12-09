@@ -27,8 +27,10 @@ const PACKAGE = "/library/Cabin.unitypackage";
 /** @hime5 aredoko-server.library-test-support.vector */
 const VECTOR = Array.makeBy(VECTOR_DIMENSIONS, () => UNIT);
 
+/** @hime5 aredoko-server.library-test-support.count-row */
 const CountRow = Schema.Struct({ total: Schema.Int });
 
+/** @hime5 aredoko-server.library-test-support.state-row */
 const StateRow = Schema.Struct({ embedded: Schema.Int });
 
 export const vectorsFor = (
@@ -60,7 +62,10 @@ export const recordingEmbedder = Effect.gen(function* recordingEmbedder() {
   return { embedder, texts: Ref.get(texts) };
 });
 
-/** @hime5 aredoko-server.library-test-support.index-in-temporary-folder @internal */
+/**
+ * @hime5 aredoko-server.library-test-support.index-in-temporary-folder
+ * @internal
+ */
 export const indexInTemporaryFolder = Layer.unwrap(
   Effect.gen(function* indexInTemporaryFolder() {
     const fileSystem = yield* FileSystem.FileSystem;
@@ -74,7 +79,10 @@ export const indexInTemporaryFolder = Layer.unwrap(
   }),
 ).pipe(Layer.provideMerge(nodeServices));
 
-/** @hime5 aredoko-server.library-test-support.add-package @internal */
+/**
+ * @hime5 aredoko-server.library-test-support.add-package
+ * @internal
+ */
 export const addPackage = Effect.gen(function* addPackage() {
   const sql = yield* SqlClient.SqlClient;
   const sourceId = yield* firstId(
@@ -118,7 +126,10 @@ export const addImages = Effect.fn("addImages")(function* addImagesOfNewAssets({
   });
 });
 
-/** @hime5 aredoko-server.library-test-support.image-states @internal */
+/**
+ * @hime5 aredoko-server.library-test-support.image-states
+ * @internal
+ */
 export const imageStates = Effect.gen(function* imageStates() {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* decodeRows(StateRow)(sql`select embedded from images order by id`);

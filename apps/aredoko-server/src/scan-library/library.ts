@@ -23,11 +23,13 @@ const PENDING_REQUESTS = 1;
 /** @hime5 aredoko-server.library.failed-scan-retry */
 const FAILED_SCAN_RETRY = Duration.fromInputUnsafe("1 minute");
 
+/** @hime5 aredoko-server.library.project-guids */
 interface ProjectGuids {
   readonly projectPath: string;
   readonly guids: readonly string[];
 }
 
+/** @hime5 aredoko-server.library.seen */
 type Seen = HashMap.HashMap<string, HashSet.HashSet<string>>;
 
 /** @hime5 aredoko-server.library.idle */
@@ -78,7 +80,10 @@ const retryingScan = Effect.fn("retryingScan")(function* retryingScan({
   return { scan };
 });
 
-/** @hime5 aredoko-server.library.library-layer @internal */
+/**
+ * @hime5 aredoko-server.library.library-layer
+ * @internal
+ */
 export const libraryLayer = Layer.effect(
   Library,
   Effect.gen(function* makeLibrary() {

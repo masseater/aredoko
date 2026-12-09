@@ -3,6 +3,7 @@ import { Option, pipe } from "effect";
 import { blockAt, layoutOf, viewOf } from "./blend-blocks.ts";
 import type { Block, Layout } from "./blend-blocks.ts";
 
+/** @hime5 aredoko-server.blend.blend-thumbnail.thumbnail */
 export interface Thumbnail {
   readonly width: number;
   readonly height: number;

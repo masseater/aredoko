@@ -14,15 +14,18 @@ type Source = typeof SourcePathRow.Type;
 
 type KnownPackage = typeof PackageFileRow.Type;
 
+/** @hime5 aredoko-server.scan-folders.scanned */
 type Scanned =
   | { readonly kind: "unitypackage"; readonly file: PackageFile }
   | { readonly kind: "files"; readonly file: Bundle };
 
+/** @hime5 aredoko-server.scan-folders.listing */
 interface Listing {
   readonly sourceId: number;
   readonly files: readonly Scanned[];
 }
 
+/** @hime5 aredoko-server.scan-folders.scanned-file */
 export interface ScannedFile {
   readonly path: string;
   readonly done: number;

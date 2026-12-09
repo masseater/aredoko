@@ -7,6 +7,7 @@ import { decodeRows } from "#/sql/index.ts";
 
 import { StoredSummary } from "./summary.ts";
 
+/** @hime5 aredoko-server.packages.package-row */
 const PackageRow = Schema.Struct({
   id: Schema.Int,
   kind: PackageKind,

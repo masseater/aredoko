@@ -20,7 +20,10 @@ const endpointDirectoryLayer = Layer.effect(
 /** @hime5 aredoko-server.server-layer.settings-transport-layer */
 const settingsTransportLayer = transportLayer.pipe(Layer.provide(endpointDirectoryLayer));
 
-/** @hime5 aredoko-server.server-layer.server-layer @internal */
+/**
+ * @hime5 aredoko-server.server-layer.server-layer
+ * @internal
+ */
 export const serverLayer = RpcServer.layer(AredokoRpcs).pipe(
   Layer.provide(handlersLayer),
   Layer.provide(libraryLayer),

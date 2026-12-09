@@ -1,6 +1,7 @@
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { Effect, Fiber } from "effect";
 
+/** @hime5 aredoko-desktop.drop-events.drop-handlers */
 export interface DropHandlers {
   readonly onHover: (over: boolean) => void;
   readonly onDrop: (paths: readonly string[]) => void;

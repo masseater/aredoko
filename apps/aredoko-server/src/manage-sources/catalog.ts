@@ -5,6 +5,7 @@ import { SqlClient } from "effect/sql";
 import { EMBEDDING } from "#/database/index.ts";
 import { decodeRows } from "#/sql/index.ts";
 
+/** @hime5 aredoko-server.catalog.source-row */
 const SourceRow = Schema.Struct({
   id: Schema.Int,
   path: Schema.String,
@@ -12,10 +13,13 @@ const SourceRow = Schema.Struct({
   packages: Schema.Int,
 });
 
+/** @hime5 aredoko-server.catalog.preview-row */
 const PreviewRow = Schema.Struct({ png: Schema.Uint8Array });
 
+/** @hime5 aredoko-server.catalog.count-row */
 const CountRow = Schema.Struct({ done: Schema.Int, total: Schema.Int });
 
+/** @hime5 aredoko-server.catalog.total-row */
 const TotalRow = Schema.Struct({ total: Schema.Int });
 
 /** @hime5 aredoko-server.catalog.nothing */
@@ -32,7 +36,10 @@ const sourcesWhere = Effect.fn("sourcesWhere")(function* selectSources(
   );
 });
 
-/** @hime5 aredoko-server.catalog.list-sources @internal */
+/**
+ * @hime5 aredoko-server.catalog.list-sources
+ * @internal
+ */
 export const listSources = sourcesWhere(Option.none());
 
 /** @internal */
@@ -65,7 +72,10 @@ export const preview = Effect.fn("preview")(function* selectPreview(assetId: num
   );
 });
 
-/** @hime5 aredoko-server.catalog.progress @internal */
+/**
+ * @hime5 aredoko-server.catalog.progress
+ * @internal
+ */
 export const progress = Effect.gen(function* countProgress() {
   const sql = yield* SqlClient.SqlClient;
   const [packages = NOTHING] = yield* decodeRows(TotalRow)(

@@ -3,11 +3,13 @@ import { Array, HashMap, Option, pipe } from "effect";
 import type { Surface } from "./blend-material.ts";
 import type { Group, Part } from "./blend-scene.ts";
 
+/** @hime5 aredoko-server.blend-gltf.view */
 export interface View {
   readonly bytes: Uint8Array;
   readonly target: Option.Option<number>;
 }
 
+/** @hime5 aredoko-server.blend-gltf.document */
 export interface Document {
   readonly views: readonly View[];
   readonly accessors: readonly object[];
@@ -17,8 +19,10 @@ export interface Document {
   readonly textures: readonly object[];
 }
 
+/** @hime5 aredoko-server.blend-gltf.kind */
 type Kind = "accessors" | "materials" | "images" | "textures";
 
+/** @hime5 aredoko-server.blend-gltf.store */
 interface Store {
   readonly add: (kind: Kind, value: object) => number;
   readonly view: (view: View) => number;
@@ -26,11 +30,13 @@ interface Store {
   readonly document: (meshes: readonly object[]) => Document;
 }
 
+/** @hime5 aredoko-server.blend-gltf.attributes */
 interface Attributes {
   readonly POSITION: number;
   readonly TEXCOORD_0?: number;
 }
 
+/** @hime5 aredoko-server.blend-gltf.vertices */
 interface Vertices {
   readonly attributes: Attributes;
   readonly textured: boolean;

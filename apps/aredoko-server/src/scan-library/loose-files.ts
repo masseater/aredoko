@@ -12,6 +12,7 @@ const SEPARATOR = "/";
 /** @hime5 aredoko-server.loose-files.single */
 const SINGLE = 1;
 
+/** @hime5 aredoko-server.loose-files.member */
 export interface Member {
   readonly pathname: string;
   readonly file: string;
@@ -19,6 +20,7 @@ export interface Member {
   readonly modifiedAt: number;
 }
 
+/** @hime5 aredoko-server.loose-files.bundle */
 export interface Bundle extends PackageFile {
   readonly name: string;
   readonly members: readonly Member[];

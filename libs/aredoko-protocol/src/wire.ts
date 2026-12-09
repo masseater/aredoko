@@ -1,7 +1,9 @@
 import { Schema } from "effect";
 
+/** @hime5 aredoko-protocol.wire.json-rpc-version */
 const JSON_RPC_VERSION = Schema.Literal("2.0");
 
+/** @hime5 aredoko-protocol.wire.rpc-request */
 export const RpcRequest = Schema.Struct({
   jsonrpc: JSON_RPC_VERSION,
   id: Schema.Int,
@@ -12,11 +14,13 @@ export const RpcRequest = Schema.Struct({
   sampled: Schema.Boolean,
 }).annotate({ identifier: "RpcRequest" });
 
+/** @hime5 aredoko-protocol.wire.rpc-cause-reason */
 export const RpcCauseReason = Schema.Struct({
   _tag: Schema.Literals(["Fail", "Die", "Interrupt"]),
   error: Schema.optional(Schema.Unknown),
 }).annotate({ identifier: "RpcCauseReason" });
 
+/** @hime5 aredoko-protocol.wire.rpc-error */
 export const RpcError = Schema.Struct({
   _tag: Schema.Literals(["Cause", "Defect"]),
   code: Schema.Int,
@@ -24,6 +28,7 @@ export const RpcError = Schema.Struct({
   data: Schema.optional(Schema.Unknown),
 }).annotate({ identifier: "RpcError" });
 
+/** @hime5 aredoko-protocol.wire.rpc-response */
 export const RpcResponse = Schema.Struct({
   jsonrpc: JSON_RPC_VERSION,
   id: Schema.optional(Schema.Int),

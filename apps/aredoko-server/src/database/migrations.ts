@@ -1,4 +1,4 @@
-import type { PackageKind } from "aredoko-protocol";
+import { PackageKind } from "aredoko-protocol";
 import { Effect } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -120,7 +120,7 @@ const retries = Effect.gen(function* retries() {
 const MODEL = "model";
 
 /** @hime5 aredoko-server.migrations.rendered-elsewhere */
-const RENDERED_ELSEWHERE: typeof PackageKind.Type = "project";
+const RENDERED_ELSEWHERE = PackageKind.enums.project;
 
 /** @hime5 aredoko-server.migrations.render-all-models */
 const renderAllModels = Effect.gen(function* renderAllModels() {
@@ -133,7 +133,10 @@ const renderAllModels = Effect.gen(function* renderAllModels() {
 /** @hime5 aredoko-server.migrations.init */
 const init = Effect.all([vectors, library, assets, images], { concurrency: 1, discard: true });
 
-/** @hime5 aredoko-server.migrations.migrations @internal */
+/**
+ * @hime5 aredoko-server.migrations.migrations
+ * @internal
+ */
 export const migrations = {
   "1_init": init,
   "2_files": files,

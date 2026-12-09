@@ -9,6 +9,7 @@ import type { ScannedFile } from "./scan-folders.ts";
 /** @hime5 aredoko-server.scan-library.text-retry */
 const TEXT_RETRY = Duration.fromInputUnsafe("30 seconds");
 
+/** @hime5 aredoko-server.scan-library.activity */
 export type Activity =
   | { readonly status: "idle" }
   | { readonly status: "scanning"; readonly file: ScannedFile }

@@ -5,6 +5,7 @@ import type { Block, Layout } from "./blend-blocks.ts";
 import { dnaOf } from "./blend-dna.ts";
 import type { Dna, Field, Struct } from "./blend-dna.ts";
 
+/** @hime5 aredoko-server.blend-structs.blend-file */
 export interface BlendFile {
   readonly bytes: Uint8Array;
   readonly layout: Layout;
@@ -13,12 +14,14 @@ export interface BlendFile {
   readonly addresses: HashMap.HashMap<bigint, readonly Block[]>;
 }
 
+/** @hime5 aredoko-server.blend-structs.instance */
 export interface Instance {
   readonly file: BlendFile;
   readonly struct: Struct;
   readonly offset: number;
 }
 
+/** @hime5 aredoko-server.blend-structs.lookup */
 export interface Lookup {
   readonly instance: Instance;
   readonly names: readonly string[];

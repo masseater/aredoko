@@ -6,7 +6,10 @@ import { Settings } from "#/settings/index.ts";
 
 import { migrations } from "./migrations.ts";
 
-/** @hime5 aredoko-server.database.database-layer @internal */
+/**
+ * @hime5 aredoko-server.database.database-layer
+ * @internal
+ */
 export const databaseLayer = Layer.unwrap(
   Effect.gen(function* database() {
     const { dataDirectory } = yield* Settings;

@@ -12,6 +12,7 @@ import type { Member } from "./loose-files.ts";
 /** @hime5 aredoko-server.loose-asset.blend-extension */
 const BLEND_EXTENSION = ".blend";
 
+/** @hime5 aredoko-server.loose-asset.preview */
 interface Preview {
   readonly previews: readonly Uint8Array[];
   readonly render: boolean;

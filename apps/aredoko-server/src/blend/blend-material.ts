@@ -3,14 +3,17 @@ import { Array, Option, String, pipe } from "effect";
 import { floatsOf, follow, instanceOf, intOf, listOf, textOf } from "./blend-structs.ts";
 import type { BlendFile, Instance } from "./blend-structs.ts";
 
+/** @hime5 aredoko-server.blend-material.color */
 export type Color = readonly [red: number, green: number, blue: number];
 
+/** @hime5 aredoko-server.blend-material.image-source */
 export interface ImageSource {
   readonly key: number;
   readonly packed: Option.Option<Uint8Array>;
   readonly filepath: string;
 }
 
+/** @hime5 aredoko-server.blend-material.surface */
 export interface Surface {
   readonly color: Color;
   readonly image: Option.Option<ImageSource>;

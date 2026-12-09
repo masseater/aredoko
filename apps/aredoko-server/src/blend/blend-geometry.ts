@@ -3,16 +3,20 @@ import { Array, Option, pipe } from "effect";
 import type { Edge } from "./blend-edges.ts";
 import type { MeshData } from "./blend-mesh.ts";
 
+/** @hime5 aredoko-server.blend-geometry.point */
 export type Point = readonly [across: number, up: number, depth: number];
 
+/** @hime5 aredoko-server.blend-geometry.term */
 export type Term = readonly [point: Point, weight: number];
 
+/** @hime5 aredoko-server.blend-geometry.face */
 export interface Face {
   readonly vertices: readonly number[];
   readonly uvs: readonly number[];
   readonly material: number;
 }
 
+/** @hime5 aredoko-server.blend-geometry.shape */
 export interface Shape {
   readonly points: readonly Point[];
   readonly faces: readonly Face[];

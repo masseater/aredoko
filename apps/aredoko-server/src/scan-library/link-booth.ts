@@ -9,6 +9,7 @@ import { embedTexts } from "./embed-texts.ts";
 import { labelOf } from "./name.ts";
 import { encodeBooth } from "./package-row.ts";
 
+/** @hime5 aredoko-server.link-booth.asset-path-row */
 const AssetPathRow = Schema.Struct({
   id: Schema.Int,
   pathname: Schema.String,
@@ -18,6 +19,7 @@ const AssetPathRow = Schema.Struct({
 
 type AssetPath = typeof AssetPathRow.Type;
 
+/** @hime5 aredoko-server.link-booth.relabeled */
 interface Relabeled {
   readonly id: number;
   readonly text: string;

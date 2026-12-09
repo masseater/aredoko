@@ -24,6 +24,7 @@ const BLUE_PIXEL = pngFromBase64(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWNgYPgPAAEDAQBdlO9aAAAAAElFTkSuQmCC",
 );
 
+/** @hime5 aredoko-server.project-assets-test.asset */
 interface Asset {
   readonly guid: string;
   readonly pathname: string;
@@ -47,10 +48,13 @@ const ROOF: Asset = {
 /** @hime5 aredoko-server.project-assets-test.repainted-wall */
 const REPAINTED_WALL: Asset = { ...WALL, previews: [BLUE_PIXEL] };
 
+/** @hime5 aredoko-server.project-assets-test.asset-row */
 const AssetRow = Schema.Struct({ id: Schema.Int, guid: Schema.String });
 
+/** @hime5 aredoko-server.project-assets-test.image-row */
 const ImageRow = Schema.Struct({ id: Schema.Int, asset_id: Schema.Int, embedded: Schema.Int });
 
+/** @hime5 aredoko-server.project-assets-test.owner-row */
 const OwnerRow = Schema.Struct({ asset_id: Schema.Int, embedded: Schema.Int });
 
 /** @hime5 aredoko-server.project-assets-test.stored */

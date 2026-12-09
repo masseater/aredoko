@@ -16,6 +16,7 @@ import { elementsOf, floatsOf, follow, instanceOf, intOf, resolve } from "./blen
 import type { Instance } from "./blend-structs.ts";
 import { uvsOf } from "./blend-uv.ts";
 
+/** @hime5 aredoko-server.blend-mesh.mesh-data */
 export interface MeshData {
   readonly positions: Float32Array;
   readonly offsets: Int32Array;
@@ -26,18 +27,21 @@ export interface MeshData {
   readonly edges: readonly Edge[];
 }
 
+/** @hime5 aredoko-server.blend-mesh.counts */
 interface Counts {
   readonly vertices: number;
   readonly faces: number;
   readonly corners: number;
 }
 
+/** @hime5 aredoko-server.blend-mesh.faces */
 interface Faces {
   readonly offsets: Int32Array;
   readonly corners: Int32Array;
   readonly materials: Option.Option<Int32Array>;
 }
 
+/** @hime5 aredoko-server.blend-mesh.span */
 interface Span {
   readonly start: number;
   readonly total: number;

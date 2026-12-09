@@ -20,18 +20,21 @@ import { writePackage } from "#/unitypackage/index.ts";
 import { closure, missingOf } from "./closure.ts";
 import { looseEntries } from "./loose-entries.ts";
 
+/** @hime5 aredoko-server.extract.reference-row */
 const ReferenceRow = Schema.Struct({
   path: Schema.String,
   guid: Schema.String,
   reference: Schema.NullOr(Schema.String),
 });
 
+/** @hime5 aredoko-server.extract.selected-row */
 const SelectedRow = Schema.Struct({ package_id: Schema.Int, guid: Schema.String });
 
 type Selected = typeof SelectedRow.Type;
 
 type ReferenceRecord = typeof ReferenceRow.Type;
 
+/** @hime5 aredoko-server.extract.plan-input */
 interface PlanInput {
   readonly packageId: number;
   readonly selected: readonly Selected[];

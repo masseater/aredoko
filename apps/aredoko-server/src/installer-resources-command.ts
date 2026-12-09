@@ -53,8 +53,10 @@ class InstallFailed extends taggedError<InstallFailed, { readonly brand: unique 
   { message: Schema.String },
 ) {}
 
+/** @hime5 aredoko-server.installer-resources-command.version */
 const Version = Schema.Struct({ version: Schema.String });
 
+/** @hime5 aredoko-server.installer-resources-command.server-manifest */
 const ServerManifest = Schema.Struct({
   name: Schema.String,
   private: Schema.Boolean,

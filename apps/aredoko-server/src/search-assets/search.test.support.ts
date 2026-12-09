@@ -1,4 +1,5 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { AssetKind } from "aredoko-protocol";
 import { Array, Effect, FileSystem, Layer, Option, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -33,9 +34,15 @@ const CROWD = 250;
 
 /** @hime5 aredoko-server.search-test-support.mixed */
 const MIXED = 260;
-/** @hime5 aredoko-server.search-test-support.limit @internal */
+/**
+ * @hime5 aredoko-server.search-test-support.limit
+ * @internal
+ */
 export const LIMIT = 10;
-/** @hime5 aredoko-server.search-test-support.most @internal */
+/**
+ * @hime5 aredoko-server.search-test-support.most
+ * @internal
+ */
 export const MOST = 200;
 
 /** @hime5 aredoko-server.search-test-support.no-size */
@@ -59,11 +66,14 @@ const PACKAGES = 3;
 /** @hime5 aredoko-server.search-test-support.library */
 const LIBRARY = "/library";
 
-/** @hime5 aredoko-server.search-test-support.kinds */
-const KINDS = ["texture", "model", "material"] as const;
-/** @hime5 aredoko-server.search-test-support.everywhere @internal */
+const KINDS = [AssetKind.enums.texture, AssetKind.enums.model, AssetKind.enums.material] as const;
+/**
+ * @hime5 aredoko-server.search-test-support.everywhere
+ * @internal
+ */
 export const EVERYWHERE = Option.getOrNull(Option.none<number>());
 
+/** @hime5 aredoko-server.search-test-support.asset */
 interface Asset {
   readonly packageId: number;
   readonly pathname: string;
@@ -95,7 +105,10 @@ const embedderLayer = Layer.succeed(
   }),
 );
 
-/** @hime5 aredoko-server.search-test-support.index-in-temporary-folder @internal */
+/**
+ * @hime5 aredoko-server.search-test-support.index-in-temporary-folder
+ * @internal
+ */
 export const indexInTemporaryFolder = Layer.unwrap(
   Effect.gen(function* indexInTemporaryFolder() {
     const fileSystem = yield* FileSystem.FileSystem;
@@ -173,7 +186,10 @@ export const pathnamesOf = (results: readonly { readonly pathname: string }[]): 
 const crowdOf = (packageId: number, asset: (index: number) => Omit<Asset, "packageId">): Asset[] =>
   Array.makeBy(CROWD, (index) => ({ packageId, ...asset(index) }));
 
-/** @hime5 aredoko-server.search-test-support.seed-vectors @internal */
+/**
+ * @hime5 aredoko-server.search-test-support.seed-vectors
+ * @internal
+ */
 export const seedVectors = Effect.gen(function* seedVectors() {
   const kit = yield* addPackage("Kit");
   const cabin = yield* addPackage("Cabin");
@@ -213,7 +229,10 @@ export const seedVectors = Effect.gen(function* seedVectors() {
   return cabin;
 });
 
-/** @hime5 aredoko-server.search-test-support.seed-names @internal */
+/**
+ * @hime5 aredoko-server.search-test-support.seed-names
+ * @internal
+ */
 export const seedNames = Effect.gen(function* seedNames() {
   const kit = yield* addPackage("Kit");
   const cabin = yield* addPackage("Cabin");
@@ -256,7 +275,10 @@ const mixedAsset =
     ),
   });
 
-/** @hime5 aredoko-server.search-test-support.seed-mixed @internal */
+/**
+ * @hime5 aredoko-server.search-test-support.seed-mixed
+ * @internal
+ */
 export const seedMixed = Effect.gen(function* seedMixed() {
   const packageIds = yield* Effect.forEach(
     Array.makeBy(PACKAGES, (index) => `Package${index.toString()}`),

@@ -8,6 +8,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { useAddFolder, useKnownFolder } from "#/manage-sources/queries.ts";
 import type { KnownFolder } from "#/manage-sources/queries.ts";
 
+/** @hime5 aredoko-desktop.add-known-folder-button.labelled */
 interface Labelled {
   readonly label: string;
   readonly Icon: LucideIcon;

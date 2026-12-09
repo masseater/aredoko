@@ -36,6 +36,7 @@ const DEVICES = ["dml", "cpu"] as const satisfies readonly DeviceType[];
 /** @hime5 aredoko-server.embedder.image-soft-tokens */
 const IMAGE_SOFT_TOKENS = 70;
 
+/** @hime5 aredoko-server.embedder.vector */
 export type Vector = readonly number[];
 
 type Model = Awaited<ReturnType<typeof AutoModel.from_pretrained>>;

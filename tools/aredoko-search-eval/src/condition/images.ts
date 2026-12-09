@@ -1,3 +1,4 @@
+import type { AssetKind } from "aredoko-protocol";
 import { Effect, FileSystem, Path, Schema } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
@@ -9,15 +10,19 @@ const modelPreviewUrl = (id: string): string =>
 
 const filesUrl = (id: string): string => `https://api.polyhaven.com/files/${id}`;
 
+/** @hime5 aredoko-search-eval.images.jpg */
 const Jpg = Schema.Struct({ url: Schema.String });
 
+/** @hime5 aredoko-search-eval.images.resolution */
 const Resolution = Schema.Struct({ jpg: Jpg });
 
+/** @hime5 aredoko-search-eval.images.diffuse */
 const Diffuse = Schema.Struct({ "1k": Resolution });
 
+/** @hime5 aredoko-search-eval.images.texture-files */
 const TextureFiles = Schema.Struct({ Diffuse });
 
-export type AssetType = "model" | "texture";
+export type AssetType = Extract<typeof AssetKind.Type, "model" | "texture">;
 
 const fetchBytes = Effect.fn("fetchBytes")(function* fetchBytes(url: string) {
   const client = yield* HttpClient.HttpClient;

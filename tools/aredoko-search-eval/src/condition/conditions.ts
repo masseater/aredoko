@@ -1,3 +1,4 @@
+import { AssetKind } from "aredoko-protocol";
 import { Array, String, pipe } from "effect";
 
 import type { AssetType } from "./images.ts";
@@ -13,11 +14,13 @@ const GUID_LENGTH = 32;
 /** @hime5 aredoko-search-eval.conditions.hex */
 const HEX = 16;
 
+/** @hime5 aredoko-search-eval.conditions.library-asset */
 export interface LibraryAsset {
   readonly id: string;
   readonly type: AssetType;
 }
 
+/** @hime5 aredoko-search-eval.conditions.placed */
 export interface Placed {
   readonly asset: LibraryAsset;
   readonly index: number;
@@ -50,10 +53,10 @@ export const libraryAssets = (library: {
 }): readonly LibraryAsset[] => [
   ...pipe(
     library.models,
-    Array.map((id): LibraryAsset => ({ id, type: "model" })),
+    Array.map((id): LibraryAsset => ({ id, type: AssetKind.enums.model })),
   ),
   ...pipe(
     library.textures,
-    Array.map((id): LibraryAsset => ({ id, type: "texture" })),
+    Array.map((id): LibraryAsset => ({ id, type: AssetKind.enums.texture })),
   ),
 ];

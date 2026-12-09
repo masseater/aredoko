@@ -3,6 +3,7 @@ import { Option, pipe } from "effect";
 
 import { usePackage } from "#/asset/index.ts";
 
+/** @hime5 aredoko-desktop.use-result-links.result-links */
 export interface ResultLinks {
   readonly file: Option.Option<string>;
   readonly revealed: Option.Option<string>;

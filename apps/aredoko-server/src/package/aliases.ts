@@ -1,5 +1,6 @@
 import { Array, String, pipe } from "effect";
 
+/** @hime5 aredoko-server.aliases.alias */
 interface Alias {
   readonly name: string;
   readonly aliases: readonly string[];

@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { ActionButton } from "./action-button.tsx";
 import { Notice } from "./notice.tsx";
 
+/** @hime5 aredoko-desktop.opener-button.opener */
 interface Opener {
   readonly open: (target: string) => Promise<void>;
   readonly Icon: LucideIcon;
