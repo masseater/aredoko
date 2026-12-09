@@ -1,6 +1,7 @@
 import type { MutationStatus } from "@tanstack/react-query";
 import { Option, Predicate, Schema, pipe } from "effect";
 
+/** @hime5 aredoko-desktop.last-import.last-import */
 export type LastImport =
   | { readonly status: "none" }
   | { readonly status: "pending" }

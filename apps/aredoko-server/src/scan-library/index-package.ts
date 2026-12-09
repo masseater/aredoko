@@ -1,3 +1,4 @@
+import { AssetKind, PackageKind } from "aredoko-protocol";
 import { Array, Effect, Option, pipe } from "effect";
 
 import { kindOf, listedEntry } from "#/package/index.ts";
@@ -15,7 +16,7 @@ import { storePackage } from "./store-package.ts";
 const packagedAsset = ({ guid, pathname, preview, references }: PackageEntry): AssetInput => ({
   ...plainAsset({ guid, pathname, previews: Option.toArray(preview) }),
   references,
-  render: kindOf(pathname) === "model",
+  render: kindOf(pathname) === AssetKind.enums.model,
 });
 
 /** @internal */
@@ -29,7 +30,7 @@ export const indexPackage = Effect.fn("indexPackage")(function* indexPackageFile
     Array.filter(({ hasAsset }) => hasAsset),
   );
   yield* storePackage({
-    kind: "unitypackage",
+    kind: PackageKind.enums.unitypackage,
     file,
     name: nameOf(file.path),
     entries,
@@ -45,7 +46,7 @@ export const indexBundle = Effect.fn("indexBundle")(function* indexLooseFiles(
 ) {
   const assets = yield* Effect.forEach(bundle.members, looseAsset, { concurrency: 1 });
   yield* storePackage({
-    kind: "files",
+    kind: PackageKind.enums.files,
     file: bundle,
     name: bundle.name,
     entries: pipe(

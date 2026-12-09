@@ -4,11 +4,13 @@ import { Tar } from "effect/encoding";
 import { tarEntries, writeTar } from "./tar-stream.ts";
 import type { UnityPackageUnreadable } from "./unity-package-unreadable.ts";
 
+/** @hime5 aredoko-server.write-package.selection */
 export interface Selection {
   readonly source: string;
   readonly guids: HashSet.HashSet<string>;
 }
 
+/** @hime5 aredoko-server.write-package.loose-file */
 export interface LooseFile {
   readonly guid: string;
   readonly pathname: string;

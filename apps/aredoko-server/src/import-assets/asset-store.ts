@@ -18,6 +18,7 @@ const DEFAULT_FOLDER = ["Unity", CACHE_FOLDER] as const;
 /** @hime5 aredoko-server.asset-store.setting */
 const SETTING = "asset_store";
 
+/** @hime5 aredoko-server.asset-store.value-row */
 const ValueRow = Schema.Struct({ value: Schema.String });
 
 /** @hime5 aredoko-server.asset-store.stored */

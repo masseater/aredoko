@@ -4,6 +4,7 @@ import { attribute, floatArray, intArray, named } from "./blend-attributes.ts";
 import { elementsOf, follow, intOf } from "./blend-structs.ts";
 import type { Instance } from "./blend-structs.ts";
 
+/** @hime5 aredoko-server.blend-edges.edge */
 export interface Edge {
   readonly from: number;
   readonly to: number;

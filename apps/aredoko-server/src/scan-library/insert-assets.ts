@@ -5,6 +5,7 @@ import { RENDER } from "#/database/index.ts";
 import { kindOf, searchableText } from "#/package/index.ts";
 import { firstId } from "#/sql/index.ts";
 
+/** @hime5 aredoko-server.insert-assets.asset-input */
 export interface AssetInput {
   readonly guid: string;
   readonly pathname: string;
@@ -14,6 +15,7 @@ export interface AssetInput {
   readonly render: boolean;
 }
 
+/** @hime5 aredoko-server.insert-assets.one-asset */
 interface OneAsset {
   readonly packageId: number;
   readonly packageName: string;

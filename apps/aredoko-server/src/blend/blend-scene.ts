@@ -10,11 +10,13 @@ import { follow, instanceOf, intOf } from "./blend-structs.ts";
 import type { BlendFile, Instance } from "./blend-structs.ts";
 import { worldMatrix } from "./blend-transform.ts";
 
+/** @hime5 aredoko-server.blend-scene.group */
 export interface Group {
   readonly surface: Surface;
   readonly indices: Uint32Array;
 }
 
+/** @hime5 aredoko-server.blend-scene.part */
 export interface Part {
   readonly positions: Float32Array;
   readonly uvs: Option.Option<Float32Array>;

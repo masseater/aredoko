@@ -6,14 +6,20 @@ import { Settings } from "#/settings/index.ts";
 /** @hime5 aredoko-server.import-assets.library-folder.library-folder-name */
 const LIBRARY_FOLDER = "library";
 
-/** @hime5 aredoko-server.import-assets.library-folder.library-folder-path @internal */
+/**
+ * @hime5 aredoko-server.import-assets.library-folder.library-folder-path
+ * @internal
+ */
 export const libraryFolder = Effect.gen(function* libraryFolder() {
   const { dataDirectory } = yield* Settings;
   const path = yield* Path.Path;
   return path.join(dataDirectory, LIBRARY_FOLDER);
 });
 
-/** @hime5 aredoko-server.library-folder.ensure-library-folder @internal */
+/**
+ * @hime5 aredoko-server.library-folder.ensure-library-folder
+ * @internal
+ */
 export const ensureLibraryFolder = Effect.gen(function* ensureLibraryFolder() {
   const fileSystem = yield* FileSystem.FileSystem;
   const sql = yield* SqlClient.SqlClient;

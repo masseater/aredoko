@@ -10,6 +10,7 @@ import { discardStaging } from "./model-source.ts";
 /** @hime5 aredoko-server.render-jobs.jobs-per-request */
 const JOBS_PER_REQUEST = 8;
 
+/** @hime5 aredoko-server.render-jobs.job-row */
 const JobRow = Schema.Struct({ assetId: Schema.Int, pathname: Schema.String });
 
 /** @internal */

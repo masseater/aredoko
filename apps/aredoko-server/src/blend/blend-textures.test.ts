@@ -47,12 +47,16 @@ const RED_PIXEL = Result.getOrThrow(
   ),
 );
 
+/** @hime5 aredoko-server.blend-textures-test.texture-ref */
 const TextureRef = Schema.Struct({ index: Schema.Int });
 
+/** @hime5 aredoko-server.blend-textures-test.pbr */
 const Pbr = Schema.Struct({ baseColorTexture: Schema.optional(TextureRef) });
 
+/** @hime5 aredoko-server.blend-textures-test.material-json */
 const MaterialJson = Schema.Struct({ pbrMetallicRoughness: Pbr });
 
+/** @hime5 aredoko-server.blend-textures-test.gltf-json */
 const GltfJson = Schema.fromJsonString(
   Schema.Struct({ images: Schema.Array(Schema.Unknown), materials: Schema.Array(MaterialJson) }),
 );

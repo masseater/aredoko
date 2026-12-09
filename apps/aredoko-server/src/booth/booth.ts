@@ -4,6 +4,7 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 
 import { capture } from "#/text/index.ts";
 
+/** @hime5 aredoko-server.booth.item-json */
 const ItemJson = Schema.Struct({
   id: Schema.Int,
   name: Schema.String,

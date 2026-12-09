@@ -17,10 +17,13 @@ const TRACE_ID = "0123456789abcdef0123456789abcdef";
 /** @hime5 aredoko-protocol.wire-test.span-id */
 const SPAN_ID = "0123456789abcdef";
 
+/** @hime5 aredoko-protocol.wire-test.sources */
 const Sources = Schema.Struct({ sources: Schema.Array(Schema.String) });
 
+/** @hime5 aredoko-protocol.wire-test.sources-exit */
 const SourcesExit = Schema.toCodecJson(Schema.Exit(Sources, RequestFailed, Schema.Defect()));
 
+/** @hime5 aredoko-protocol.wire-test.received-request */
 const ReceivedRequest = Schema.TaggedStruct("Request", {
   id: Schema.Unknown,
   tag: Schema.String,

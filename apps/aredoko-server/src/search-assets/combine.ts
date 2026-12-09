@@ -9,6 +9,7 @@ const NAME_BONUS = 0.05;
 /** @hime5 aredoko-server.combine.no-similarity */
 const NO_SIMILARITY = 0;
 
+/** @hime5 aredoko-server.combine.hit */
 export interface Hit {
   readonly id: number;
   readonly similarity: number;

@@ -13,6 +13,7 @@ import type { Scope } from "./result-row.ts";
 /** @hime5 aredoko-server.search.candidates */
 const CANDIDATES = 200;
 
+/** @hime5 aredoko-server.search.hit-row */
 const HitRow = Schema.Struct({ id: Schema.Int, distance: Schema.Finite });
 
 /** @hime5 aredoko-server.search.full-similarity */

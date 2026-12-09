@@ -35,14 +35,37 @@ const ORIGIN: readonly number[] = [NONE, NONE, NONE];
 /** @hime5 aredoko-server.blend-transform.up */
 const UP: readonly number[] = [NONE, UNIT, NONE];
 
-/** @hime5 aredoko-server.blend-transform.euler-orders */
-const EULER_ORDERS: Readonly<Record<number, EulerOrder>> = {
-  1: "ZYX",
-  2: "YZX",
-  3: "ZXY",
-  4: "XZY",
-  5: "YXZ",
-  6: "XYZ",
+/** @hime5 aredoko-server.blend-transform.euler-modes */
+const EULER_MODE = {
+  xyz: 1,
+  xzy: 2,
+  yxz: 3,
+  yzx: 4,
+  zxy: 5,
+  zyx: 6,
+} as const;
+
+const eulerOrderOf = (mode: number): EulerOrder => {
+  switch (mode) {
+    case EULER_MODE.xzy: {
+      return "YZX";
+    }
+    case EULER_MODE.yxz: {
+      return "ZXY";
+    }
+    case EULER_MODE.yzx: {
+      return "XZY";
+    }
+    case EULER_MODE.zxy: {
+      return "YXZ";
+    }
+    case EULER_MODE.zyx: {
+      return "XYZ";
+    }
+    default: {
+      return "ZYX";
+    }
+  }
 };
 
 const vector = ([first = NONE, second = NONE, third = NONE]: readonly number[]): Vector3 =>
@@ -77,7 +100,7 @@ const rotationOf = (object: Instance): Quaternion => {
     return axisAngleOf(object);
   }
   const [first = NONE, second = NONE, third = NONE] = floats(object, ["rot"], ORIGIN);
-  const order = EULER_ORDERS[mode] ?? "ZYX";
+  const order = eulerOrderOf(mode);
   return new Quaternion().setFromEuler(new Euler(first, second, third, order));
 };
 

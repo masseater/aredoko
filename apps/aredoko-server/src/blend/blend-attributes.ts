@@ -5,14 +5,17 @@ import type { Block } from "./blend-blocks.ts";
 import { elementsOf, embedded, follow, intOf, textOf } from "./blend-structs.ts";
 import type { BlendFile, Instance } from "./blend-structs.ts";
 
+/** @hime5 aredoko-server.blend-attributes.matches */
 export type Matches = (attribute: Instance) => boolean;
 
+/** @hime5 aredoko-server.blend-attributes.sized */
 export interface Sized {
   readonly file: BlendFile;
   readonly block: Block;
   readonly length: number;
 }
 
+/** @hime5 aredoko-server.blend-attributes.search */
 export interface Search {
   readonly mesh: Instance;
   readonly domain: readonly string[];

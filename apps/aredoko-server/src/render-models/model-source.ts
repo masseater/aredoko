@@ -1,4 +1,4 @@
-import type { PackageKind } from "aredoko-protocol";
+import { PackageKind } from "aredoko-protocol";
 import { Array, Effect, FileSystem, HashMap, Option, Path, Schema, String, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -19,11 +19,12 @@ const RENDERED = "model";
 const GLB = ".glb";
 
 /** @hime5 aredoko-server.model-source.unity-package */
-const UNITY_PACKAGE: typeof PackageKind.Type = "unitypackage";
+const UNITY_PACKAGE = PackageKind.enums.unitypackage;
 
 /** @hime5 aredoko-server.model-source.extracted-blend */
 const EXTRACTED_BLEND = "source.blend";
 
+/** @hime5 aredoko-server.model-source.model-row */
 const ModelRow = Schema.Struct({
   file: Schema.NullOr(Schema.String),
   guid: Schema.String,
@@ -33,17 +34,20 @@ const ModelRow = Schema.Struct({
   package_kind: Schema.String,
 });
 
+/** @hime5 aredoko-server.model-source.name-row */
 const NameRow = Schema.Struct({ guid: Schema.String, pathname: Schema.String });
 
 type Model = typeof ModelRow.Type;
 
 type Name = typeof NameRow.Type;
 
+/** @hime5 aredoko-server.model-source.source */
 interface Source {
   readonly main: string;
   readonly folder: Folder;
 }
 
+/** @hime5 aredoko-server.render-models.model-source.staging */
 interface Staging {
   readonly model: Model;
   readonly staging: string;

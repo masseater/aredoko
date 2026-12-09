@@ -87,5 +87,8 @@ const command = Command.make(
     }),
 );
 
-/** @hime5 aredoko-protocol.codegen.codegen @internal */
+/**
+ * @hime5 aredoko-protocol.codegen.codegen
+ * @internal
+ */
 export const codegen = Command.run(command, { version: "0.0.0" });

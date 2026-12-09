@@ -1,11 +1,22 @@
 import { Option, pipe } from "effect";
 
+/** @hime5 aredoko-server.blend-blocks.head */
+const HEAD = {
+  small4: "small4",
+  small8: "small8",
+  large8: "large8",
+} as const;
+
+export type Head = (typeof HEAD)[keyof typeof HEAD];
+
+/** @hime5 aredoko-server.blend-blocks.layout */
 export interface Layout {
   readonly start: number;
   readonly little: boolean;
-  readonly head: "small4" | "small8" | "large8";
+  readonly head: Head;
 }
 
+/** @hime5 aredoko-server.blend-blocks.block */
 export interface Block {
   readonly code: string;
   readonly data: number;
@@ -15,12 +26,14 @@ export interface Block {
   readonly count: number;
 }
 
+/** @hime5 aredoko-server.blend-blocks.located */
 export interface Located {
   readonly bytes: Uint8Array;
   readonly offset: number;
   readonly layout: Layout;
 }
 
+/** @hime5 aredoko-server.blend-blocks.header */
 interface Header {
   readonly length: number;
   readonly address: bigint;
@@ -64,10 +77,9 @@ const HEAD_BYTES = { small4: 20, small8: 24, large8: 32 } as const;
 /** @hime5 aredoko-server.blend-blocks.pointer-bytes */
 const POINTER_BYTES = { small4: 4, small8: 8, large8: 8 } as const;
 
-/** @hime5 aredoko-server.blend-blocks.head-of-pointer */
 const HEAD_OF_POINTER: Readonly<Record<string, Layout["head"]>> = {
-  [POINTER_4]: "small4",
-  [POINTER_8]: "small8",
+  [POINTER_4]: HEAD.small4,
+  [POINTER_8]: HEAD.small8,
 };
 
 /** @hime5 aredoko-server.blend-blocks.small-length */
@@ -130,7 +142,7 @@ export const layoutOf = (bytes: Uint8Array): Option.Option<Layout> => {
       Option.some<Layout>({
         start: LARGE_HEADER,
         little: charAt(bytes, LARGE_ENDIAN_OFFSET) === LITTLE,
-        head: "large8",
+        head: HEAD.large8,
       }),
     ),
   );
@@ -168,7 +180,7 @@ const smallHeader = ({ bytes, offset, layout }: Located): Header => {
 };
 
 const headerAt = (located: Located): Header => {
-  if (located.layout.head === "large8") {
+  if (located.layout.head === HEAD.large8) {
     return largeHeader(located);
   }
   return smallHeader(located);

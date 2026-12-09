@@ -1,3 +1,4 @@
+import { AssetKind } from "aredoko-protocol";
 import { Array, Effect, FileSystem, Option, Path, String, pipe } from "effect";
 
 import { hasExtension } from "./file-name.ts";
@@ -16,11 +17,13 @@ const NAME_OVERLAP = 4096;
 /** @hime5 aredoko-server.companions.parent */
 const PARENT = "..";
 
+/** @hime5 aredoko-server.companions.folder */
 export interface Folder {
   readonly path: string;
   readonly recursive: boolean;
 }
 
+/** @hime5 aredoko-server.companions.companion */
 interface Companion {
   readonly name: string;
   readonly data: Uint8Array;
@@ -31,7 +34,8 @@ const latin1 = new TextDecoder("latin1");
 
 const isMaterialName = hasExtension(MATERIAL_EXTENSION);
 
-const isNeeded = (name: string): boolean => kindOf(name) === "texture" || isCompanion(name);
+const isNeeded = (name: string): boolean =>
+  kindOf(name) === AssetKind.enums.texture || isCompanion(name);
 
 /** @internal */
 export const bundleFolder = Effect.fn("bundleFolder")(function* bundleFolderOf(

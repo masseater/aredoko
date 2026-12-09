@@ -13,6 +13,7 @@ import {
 } from "./blend-geometry.ts";
 import type { Face, Point, Shape } from "./blend-geometry.ts";
 
+/** @hime5 aredoko-server.blend-solidify.solidify */
 export interface Solidify {
   readonly thickness: number;
   readonly factor: number;
@@ -23,6 +24,7 @@ export interface Solidify {
   readonly rimMaterial: number;
 }
 
+/** @hime5 aredoko-server.blend-solidify.side */
 interface Side {
   readonly key: number;
   readonly face: Face;

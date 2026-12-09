@@ -84,7 +84,10 @@ const getStatus = Effect.fn("GetStatus")(function* status() {
   };
 });
 
-/** @hime5 aredoko-server.handlers.handlers-layer @internal */
+/**
+ * @hime5 aredoko-server.handlers.handlers-layer
+ * @internal
+ */
 export const handlersLayer = AredokoRpcs.toLayer(
   Effect.gen(function* handlers() {
     const library = yield* Library;

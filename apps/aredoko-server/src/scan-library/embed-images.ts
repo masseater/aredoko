@@ -13,12 +13,14 @@ const IMAGE_BATCH = 8;
 /** @hime5 aredoko-server.embed-images.no-images */
 const NO_IMAGES = 0;
 
+/** @hime5 aredoko-server.embed-images.next-retry-row */
 const NextRetryRow = Schema.Struct({ retry_at: Schema.NullOr(Schema.Int) });
 
 type Image = typeof ImageRow.Type;
 
 type PendingImage = typeof PendingImageRow.Type;
 
+/** @hime5 aredoko-server.embed-images.analyzed-batch */
 export interface AnalyzedBatch {
   readonly assetIds: readonly number[];
   readonly pathname: string;

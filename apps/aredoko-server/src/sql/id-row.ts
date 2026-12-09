@@ -3,6 +3,7 @@ import type { Cause } from "effect";
 
 import { decodeRows } from "./decode-rows.ts";
 
+/** @hime5 aredoko-server.id-row.id-row */
 const IdRow = Schema.Struct({ id: Schema.Int });
 
 const decodeIds = decodeRows(IdRow);

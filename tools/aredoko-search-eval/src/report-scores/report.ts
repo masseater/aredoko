@@ -23,12 +23,14 @@ const ZERO = 0;
 /** @hime5 aredoko-search-eval.report.indent */
 const INDENT = 2;
 
+/** @hime5 aredoko-search-eval.report.query-score */
 const QueryScore = Schema.Struct({
   query: Schema.String,
   rank: Schema.Int,
   top: Schema.Array(Schema.String),
 });
 
+/** @hime5 aredoko-search-eval.report.scores-schema */
 const ScoresSchema = Schema.Struct({
   hitAt1: Schema.Finite,
   hitAt5: Schema.Finite,
@@ -37,10 +39,13 @@ const ScoresSchema = Schema.Struct({
   queries: Schema.Array(QueryScore),
 });
 
+/** @hime5 aredoko-search-eval.report.report */
 const Report = Schema.Record(Schema.String, ScoresSchema);
 
+/** @hime5 aredoko-search-eval.report.report-json */
 const ReportJson = Schema.fromJsonString(Report);
 
+/** @hime5 aredoko-search-eval.report.report-value */
 export type ReportValue = Readonly<Record<string, Scores>>;
 
 /** @hime5 aredoko-search-eval.report.metrics */
@@ -48,6 +53,7 @@ const METRICS = ["hitAt1", "hitAt5", "hitAt10", "mrr"] as const;
 
 type Metric = (typeof METRICS)[number];
 
+/** @hime5 aredoko-search-eval.report.line */
 interface Line {
   readonly condition: string;
   readonly metric: Metric;

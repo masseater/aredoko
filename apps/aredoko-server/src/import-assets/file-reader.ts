@@ -1,5 +1,6 @@
 import { Reader } from "@zip.js/zip.js";
 
+/** @hime5 aredoko-server.file-reader.read-range */
 export type ReadRange = (index: number, length: number) => Promise<Uint8Array>;
 
 /** @internal */

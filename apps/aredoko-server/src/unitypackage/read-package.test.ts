@@ -10,6 +10,7 @@ import { writeTar } from "./tar-stream.ts";
 /** @hime5 aredoko-server.read-package-test.encoder */
 const encoder = new TextEncoder();
 
+/** @hime5 aredoko-server.read-package-test.fixture-asset */
 interface FixtureAsset {
   readonly guid: string;
   readonly pathname: string;

@@ -19,12 +19,14 @@ export interface Placement<Failure, Requirements> {
   readonly write: (partial: string) => Effect.Effect<void, Failure, Requirements>;
 }
 
+/** @hime5 aredoko-server.place-file.slot */
 interface Slot {
   readonly folder: string;
   readonly name: string;
   readonly copy: number;
 }
 
+/** @hime5 aredoko-server.place-file.vacancy */
 interface Vacancy {
   readonly target: string;
   readonly sameSize: readonly string[];

@@ -6,6 +6,7 @@ import { SqlClient } from "effect/sql";
 import { ASSET_ORDER, EMBEDDING } from "#/database/index.ts";
 import { decodeRows, ids as decodeIds } from "#/sql/index.ts";
 
+/** @hime5 aredoko-server.result-row.result-row */
 const ResultRow = Schema.Struct({
   id: Schema.Int,
   guid: Schema.String,
@@ -19,8 +20,10 @@ const ResultRow = Schema.Struct({
   file: Schema.NullOr(Schema.String),
 });
 
+/** @hime5 aredoko-server.result-row.count-row */
 const CountRow = Schema.Struct({ total: Schema.Int });
 
+/** @hime5 aredoko-server.result-row.scope */
 export interface Scope {
   readonly packageId: number | null;
   readonly kinds: readonly string[];

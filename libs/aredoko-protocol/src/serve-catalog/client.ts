@@ -12,7 +12,10 @@ export class AredokoClient extends Context.Service<AredokoClient>()(
   },
 ) {}
 
-/** @hime5 aredoko-protocol.client.aredoko-client-layer @internal */
+/**
+ * @hime5 aredoko-protocol.client.aredoko-client-layer
+ * @internal
+ */
 export const aredokoClientLayer = Layer.effect(AredokoClient, AredokoClient.make).pipe(
   Layer.provide(socketProtocolLayer),
 );

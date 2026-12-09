@@ -31,11 +31,15 @@ export const RED_PIXEL = Result.getOrThrow(
   ),
 );
 
+/** @hime5 aredoko-server.render-test-support.state-row */
 const StateRow = Schema.Struct({ render: Schema.Int, images: Schema.Int });
 
 export const encoded = (text: string): Uint8Array => new TextEncoder().encode(text);
 
-/** @hime5 aredoko-server.render-test-support.data-in-temporary-folder @internal */
+/**
+ * @hime5 aredoko-server.render-test-support.data-in-temporary-folder
+ * @internal
+ */
 export const dataInTemporaryFolder = Layer.unwrap(
   Effect.gen(function* temporaryData() {
     const fileSystem = yield* FileSystem.FileSystem;
@@ -87,7 +91,10 @@ export const addPackage = Effect.fn("addPackage")(function* addPackage(
   );
 });
 
-/** @hime5 aredoko-server.render-test-support.staging-exists @internal */
+/**
+ * @hime5 aredoko-server.render-test-support.staging-exists
+ * @internal
+ */
 export const stagingExists = Effect.gen(function* stagingExists() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;

@@ -89,6 +89,7 @@ const NO_RADIUS = 0;
 /** @hime5 aredoko-desktop.render-views.environment-blur */
 const ENVIRONMENT_BLUR = 0.04;
 
+/** @hime5 aredoko-desktop.render-views.stage */
 interface Stage {
   readonly renderer: WebGLRenderer;
   readonly scene: Scene;

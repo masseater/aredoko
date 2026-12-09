@@ -10,6 +10,7 @@ const INLINE_ASSET_BYTES = 2_097_152;
 /** @hime5 aredoko-server.read-package.no-bytes */
 const NO_BYTES = 0;
 
+/** @hime5 aredoko-server.read-package.package-entry */
 export interface PackageEntry {
   readonly guid: string;
   readonly pathname: string;
@@ -20,6 +21,7 @@ export interface PackageEntry {
   readonly references: readonly string[];
 }
 
+/** @hime5 aredoko-server.read-package.raw-file */
 interface RawFile {
   readonly guid: string;
   readonly file: string;
@@ -27,6 +29,7 @@ interface RawFile {
   readonly references: readonly string[];
 }
 
+/** @hime5 aredoko-server.read-package.guid */
 const Guid = Schema.String.check(Schema.isPattern(/^[0-9a-f]{32}$/u));
 const isGuid = Schema.is(Guid);
 
@@ -58,6 +61,7 @@ const referencesOfFile = (file: string, bytes: Uint8Array): readonly string[] =>
     { onNone: () => [], onSome: () => referencesIn(latin1.decode(bytes)) },
   );
 
+/** @hime5 aredoko-server.read-package.located */
 interface Located {
   readonly entry: Tar.Entry<UnityPackageUnreadable>;
   readonly guid: string;

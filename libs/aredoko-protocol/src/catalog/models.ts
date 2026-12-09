@@ -3,29 +3,41 @@ import { Schema } from "effect";
 /** @hime5 aredoko-protocol.models.no-id */
 const NO_ID = 0;
 
+/** @hime5 aredoko-protocol.models.id */
 export const Id = Schema.Int.check(Schema.isGreaterThan(NO_ID));
 
-export const SourceKind = Schema.Literals(["folder", "project"]).annotate({
+/** @hime5 aredoko-protocol.models.source-kind */
+export const SourceKind = Schema.Enum({
+  folder: "folder",
+  project: "project",
+} as const).annotate({
   identifier: "SourceKind",
 });
 
-export const PackageKind = Schema.Literals(["unitypackage", "project", "files"]).annotate({
+/** @hime5 aredoko-protocol.models.package-kind */
+export const PackageKind = Schema.Enum({
+  unitypackage: "unitypackage",
+  project: "project",
+  files: "files",
+} as const).annotate({
   identifier: "PackageKind",
 });
 
-export const AssetKind = Schema.Literals([
-  "texture",
-  "model",
-  "material",
-  "prefab",
-  "shader",
-  "animation",
-  "audio",
-  "scene",
-  "script",
-  "other",
-]).annotate({ identifier: "AssetKind" });
+/** @hime5 aredoko-protocol.models.asset-kind */
+export const AssetKind = Schema.Enum({
+  texture: "texture",
+  model: "model",
+  material: "material",
+  prefab: "prefab",
+  shader: "shader",
+  animation: "animation",
+  audio: "audio",
+  scene: "scene",
+  script: "script",
+  other: "other",
+} as const).annotate({ identifier: "AssetKind" });
 
+/** @hime5 aredoko-protocol.models.source */
 export const Source = Schema.Struct({
   id: Id,
   path: Schema.String,
@@ -33,10 +45,12 @@ export const Source = Schema.Struct({
   packages: Schema.Int,
 }).annotate({ identifier: "Source" });
 
+/** @hime5 aredoko-protocol.models.kind-count */
 const KindCount = Schema.Struct({ kind: AssetKind, count: Schema.Int }).annotate({
   identifier: "KindCount",
 });
 
+/** @hime5 aredoko-protocol.models.summary */
 export const Summary = Schema.Struct({
   counts: Schema.Array(KindCount),
   shaders: Schema.Array(Schema.String),
@@ -44,6 +58,7 @@ export const Summary = Schema.Struct({
   colors: Schema.Array(Schema.String),
 }).annotate({ identifier: "Summary" });
 
+/** @hime5 aredoko-protocol.models.booth-item */
 export const BoothItem = Schema.Struct({
   id: Id,
   url: Schema.String,
@@ -53,6 +68,7 @@ export const BoothItem = Schema.Struct({
   tags: Schema.Array(Schema.String),
 }).annotate({ identifier: "BoothItem" });
 
+/** @hime5 aredoko-protocol.models.package */
 export const Package = Schema.Struct({
   id: Id,
   kind: PackageKind,
@@ -63,6 +79,7 @@ export const Package = Schema.Struct({
   booth: Schema.NullOr(BoothItem),
 }).annotate({ identifier: "Package" });
 
+/** @hime5 aredoko-protocol.models.search-result */
 export const SearchResult = Schema.Struct({
   assetId: Id,
   guid: Schema.String,
@@ -77,10 +94,12 @@ export const SearchResult = Schema.Struct({
   file: Schema.NullOr(Schema.String),
 }).annotate({ identifier: "SearchResult" });
 
+/** @hime5 aredoko-protocol.models.progress */
 const Progress = Schema.Struct({ done: Schema.Int, total: Schema.Int }).annotate({
   identifier: "Progress",
 });
 
+/** @hime5 aredoko-protocol.models.status */
 export const Status = Schema.Struct({
   version: Schema.String,
   device: Schema.String,
@@ -92,6 +111,7 @@ export const Status = Schema.Struct({
   images: Progress,
 }).annotate({ identifier: "Status" });
 
+/** @hime5 aredoko-protocol.models.project-asset */
 export const ProjectAsset = Schema.Struct({
   guid: Schema.String,
   pathname: Schema.String,

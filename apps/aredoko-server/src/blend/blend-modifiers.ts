@@ -13,6 +13,7 @@ import type { Instance } from "./blend-structs.ts";
 import { subdivided } from "./blend-subsurf.ts";
 import { worldMatrix } from "./blend-transform.ts";
 
+/** @hime5 aredoko-server.blend-modifiers.modifier */
 type Modifier = (shape: Shape) => Shape;
 
 /** @hime5 aredoko-server.blend-modifiers.none */

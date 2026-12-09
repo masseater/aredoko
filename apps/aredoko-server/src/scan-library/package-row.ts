@@ -7,6 +7,7 @@ import { decodeRows, firstId } from "#/sql/index.ts";
 
 export type StoredKind = Extract<typeof PackageKind.Type, "unitypackage" | "files">;
 
+/** @hime5 aredoko-server.package-row.package-file */
 export interface PackageFile {
   readonly sourceId: number;
   readonly path: string;
@@ -14,8 +15,10 @@ export interface PackageFile {
   readonly modifiedAt: number;
 }
 
+/** @hime5 aredoko-server.package-row.stored-booth */
 const StoredBooth = Schema.fromJsonString(BoothItem);
 
+/** @hime5 aredoko-server.package-row.booth-row */
 const BoothRow = Schema.Struct({ booth_item: Schema.NullOr(StoredBooth) });
 
 const encode = Schema.encodeEffect(StoredBooth);

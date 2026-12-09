@@ -3,6 +3,7 @@ import { Array, Effect, pipe } from "effect";
 import { rowsInOrder, scopedPage, unscored } from "./result-row.ts";
 import type { Scope } from "./result-row.ts";
 
+/** @hime5 aredoko-server.browse.browse-query */
 export interface BrowseQuery extends Scope {
   readonly offset: number;
   readonly limit: number;

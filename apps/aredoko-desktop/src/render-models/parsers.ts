@@ -10,12 +10,14 @@ import type { ModelFile } from "./file-urls.ts";
 import { gltfScene, unreadable, vrmScene } from "./gltf-scene.ts";
 import type { ModelUnreadable } from "./model-unreadable.ts";
 
+/** @hime5 aredoko-desktop.parsers.model-source */
 export interface ModelSource {
   readonly pathname: string;
   readonly model: Uint8Array;
   readonly files: readonly ModelFile[];
 }
 
+/** @hime5 aredoko-desktop.parsers.parse */
 export type Parse = (
   source: ModelSource,
   manager: LoadingManager,
@@ -79,7 +81,10 @@ const parseObj: Parse = ({ model, files, pathname }, manager) =>
 const parseTds: Parse = ({ model, pathname }, manager) =>
   attempt(pathname, () => new TDSLoader(manager).parse(bufferOf(model), BASE));
 
-/** @hime5 aredoko-desktop.parsers.parsers @internal */
+/**
+ * @hime5 aredoko-desktop.parsers.parsers
+ * @internal
+ */
 export const PARSERS: Readonly<Record<string, Parse>> = {
   fbx: parseFbx,
   obj: parseObj,

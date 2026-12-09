@@ -41,15 +41,19 @@ const CUBE = { vertices: 24, triangles: 12, corner: Array.replicate(UNIT, XYZ) }
 /** @hime5 aredoko-server.read-blend-test.suzanne */
 const SUZANNE = { vertices: 1968, triangles: 968 };
 
+/** @hime5 aredoko-server.read-blend-test.primitive */
 const Primitive = Schema.Struct({
   attributes: Schema.Struct({ POSITION: Schema.Int }),
   indices: Schema.Int,
 });
 
+/** @hime5 aredoko-server.read-blend-test.mesh-json */
 const MeshJson = Schema.Struct({ primitives: Schema.Array(Primitive) });
 
+/** @hime5 aredoko-server.read-blend-test.accessor-json */
 const AccessorJson = Schema.Struct({ count: Schema.Int });
 
+/** @hime5 aredoko-server.read-blend-test.gltf-json */
 const GltfJson = Schema.Struct({
   meshes: Schema.Array(MeshJson),
   accessors: Schema.Array(AccessorJson),

@@ -16,10 +16,12 @@ const PARENT = "..";
 /** @hime5 aredoko-server.link-blm.no-price */
 const NO_PRICE = "";
 
+/** @hime5 aredoko-server.link-blm.unlinked-row */
 const UnlinkedRow = Schema.Struct({ id: Schema.Int, path: Schema.String });
 
 type Requirements = Effect.Services<ReturnType<typeof linkOne>>;
 
+/** @hime5 aredoko-server.link-blm.pending */
 interface Pending {
   readonly packageId: number;
   readonly item: BlmItem;
@@ -147,7 +149,10 @@ const linkFromBlm = Effect.fn("linkFromBlm")(function* linkBlmPackages(
   );
 });
 
-/** @hime5 aredoko-server.link-blm.blm-linker @internal */
+/**
+ * @hime5 aredoko-server.link-blm.blm-linker
+ * @internal
+ */
 export const blmLinker = Ref.make(HashSet.empty<number>()).pipe(
   Effect.map((tried) => ({
     link: Ref.get(tried).pipe(

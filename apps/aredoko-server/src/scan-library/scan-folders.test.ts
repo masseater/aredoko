@@ -41,6 +41,7 @@ const MODEL: LooseFile = {
 /** @hime5 aredoko-server.scan-folders-test.vector */
 const VECTOR = Array.makeBy(VECTOR_DIMENSIONS, () => UNIT);
 
+/** @hime5 aredoko-server.scan-folders-test.path-row */
 const PathRow = Schema.Struct({ path: Schema.String });
 
 const vectorsFor = (inputs: readonly unknown[]): Effect.Effect<readonly (readonly number[])[]> =>

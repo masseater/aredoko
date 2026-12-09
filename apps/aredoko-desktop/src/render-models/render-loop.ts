@@ -10,6 +10,7 @@ const BUSY = Duration.fromInputUnsafe("1 second");
 /** @hime5 aredoko-desktop.render-loop.idle */
 const IDLE = Duration.fromInputUnsafe("10 seconds");
 
+/** @hime5 aredoko-desktop.render-loop.job */
 interface Job {
   readonly assetId: number;
   readonly pathname: string;

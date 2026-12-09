@@ -10,6 +10,7 @@ const BLOCK_BYTES = 1_048_576;
 /** @hime5 aredoko-server.content-digest.start */
 const START = 0;
 
+/** @hime5 aredoko-server.content-digest.progress */
 interface Progress {
   readonly digest: Uint8Array;
   readonly pending: Uint8Array;

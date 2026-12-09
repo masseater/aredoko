@@ -1,3 +1,4 @@
+import { AssetKind as AssetKindSchema } from "aredoko-protocol";
 import type { Effect } from "effect";
 import { Array, HashMap, Option, Order, Record, Schema, String, pipe } from "effect";
 
@@ -17,6 +18,7 @@ const SHADER_MARKERS = [
   { name: "UnityChanToonShader", marker: "_utsTechnique" },
 ] as const;
 
+/** @hime5 aredoko-server.summary.stored-summary */
 export const StoredSummary = Schema.Struct({
   counts: Schema.Record(Schema.String, Schema.Int),
   shaders: Schema.Array(Schema.String),
@@ -26,6 +28,7 @@ export const StoredSummary = Schema.Struct({
 
 type PackageSummary = typeof StoredSummary.Type;
 
+/** @hime5 aredoko-server.summary.summary-entry */
 export interface SummaryEntry {
   readonly guid: string;
   readonly pathname: string;
@@ -95,11 +98,11 @@ const countKinds = (entries: readonly SummaryEntry[]): Readonly<Record<string, n
 
 const shadersOf = (entries: readonly SummaryEntry[]): readonly string[] => {
   const shaders = HashMap.fromIterable(
-    pipe(entries, ofKind("shader"), Array.map(shaderEntry), Array.getSomes),
+    pipe(entries, ofKind(AssetKindSchema.enums.shader), Array.map(shaderEntry), Array.getSomes),
   );
   return pipe(
     entries,
-    ofKind("material"),
+    ofKind(AssetKindSchema.enums.material),
     Array.map(textOf),
     Array.getSomes,
     Array.map(shaderOfMaterial(shaders)),
@@ -126,7 +129,7 @@ const summarize = ({
   counts: countKinds(entries),
   shaders: shadersOf(entries),
   avatars: avatarsIn(`${name}\n${pathsOf(entries)}`),
-  colors: colorsIn(pathsOf(ofKind("material")(entries))),
+  colors: colorsIn(pathsOf(ofKind(AssetKindSchema.enums.material)(entries))),
 });
 
 export const listedEntry = ({

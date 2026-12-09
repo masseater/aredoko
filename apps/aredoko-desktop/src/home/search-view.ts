@@ -6,8 +6,10 @@ import type { Notice } from "#/ui/index.ts";
 
 export type Results = readonly (typeof SearchResult.Type)[];
 
+/** @hime5 aredoko-desktop.search-view.search-phase */
 export type SearchPhase = "idle" | "searching" | "settled";
 
+/** @hime5 aredoko-desktop.search-view.search-view */
 export type SearchView =
   | Readonly<{ status: "idle" }>
   | Readonly<{

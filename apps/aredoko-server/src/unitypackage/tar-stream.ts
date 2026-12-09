@@ -55,6 +55,7 @@ export const writeTar = Effect.fn("writeTar")(function* writeTarArchive(
   yield* Stream.run(archive, fileSystem.sink(destination));
 });
 
+/** @hime5 aredoko-server.tar-stream.scan */
 interface Scan {
   readonly references: HashSet.HashSet<string>;
   readonly tail: string;

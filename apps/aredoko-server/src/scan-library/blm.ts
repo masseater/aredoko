@@ -34,10 +34,13 @@ const HIGH_BYTE = 1;
 /** @hime5 aredoko-server.blm.nul-character */
 const NUL_CHARACTER = "\u0000";
 
+/** @hime5 aredoko-server.blm.text */
 const Text = Schema.Union([Schema.String, Schema.Uint8Array]);
 
+/** @hime5 aredoko-server.blm.directory-row */
 const DirectoryRow = Schema.Struct({ item_directory_path: Text });
 
+/** @hime5 aredoko-server.blm.item-row */
 const ItemRow = Schema.Struct({
   folder: Schema.Union([Schema.String, Schema.Int]),
   booth_id: Schema.Union([Schema.Int, Schema.FiniteFromString]),
@@ -45,6 +48,7 @@ const ItemRow = Schema.Struct({
   shop: Schema.NullOr(Schema.String),
 });
 
+/** @hime5 aredoko-server.blm.blm-item */
 export interface BlmItem {
   readonly folder: string;
   readonly boothId: number;
@@ -52,6 +56,7 @@ export interface BlmItem {
   readonly shop: Option.Option<string>;
 }
 
+/** @hime5 aredoko-server.blm.blm-library */
 export interface BlmLibrary {
   readonly itemDirectory: string;
   readonly items: readonly BlmItem[];
@@ -148,7 +153,10 @@ const reading = Layer.effect(
   }),
 );
 
-/** @hime5 aredoko-server.blm.blm-layer @internal */
+/**
+ * @hime5 aredoko-server.blm.blm-layer
+ * @internal
+ */
 export const blmLayer = Layer.unwrap(
   Effect.gen(function* blm() {
     const file = yield* databasePath;

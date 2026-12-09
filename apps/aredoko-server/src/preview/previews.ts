@@ -9,6 +9,7 @@ const PREVIEW_SIDE = 512;
 /** @hime5 aredoko-server.previews.channels */
 const CHANNELS = 4;
 
+/** @hime5 aredoko-server.previews.pixels */
 export interface Pixels {
   readonly width: number;
   readonly height: number;

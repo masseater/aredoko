@@ -18,18 +18,21 @@ const NOT_FOUND = 0;
 /** @hime5 aredoko-search-eval.metrics.first-rank */
 const FIRST_RANK = 1;
 
+/** @hime5 aredoko-search-eval.metrics.ranked */
 export interface Ranked {
   readonly query: string;
   readonly expected: readonly string[];
   readonly results: readonly string[];
 }
 
+/** @hime5 aredoko-search-eval.metrics.query-score */
 export interface QueryScore {
   readonly query: string;
   readonly rank: number;
   readonly top: readonly string[];
 }
 
+/** @hime5 aredoko-search-eval.metrics.scores */
 export interface Scores {
   readonly hitAt1: number;
   readonly hitAt5: number;

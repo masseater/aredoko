@@ -4,6 +4,7 @@ import type { Scope } from "effect";
 import { LoadingManager } from "three";
 import { TGALoader } from "three/examples/jsm/loaders/TGALoader.js";
 
+/** @hime5 aredoko-desktop.file-urls.model-file */
 export interface ModelFile {
   readonly name: string;
   readonly data: Uint8Array;

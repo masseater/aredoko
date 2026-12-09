@@ -4,30 +4,35 @@ import type { Edge } from "./blend-edges.ts";
 import { mean, meanUv, pairIn, pointIn, weighted } from "./blend-geometry.ts";
 import type { Face, Point, Shape } from "./blend-geometry.ts";
 
+/** @hime5 aredoko-server.blend-subsurf.link */
 interface Link {
   readonly from: number;
   readonly to: number;
   readonly faces: readonly number[];
 }
 
+/** @hime5 aredoko-server.blend-subsurf.edges */
 interface Edges {
   readonly list: readonly Link[];
   readonly indexOf: (from: number, to: number) => number;
   readonly keyOf: (from: number, to: number) => number;
 }
 
+/** @hime5 aredoko-server.blend-subsurf.rules */
 export interface Rules {
   readonly smooth: boolean;
   readonly corners: boolean;
   readonly creases: boolean;
 }
 
+/** @hime5 aredoko-server.blend-subsurf.neighbors */
 interface Neighbors {
   readonly faces: readonly Point[];
   readonly middles: readonly Point[];
   readonly rims: readonly Point[];
 }
 
+/** @hime5 aredoko-server.blend-subsurf.layout */
 interface Layout {
   readonly edges: Edges;
   readonly total: number;
@@ -91,6 +96,7 @@ const edgePointOf =
 
 const emptyPoints = (): Point[] => [];
 
+/** @hime5 aredoko-server.blend-subsurf.entry */
 type Entry = readonly [vertex: number, point: Point];
 
 const bucketsOf = (count: number, entries: readonly Entry[]): readonly (readonly Point[])[] => {

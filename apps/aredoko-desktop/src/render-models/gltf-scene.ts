@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 import { ModelUnreadable } from "./model-unreadable.ts";
 
+/** @hime5 aredoko-desktop.gltf-scene.gltf-source */
 export interface GltfSource {
   readonly buffer: ArrayBuffer;
   readonly pathname: string;

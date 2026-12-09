@@ -3,6 +3,7 @@ import { Array, HashMap, Option, String, pipe } from "effect";
 import { pointerBytes, textAt, viewOf } from "./blend-blocks.ts";
 import type { Block, Layout } from "./blend-blocks.ts";
 
+/** @hime5 aredoko-server.blend-dna.field */
 export interface Field {
   readonly offset: number;
   readonly size: number;
@@ -10,22 +11,26 @@ export interface Field {
   readonly count: number;
 }
 
+/** @hime5 aredoko-server.blend-dna.struct */
 export interface Struct {
   readonly size: number;
   readonly fields: HashMap.HashMap<string, Field>;
 }
 
+/** @hime5 aredoko-server.blend.blend-dna.dna */
 export interface Dna {
   readonly structs: HashMap.HashMap<string, Struct>;
   readonly typeOf: readonly string[];
 }
 
+/** @hime5 aredoko-server.blend-dna.reading */
 interface Reading {
   readonly bytes: Uint8Array;
   readonly little: boolean;
   readonly start: number;
 }
 
+/** @hime5 aredoko-server.blend-dna.tables */
 interface Tables {
   readonly names: readonly string[];
   readonly types: readonly string[];

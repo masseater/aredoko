@@ -42,6 +42,7 @@ const isPackageEntry = (entry: Entry): entry is FileEntry =>
 const isAssetEntry = (entry: Entry): entry is FileEntry =>
   !entry.directory && (isLoose(entry.filename) || isCompanion(entry.filename));
 
+/** @hime5 aredoko-server.unzip-packages.run */
 type Run = <Value, Failure>(
   effect: Effect.Effect<Value, Failure, FileSystem.FileSystem>,
 ) => Promise<Value>;

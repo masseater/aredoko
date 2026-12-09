@@ -4,12 +4,14 @@ import { Matrix4, Vector3 } from "three";
 import { edgeShiftedBy, flipped, pairIn, shiftedBy } from "./blend-geometry.ts";
 import type { Face, Point, Shape } from "./blend-geometry.ts";
 
+/** @hime5 aredoko-server.blend-copies.copy */
 interface Copy {
   readonly matrix: readonly number[];
   readonly flip: boolean;
   readonly uv: (pair: readonly number[]) => readonly number[];
 }
 
+/** @hime5 aredoko-server.blend-copies.mirror */
 export interface Mirror {
   readonly axes: readonly number[];
   readonly frame: readonly number[];
@@ -19,6 +21,7 @@ export interface Mirror {
   readonly uvShift: readonly number[];
 }
 
+/** @hime5 aredoko-server.blend-copies.repeat */
 export interface Repeat {
   readonly count: number;
   readonly offset: readonly number[];
