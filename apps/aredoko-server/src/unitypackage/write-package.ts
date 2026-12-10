@@ -1,7 +1,7 @@
 import { Array, Effect, HashSet, Option, Stream, String, pipe } from "effect";
 import { Tar } from "effect/encoding";
 
-import { tarEntries, writeTar } from "./tar-stream.ts";
+import { tarEntries, withoutDotSlash, writeTar } from "./tar-stream.ts";
 import type { UnityPackageUnreadable } from "./unity-package-unreadable.ts";
 
 /** @hime5 aredoko-server.write-package.selection */
@@ -24,7 +24,7 @@ const looseEntries = ({ guid, pathname, data }: LooseFile): readonly Tar.Entry[]
 ];
 
 const guidOf = ({ header }: Tar.Entry<UnityPackageUnreadable>): string =>
-  pipe(header.path, String.replace(/^\.\//u, ""), String.split("/"), Array.headNonEmpty);
+  pipe(header.path, withoutDotSlash, String.split("/"), Array.headNonEmpty);
 
 const selected =
   (guids: HashSet.HashSet<string>) =>

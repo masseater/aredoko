@@ -13,8 +13,14 @@ export interface ModelFile {
 /** @hime5 aredoko-desktop.file-urls.tga */
 const TGA = /\.tga$/iu;
 
-/** @hime5 aredoko-desktop.file-urls.inline */
-const INLINE = /^(?:data|blob):/u;
+/** @hime5 aredoko-desktop.file-urls.inline-protocols */
+const INLINE_PROTOCOLS: ReadonlySet<string> = new Set(["data:", "blob:"]);
+
+/** @hime5 aredoko-desktop.file-urls.start-index */
+const START = 0;
+
+/** @hime5 aredoko-desktop.file-urls.last-offset */
+const LAST_OFFSET = 1;
 
 /** @hime5 aredoko-desktop.file-urls.white-pixel */
 const WHITE_PIXEL =
@@ -34,7 +40,13 @@ const urlsOf = (files: readonly ModelFile[]): HashMap.HashMap<string, string> =>
     HashMap.fromIterable,
   );
 
-const stemOf = (name: string): string => pipe(name, String.replace(/\.[^.]+$/u, ""));
+const stemOf = (name: string): string =>
+  pipe(
+    String.lastIndexOf(".")(name),
+    Option.filter((index) => index < name.length - LAST_OFFSET),
+    Option.map((index) => String.slice(START, index)(name)),
+    Option.getOrElse(() => name),
+  );
 
 const similarIn = (urls: HashMap.HashMap<string, string>, name: string): Option.Option<string> =>
   pipe(
@@ -43,10 +55,13 @@ const similarIn = (urls: HashMap.HashMap<string, string>, name: string): Option.
     Option.map(([, url]) => url),
   );
 
+const isInlineUrl = (url: string): boolean =>
+  URL.canParse(url) && INLINE_PROTOCOLS.has(new URL(url).protocol);
+
 const resolverOf =
   (urls: HashMap.HashMap<string, string>) =>
   (url: string): string => {
-    if (INLINE.test(url)) {
+    if (isInlineUrl(url)) {
       return url;
     }
     const name = pipe(

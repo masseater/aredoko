@@ -1,15 +1,25 @@
 import { runMain, whileParentAlive } from "@r_masseater/masseater-utils/node-main";
 import { SERVER_FLAGS } from "aredoko-protocol";
-import { Effect, Layer, String, pipe } from "effect";
+import { Effect, Layer, Option, String, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 
 import { Settings } from "#/settings/index.ts";
 
 import { VERSION, serverLayer } from "./rpc/index.ts";
 
+const extensionOf = (url: string): string => {
+  const { pathname } = new URL(url);
+  return pipe(
+    String.lastIndexOf(".")(pathname),
+    Option.map((index) => String.slice(index)(pathname)),
+    Option.getOrElse(() => ""),
+  );
+};
+
 /** @hime5 aredoko-server.main.embedder-worker */
 const EMBEDDER_WORKER = new URL(
-  pipe(import.meta.url, String.replace(/main(?<extension>\.\w+)$/u, "embedder-worker$<extension>")),
+  `./embedder-worker${extensionOf(import.meta.url)}`,
+  import.meta.url,
 );
 
 /** @hime5 aredoko-server.main.command */

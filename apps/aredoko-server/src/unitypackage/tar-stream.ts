@@ -88,3 +88,14 @@ export const scanBody = Effect.fn("scanBody")(function* scanReferences(
   );
   return Array.fromIterable(references);
 });
+
+/** @hime5 aredoko-server.tar-stream.dot-slash */
+const DOT_SLASH = "./";
+
+/** @internal */
+export const withoutDotSlash = (name: string): string => {
+  if (String.startsWith(DOT_SLASH)(name)) {
+    return String.slice(DOT_SLASH.length)(name);
+  }
+  return name;
+};

@@ -1,9 +1,10 @@
-import { AssetKind as AssetKindSchema, LOOSE_EXTENSIONS } from "aredoko-protocol";
+import { AssetKind as AssetKindSchema, LOOSE_EXTENSIONS, fileNameOf } from "aredoko-protocol";
 import { Array, Option, Record, String, pipe } from "effect";
 
-import { capture } from "#/text/index.ts";
-
 export type AssetKind = typeof AssetKindSchema.Type;
+
+/** @hime5 aredoko-server.kind.next-offset */
+const NEXT = 1;
 
 /** @hime5 aredoko-server.kind.extensions */
 const EXTENSIONS = {
@@ -16,7 +17,14 @@ const EXTENSIONS = {
   script: ["cs", "asmdef", "dll"],
 } as const satisfies Readonly<Record<Exclude<AssetKind, "other">, readonly string[]>>;
 
-const extensionOf = capture({ pattern: /\.(?<extension>[^./]+)$/u, name: "extension" });
+const extensionOf = (pathname: string): Option.Option<string> => {
+  const name = fileNameOf(pathname);
+  return pipe(
+    String.lastIndexOf(".")(name),
+    Option.map((index) => String.slice(index + NEXT)(name)),
+    Option.filter(String.isNonEmpty),
+  );
+};
 
 export const kindOf = (pathname: string): AssetKind =>
   pipe(

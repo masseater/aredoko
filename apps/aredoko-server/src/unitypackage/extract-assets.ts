@@ -1,20 +1,34 @@
-import { Effect, FileSystem, HashMap, Option, Stream, pipe } from "effect";
+import { Effect, FileSystem, HashMap, Option, Schema, Stream, String as Str } from "effect";
 import type { PlatformError } from "effect";
 import type { Tar } from "effect/encoding";
 
-import { tarEntries } from "./tar-stream.ts";
+import { tarEntries, withoutDotSlash } from "./tar-stream.ts";
 import type { UnityPackageUnreadable } from "./unity-package-unreadable.ts";
 
-/** @hime5 aredoko-server.extract-assets.asset-name */
-const ASSET_NAME = /^(?:\.\/)?(?<guid>[0-9a-f]{32})\/asset$/u;
+/** @hime5 aredoko-server.extract-assets.asset-segment */
+const ASSET_SEGMENT = "asset";
 
-const assetGuidOf = ({ header }: Tar.Entry<UnityPackageUnreadable>): Option.Option<string> =>
-  pipe(
-    Option.fromNullishOr(ASSET_NAME.exec(header.path)),
-    Option.filter(() => header.type === "File"),
-    Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
-    Option.flatMap(({ guid }) => Option.fromNullishOr(guid)),
-  );
+/** @hime5 aredoko-server.extract-assets.entry-parts */
+const ENTRY_PARTS = 2;
+
+/** @hime5 aredoko-server.extract-assets.guid */
+const Guid = Schema.String.check(Schema.isPattern(/^[0-9a-f]{32}$/u));
+const isGuid = Schema.is(Guid);
+
+const assetGuidOf = ({ header }: Tar.Entry<UnityPackageUnreadable>): Option.Option<string> => {
+  if (header.type !== "File") {
+    return Option.none();
+  }
+  const parts = Str.split(withoutDotSlash(header.path), "/");
+  if (parts.length !== ENTRY_PARTS) {
+    return Option.none();
+  }
+  const [guid, file = ""] = parts;
+  if (file === ASSET_SEGMENT && isGuid(guid)) {
+    return Option.some(guid);
+  }
+  return Option.none();
+};
 
 const writeBody = (
   entry: Tar.Entry<UnityPackageUnreadable>,
