@@ -5,11 +5,16 @@ import { Array, Effect, FileSystem, Layer, Option, Record, Ref, String as Str, p
 
 import { fetchModel, localEmbedderLayer } from "./embedder.ts";
 
-/** @hime5 aredoko-server.embedder-test.pinned-commit */
-const PINNED_COMMIT = /\/resolve\/[0-9a-f]{40}\//u;
+/** @hime5 aredoko-server.embedder-test.commit-length */
+const COMMIT_LENGTH = 40;
 
-/** @hime5 aredoko-server.embedder-test.weights */
-const WEIGHTS = /\.onnx/u;
+/** @hime5 aredoko-server.embedder-test.next-segment */
+const NEXT_SEGMENT = 1;
+
+/** @hime5 aredoko-server.embedder-test.weights-extension */
+const WEIGHTS_EXTENSION = ".onnx";
+
+const mentionsWeights = (message: string): boolean => Str.includes(WEIGHTS_EXTENSION)(message);
 
 /** @hime5 aredoko-server.embedder-test.not-found */
 const NOT_FOUND = 404;
@@ -46,7 +51,24 @@ const respond = (url: string): Response =>
     }),
   );
 
-const unpinned = (url: string): boolean => !PINNED_COMMIT.test(url);
+const isHexChar = (ch: string): boolean => (ch >= "0" && ch <= "9") || (ch >= "a" && ch <= "f");
+
+const isCommitSha = (segment: string): boolean =>
+  segment.length === COMMIT_LENGTH && Array.every(Str.split(segment, ""), isHexChar);
+
+const isPinned = (url: string): boolean => {
+  if (!URL.canParse(url)) {
+    return false;
+  }
+  const segments = pipe(new URL(url).pathname, Str.split("/"), Array.filter(Str.isNonEmpty));
+  return pipe(
+    Array.findFirstIndex(segments, (segment) => segment === "resolve"),
+    Option.flatMap((index) => Array.get(segments, index + NEXT_SEGMENT)),
+    Option.exists(isCommitSha),
+  );
+};
+
+const unpinned = (url: string): boolean => !isPinned(url);
 
 const replaceFetch = (fetch: typeof env.fetch): Effect.Effect<void> =>
   Effect.sync(() => {
@@ -102,12 +124,7 @@ layer(nodeServices, { excludeTestServices: true })("embedder", (it) => {
       const afterLoad = yield* Ref.get(requested);
 
       expect(afterLoad).toStrictEqual(duringFetch);
-      expect(
-        pipe(
-          failures,
-          Array.map((failure) => WEIGHTS.test(failure)),
-        ),
-      ).toStrictEqual([false, true]);
+      expect(pipe(failures, Array.map(mentionsWeights))).toStrictEqual([false, true]);
     }),
   );
 });

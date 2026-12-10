@@ -2,8 +2,19 @@ import { fileNameOf } from "aredoko-protocol";
 import type { BoothItem } from "aredoko-protocol";
 import { Array, Option, String, pipe } from "effect";
 
-export const nameOf = (path: string): string =>
-  pipe(fileNameOf(path), String.replace(/\.unitypackage$/iu, ""));
+/** @hime5 aredoko-server.name.package-extension */
+const PACKAGE_EXTENSION = ".unitypackage";
+
+/** @hime5 aredoko-server.name.start-index */
+const START = 0;
+
+export const nameOf = (path: string): string => {
+  const fileName = fileNameOf(path);
+  if (String.endsWith(PACKAGE_EXTENSION)(String.toLowerCase(fileName))) {
+    return String.slice(START, fileName.length - PACKAGE_EXTENSION.length)(fileName);
+  }
+  return fileName;
+};
 
 const boothWords = ({ name, shop, tags }: typeof BoothItem.Type): readonly string[] => [
   name,

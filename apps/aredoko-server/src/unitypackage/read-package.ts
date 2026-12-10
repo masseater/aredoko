@@ -1,7 +1,7 @@
 import { Array, Effect, Option, Record, Schema, Stream, String, pipe } from "effect";
 import type { Tar } from "effect/encoding";
 
-import { referencesIn, scanBody, tarEntries } from "./tar-stream.ts";
+import { referencesIn, scanBody, tarEntries, withoutDotSlash } from "./tar-stream.ts";
 import type { UnityPackageUnreadable } from "./unity-package-unreadable.ts";
 
 /** @hime5 aredoko-server.read-package.inline-asset-bytes */
@@ -39,8 +39,7 @@ const decoder = new TextDecoder();
 /** @hime5 aredoko-server.read-package.latin-one */
 const latin1 = new TextDecoder("latin1");
 
-const partsOf = (name: string): readonly string[] =>
-  pipe(name, String.replace(/^\.\//u, ""), String.split("/"));
+const partsOf = (name: string): readonly string[] => pipe(name, withoutDotSlash, String.split("/"));
 
 const splitName = ({
   header,

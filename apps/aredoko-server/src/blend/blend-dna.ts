@@ -67,8 +67,8 @@ const NEXT = 1;
 /** @hime5 aredoko-server.blend-dna.single */
 const SINGLE = 1;
 
-/** @hime5 aredoko-server.blend-dna.pointer-name */
-const POINTER_NAME = /^\(?\*/u;
+const isPointerName = (name: string): boolean =>
+  String.startsWith("*")(name) || String.startsWith("(*")(name);
 
 /** @hime5 aredoko-server.blend-dna.array-dimension */
 const ARRAY_DIMENSION = /\[(?<length>\d+)\]/gu;
@@ -122,7 +122,7 @@ const baseOf = (name: string): string =>
   );
 
 const fieldSize = (tables: Tables, type: number, name: string): number => {
-  if (POINTER_NAME.test(name)) {
+  if (isPointerName(name)) {
     return tables.pointer * countOf(name);
   }
   return (tables.lengths[type] ?? NUL) * countOf(name);
@@ -138,7 +138,7 @@ const fieldsAt = (
   const [, fields] = Array.mapAccum(places, NUL, (offset, place) => {
     const name = tables.names[shortAt(reading, place + SHORT_BYTES)] ?? "";
     const size = fieldSize(tables, shortAt(reading, place), name);
-    const field = { offset, size, pointer: POINTER_NAME.test(name), count: countOf(name) };
+    const field = { offset, size, pointer: isPointerName(name), count: countOf(name) };
     return [offset + size, [baseOf(name), field] as const] as const;
   });
   return [fields, at + INT_BYTES + count * FIELD_BYTES];
