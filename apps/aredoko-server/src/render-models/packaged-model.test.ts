@@ -5,7 +5,8 @@ import type { LooseFile } from "#/unitypackage/index.ts";
 
 import { readModel, readModelPart } from "./read-model.ts";
 import { putRender } from "./render-jobs.ts";
-import {
+
+const {
   FIRST,
   MAIN_FILE,
   MATERIAL,
@@ -15,7 +16,7 @@ import {
   dataInTemporaryFolder,
   encoded,
   stagingExists,
-} from "./render.test.support.ts";
+} = aredoko.render;
 
 /** @hime5 aredoko-server.packaged-model-test.model-guid */
 const MODEL_GUID = "0123456789abcdef0123456789abcdef";

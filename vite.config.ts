@@ -9,10 +9,7 @@ export default defineConfig({
       production: true,
       entry: ["**/*.test.html"],
       ignoreDependencies: ["@effect/language-service"],
-      ignoreExports: [{ file: "**/generated/**", exports: ["*"] }],
       overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
-      duplicates: { ignore: ["**/generated/**"] },
-      health: { ignore: ["**/generated/**"] },
       framework: [
         {
           name: "tauri",

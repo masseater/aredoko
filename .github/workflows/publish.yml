@@ -1,5 +1,7 @@
 name: publish
 
+run-name: publish ${{ inputs.workspace }}
+
 on:
   workflow_dispatch:
     inputs:
@@ -13,10 +15,10 @@ permissions: {}
 jobs:
   publish:
     permissions:
-      actions: read
+      actions: write
       contents: write
       id-token: write
-    uses: masseater/ecosystems/.github/workflows/publish.yml@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+    uses: masseater/ecosystems/.github/workflows/publish.yml@ccc2b1b226c41ae5852cf3b6687090247f31774c
     with:
       workspace: ${{ inputs.workspace }}
     secrets:

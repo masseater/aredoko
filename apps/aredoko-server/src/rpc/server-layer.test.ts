@@ -18,7 +18,7 @@ import { VERSION } from "./handlers.ts";
 import { serverLayer } from "./server-layer.ts";
 
 /** @hime5 aredoko-server.server-layer-test.embedder-worker */
-const EMBEDDER_WORKER = new URL("./embedder-worker.test.support.ts", import.meta.url);
+const EMBEDDER_WORKER = new URL("./embedder-worker.test.worklet.ts", import.meta.url);
 
 /** @hime5 aredoko-server.server-layer-test.wrong-token */
 const WRONG_TOKEN = "wrong";

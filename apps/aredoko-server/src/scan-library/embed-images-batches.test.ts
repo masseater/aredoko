@@ -5,13 +5,8 @@ import { ASSET_ORDER, EMBEDDING } from "#/database/index.ts";
 import { Embedder } from "#/embedding/index.ts";
 
 import { embedImages } from "./embed-images.ts";
-import {
-  addImages,
-  addPackage,
-  embedderOf,
-  imageStates,
-  indexInTemporaryFolder,
-} from "./library.test.support.ts";
+
+const { addImages, addPackage, embedderOf, imageStates, indexInTemporaryFolder } = aredoko.library;
 
 /** @hime5 aredoko-server.embed-images-batches-test.good */
 const GOOD = 1;

@@ -7,8 +7,9 @@ import { EMBEDDING } from "#/database/index.ts";
 import { Embedder } from "#/embedding/index.ts";
 import { decodeRows, firstId } from "#/sql/index.ts";
 
-import { embedderOf, indexInTemporaryFolder, recordingEmbedder } from "./library.test.support.ts";
 import { putProjectAssets } from "./project-assets.ts";
+
+const { embedderOf, indexInTemporaryFolder, recordingEmbedder } = aredoko.library;
 
 /** @hime5 aredoko-server.project-assets-test.project */
 const PROJECT = "/projects/World";

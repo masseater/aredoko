@@ -1,4 +1,5 @@
-import type { AssetKind } from "aredoko-protocol";
+import { AssetKind } from "aredoko-protocol";
+import { Array, Record, pipe } from "effect";
 
 /** @hime5 aredoko-desktop.asset-kinds.kind-labels */
 export const KIND_LABELS: Readonly<Record<typeof AssetKind.Type, string>> = {
@@ -14,15 +15,7 @@ export const KIND_LABELS: Readonly<Record<typeof AssetKind.Type, string>> = {
   other: "その他",
 };
 
-/** @hime5 aredoko-desktop.asset-kinds.searchable-kinds */
-export const SEARCHABLE_KINDS: readonly (typeof AssetKind.Type)[] = [
-  "texture",
-  "model",
-  "material",
-  "prefab",
-  "shader",
-  "animation",
-  "audio",
-  "scene",
-  "script",
-];
+export const SEARCHABLE_KINDS: readonly (typeof AssetKind.Type)[] = pipe(
+  Record.values(AssetKind.enums),
+  Array.filter((kind) => kind !== AssetKind.enums.other),
+);

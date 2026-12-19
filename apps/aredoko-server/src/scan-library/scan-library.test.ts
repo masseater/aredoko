@@ -6,15 +6,11 @@ import { Embedder } from "#/embedding/index.ts";
 import type { LooseFile } from "#/unitypackage/index.ts";
 
 import { Blm } from "./blm.ts";
-import {
-  addFolderSource,
-  countOf,
-  embedderOf,
-  indexInTemporaryFolder,
-  recordingEmbedder,
-} from "./library.test.support.ts";
 import { blmLinker } from "./link-blm.ts";
 import { scanLibrary } from "./scan-library.ts";
+
+const { addFolderSource, countOf, embedderOf, indexInTemporaryFolder, recordingEmbedder } =
+  aredoko.library;
 
 /** @hime5 aredoko-server.scan-library-test.package */
 const PACKAGE = "Cabin.unitypackage";
