@@ -1,11 +1,13 @@
 import { open } from "@tauri-apps/plugin-dialog";
 import { ARCHIVE_EXTENSIONS, LOOSE_EXTENSIONS } from "aredoko-protocol";
-import { Array, Effect, Option, Record, pipe } from "effect";
+import { Array, Effect, Option, pipe } from "effect";
 
 /** @hime5 aredoko-desktop.pickers.pickable-extensions */
 const PICKABLE_EXTENSIONS = [
   ...ARCHIVE_EXTENSIONS,
-  ...pipe(Record.values(LOOSE_EXTENSIONS), Array.flatten),
+  ...LOOSE_EXTENSIONS.texture,
+  ...LOOSE_EXTENSIONS.model,
+  ...LOOSE_EXTENSIONS.audio,
 ];
 
 /** @hime5 aredoko-desktop.pickers.filter */

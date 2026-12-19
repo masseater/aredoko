@@ -1,8 +1,29 @@
+/** @hime5 aredoko-protocol.extensions.texture-extensions */
+const TEXTURE_EXTENSIONS = [
+  "png",
+  "jpg",
+  "jpeg",
+  "tga",
+  "psd",
+  "tif",
+  "tiff",
+  "bmp",
+  "exr",
+  "hdr",
+  "gif",
+] as const;
+
+/** @hime5 aredoko-protocol.extensions.model-extensions */
+const MODEL_EXTENSIONS = ["fbx", "obj", "blend", "dae", "3ds", "glb", "gltf", "vrm"] as const;
+
+/** @hime5 aredoko-protocol.extensions.audio-extensions */
+const AUDIO_EXTENSIONS = ["wav", "mp3", "ogg", "flac", "aif", "aiff"] as const;
+
 /** @hime5 aredoko-protocol.extensions.loose-extensions */
 export const LOOSE_EXTENSIONS = {
-  texture: ["png", "jpg", "jpeg", "tga", "psd", "tif", "tiff", "bmp", "exr", "hdr", "gif"],
-  model: ["fbx", "obj", "blend", "dae", "3ds", "glb", "gltf", "vrm"],
-  audio: ["wav", "mp3", "ogg", "flac", "aif", "aiff"],
+  texture: TEXTURE_EXTENSIONS,
+  model: MODEL_EXTENSIONS,
+  audio: AUDIO_EXTENSIONS,
 } as const;
 
 /** @hime5 aredoko-protocol.extensions.archive-extensions */

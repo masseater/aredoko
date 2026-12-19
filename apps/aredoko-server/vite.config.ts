@@ -4,7 +4,7 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   plugins: [lapse()],
-  test: { server: { deps: { inline: ["@effect/vitest"] } } },
+  test: { setupFiles: ["./src/vitest.setup.ts"], server: { deps: { inline: ["@effect/vitest"] } } },
   pack: {
     entry: { main: "src/main.ts", "embedder-worker": "src/embedder-worker.ts" },
     outDir: "dist",

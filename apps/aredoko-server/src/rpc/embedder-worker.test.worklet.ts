@@ -5,16 +5,16 @@ import { RpcServer } from "effect/rpc";
 
 import { EmbedderRpcs } from "#/embedding/index.ts";
 
-/** @hime5 aredoko-server.embedder-worker-test-support.device */
+/** @hime5 aredoko-server.embedder-worker-test-worklet.device */
 const DEVICE = "test";
 
-/** @hime5 aredoko-server.embedder-worker-test-support.vector-dimensions */
+/** @hime5 aredoko-server.embedder-worker-test-worklet.vector-dimensions */
 const VECTOR_DIMENSIONS = 768;
 
-/** @hime5 aredoko-server.embedder-worker-test-support.unit */
+/** @hime5 aredoko-server.embedder-worker-test-worklet.unit */
 const UNIT = 1;
 
-/** @hime5 aredoko-server.embedder-worker-test-support.vector */
+/** @hime5 aredoko-server.embedder-worker-test-worklet.vector */
 const VECTOR = Array.makeBy(VECTOR_DIMENSIONS, () => UNIT);
 
 const vectorsFor = (inputs: readonly unknown[]): Effect.Effect<readonly (readonly number[])[]> =>
@@ -25,7 +25,7 @@ const vectorsFor = (inputs: readonly unknown[]): Effect.Effect<readonly (readonl
     ),
   );
 
-/** @hime5 aredoko-server.embedder-worker-test-support.handlers-layer */
+/** @hime5 aredoko-server.embedder-worker-test-worklet.handlers-layer */
 const handlersLayer = EmbedderRpcs.toLayer(
   EmbedderRpcs.of({
     Device: () => Effect.succeed(DEVICE),
@@ -35,7 +35,7 @@ const handlersLayer = EmbedderRpcs.toLayer(
   }),
 );
 
-/** @hime5 aredoko-server.embedder-worker-test-support.worker-layer */
+/** @hime5 aredoko-server.embedder-worker-test-worklet.worker-layer */
 const workerLayer = RpcServer.layer(EmbedderRpcs).pipe(
   Layer.provide(handlersLayer),
   Layer.provide(RpcServer.layerProtocolWorkerRunner),

@@ -7,7 +7,8 @@ import { firstId } from "#/sql/index.ts";
 
 import { readModel, readModelPart } from "./read-model.ts";
 import { failRender, putRender, renderJobs } from "./render-jobs.ts";
-import {
+
+const {
   FIRST,
   MAIN_FILE,
   MATERIAL,
@@ -17,7 +18,7 @@ import {
   dataInTemporaryFolder,
   encoded,
   stateOf,
-} from "./render.test.support.ts";
+} = aredoko.render;
 
 /** @hime5 aredoko-server.render-test.many-failures */
 const MANY_FAILURES = 12;

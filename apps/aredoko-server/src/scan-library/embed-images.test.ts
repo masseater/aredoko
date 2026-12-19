@@ -6,7 +6,8 @@ import { EMBEDDING } from "#/database/index.ts";
 import { Embedder } from "#/embedding/index.ts";
 
 import { embedImages } from "./embed-images.ts";
-import {
+
+const {
   addImages,
   addPackage,
   countOf,
@@ -14,7 +15,7 @@ import {
   imageStates,
   indexInTemporaryFolder,
   vectorsFor,
-} from "./library.test.support.ts";
+} = aredoko.library;
 
 /** @hime5 aredoko-server.embed-images-test.good */
 const GOOD = 1;
