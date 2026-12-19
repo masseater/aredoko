@@ -49,7 +49,7 @@ export default defineConfig({
       ],
     },
     "cloudflare/skills": {
-      commit: "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      commit: "632f781b4a1f889050af7dbf70e83375135ba1ad",
       root: "skills",
       skills: ["cloudflare", "workers-best-practices"],
     },
@@ -63,7 +63,7 @@ export default defineConfig({
       skills: ["elysiajs"],
     },
     "feature-sliced/skills": {
-      commit: "5e95aaebb84541742686e56352b7569acf4306f1",
+      commit: "0707f9e409bffaec0a1e8ae7ed7e629b03b981c0",
       skills: ["feature-sliced-design"],
     },
     "mkosir/typescript-style-guide": {
@@ -72,12 +72,12 @@ export default defineConfig({
       skills: ["typescript-discriminated-unions", "typescript-variables"],
     },
     "obra/superpowers": {
-      commit: "22f0b463e7a5e579904dd6211a520321035526f7",
+      commit: "522986dabe61efd8bee711a6ffe30df679cf6195",
       root: "skills",
       skills: ["systematic-debugging", "verification-before-completion"],
     },
     "philtzjp/skills": {
-      commit: "c564444ab816e9f1eb69f6625831ceb3a4bcadad",
+      commit: "c1342d827cb4a5ae8e7db4fae922732822e848a5",
       root: ".agents/skills",
       skills: [
         "analytics",
@@ -90,7 +90,7 @@ export default defineConfig({
       ],
     },
     "remotion-dev/skills": {
-      commit: "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      commit: "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
       root: "skills",
       skills: [
         "remotion-best-practices",
@@ -102,7 +102,7 @@ export default defineConfig({
       ],
     },
     "shadcn-ui/ui": {
-      commit: "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      commit: "b37b8de86abf8da35698ac8a0249118959330ed6",
       root: "skills",
       skills: ["shadcn"],
     },

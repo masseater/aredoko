@@ -28,11 +28,11 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.24.0",
+      "version": "12.29.0",
       "onFail": "download"
     }
   },
   "engines": {
-    "node": "v26.13.1"
+    "node": "26.15.1"
   }
 }
