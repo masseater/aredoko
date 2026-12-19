@@ -86,9 +86,9 @@ const jsonOf = (glb: Uint8Array): string => {
 };
 
 const countOf = (gltf: Gltf, accessor: number): number =>
-  Option.getOrElse(
-    Option.map(Array.get(gltf.accessors, accessor), ({ count }) => count),
-    () => NONE,
+  Array.get(gltf.accessors, accessor).pipe(
+    Option.map(({ count }) => count),
+    Option.getOrElse(() => NONE),
   );
 
 const shapesOf = (gltf: Gltf): readonly { vertices: number; triangles: number }[] =>

@@ -1,4 +1,4 @@
-import { Array, Option, pipe } from "effect";
+import { Array, Option, pipe, Number as Num } from "effect";
 
 import type { Edge } from "./blend-edges.ts";
 import { dot, normalIn } from "./blend-geometry.ts";
@@ -64,7 +64,10 @@ const bent =
     pipe(
       Option.all([Array.get(group, NONE), Array.get(group, NEXT)]),
       Option.map(([first, second]) => {
-        const cosine = Math.min(Math.max(dot([first.normal, second.normal]), AWAY), UNIT);
+        const cosine = Num.clamp(dot([first.normal, second.normal]), {
+          minimum: AWAY,
+          maximum: UNIT,
+        });
         return Math.acos(cosine) > angle;
       }),
       Option.getOrElse(() => false),

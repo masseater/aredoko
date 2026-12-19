@@ -1,4 +1,4 @@
-import { cn } from "@r_masseater/masseater-utils/ui/cn";
+import { cn } from "@r_masseater/react-ui/cn";
 import type { SearchResult } from "aredoko-protocol";
 import type { ReactNode } from "react";
 

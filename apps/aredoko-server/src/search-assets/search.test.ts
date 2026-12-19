@@ -150,16 +150,20 @@ const addAsset = Effect.fn("addAsset")(function* addAsset({
     sql`insert into assets(package_id, guid, pathname, kind, text)
       values (${packageId}, ${pathname}, ${pathname}, ${kind}, ${text}) returning id`,
   );
-  yield* Effect.forEach(
-    Option.toArray(textNearness),
-    (nearness) =>
-      sql`insert into text_vectors(rowid, embedding)
+  yield* textNearness.pipe(
+    Option.match({
+      onNone: () => Effect.void,
+      onSome: (nearness) =>
+        sql`insert into text_vectors(rowid, embedding)
           values (cast(${id} as integer), ${vectorBytes(vectorOf(nearness))})`,
-    { concurrency: 1 },
+    }),
   );
-  yield* Effect.forEach(Option.toArray(imageNearness), (nearness) => addImageVector(id, nearness), {
-    concurrency: 1,
-  });
+  yield* imageNearness.pipe(
+    Option.match({
+      onNone: () => Effect.void,
+      onSome: (nearness) => addImageVector(id, nearness),
+    }),
+  );
 });
 
 const addAssets = Effect.fn("addAssets")(function* addAssets(assets: readonly Asset[]) {

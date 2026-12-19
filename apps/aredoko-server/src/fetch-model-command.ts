@@ -12,5 +12,5 @@ const command = Command.make(
 );
 
 export const runFetchModel = (): void => {
-  runMain("aredoko-fetch-model")(Command.run(command, { version: VERSION }));
+  command.pipe(Command.run({ version: VERSION }), runMain("aredoko-fetch-model"));
 };

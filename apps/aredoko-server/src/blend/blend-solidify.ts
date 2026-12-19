@@ -1,4 +1,4 @@
-import { Array, Option, pipe } from "effect";
+import { Array, Option, pipe, Number as Num } from "effect";
 
 import {
   dot,
@@ -64,7 +64,7 @@ const cornerAngle = (points: readonly Point[], face: Face, at: number): number =
       [here, AWAY],
     ]),
   );
-  const cosine = Math.min(Math.max(dot([before, after]), AWAY), UNIT);
+  const cosine = Num.clamp(dot([before, after]), { minimum: AWAY, maximum: UNIT });
   return Math.acos(cosine);
 };
 

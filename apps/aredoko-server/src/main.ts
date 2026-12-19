@@ -38,4 +38,4 @@ const command = Command.make(
   },
 );
 
-runMain("aredoko-server")(Command.run(command, { version: VERSION }));
+command.pipe(Command.run({ version: VERSION }), runMain("aredoko-server"));

@@ -91,7 +91,7 @@ const serverUrlLayer = Layer.effect(
   ServerUrl,
   Effect.gen(function* serverUrl() {
     const context = yield* Effect.context<FileSystem.FileSystem | Path.Path | Settings>();
-    return { url: awaitEndpoint(Effect.provideContext(endpointText, context)) };
+    return { url: endpointText.pipe(Effect.provideContext(context), awaitEndpoint) };
   }),
 );
 

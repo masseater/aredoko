@@ -67,9 +67,9 @@ export const intArray = ({ file, block, length }: Sized): Option.Option<Int32Arr
 export const named =
   (name: string): Matches =>
   (instance) =>
-    Option.getOrElse(
-      Option.map(textOf({ instance, names: ["name"] }), (text) => text === name),
-      () => false,
+    textOf({ instance, names: ["name"] }).pipe(
+      Option.map((text) => text === name),
+      Option.getOrElse(() => false),
     );
 
 const storageOf = (attribute: Instance): string => {

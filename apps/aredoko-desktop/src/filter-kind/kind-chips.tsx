@@ -1,4 +1,4 @@
-import { ScrollChipRow } from "@r_masseater/masseater-utils/skerm";
+import { ScrollChipRow } from "@r_masseater/react-ui/skerm";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
