@@ -1,4 +1,4 @@
-import { NextPageTrigger } from "@r_masseater/masseater-utils/ui/next-page-trigger";
+import { NextPageTrigger } from "@r_masseater/react-ui/next-page-trigger";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 

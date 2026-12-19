@@ -1,4 +1,4 @@
-import { cn } from "@r_masseater/masseater-utils/ui/cn";
+import { cn } from "@r_masseater/react-ui/cn";
 import { Switch as SwitchPrimitive } from "radix-ui";
 import type { ReactNode } from "react";
 

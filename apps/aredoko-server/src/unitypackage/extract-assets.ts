@@ -54,12 +54,12 @@ export const extractAssets = Effect.fn("extractAssets")(function* extractAssets(
   const entries = yield* tarEntries(path);
   yield* entries.pipe(
     Stream.mapEffect((entry) =>
-      Option.match(
-        Option.flatMap(assetGuidOf(entry), (guid) => HashMap.get(destinations, guid)),
-        {
+      assetGuidOf(entry).pipe(
+        Option.flatMap((guid) => HashMap.get(destinations, guid)),
+        Option.match({
           onNone: () => Effect.void,
           onSome: (destination) => writeBody(entry, destination),
-        },
+        }),
       ),
     ),
     Stream.runDrain,

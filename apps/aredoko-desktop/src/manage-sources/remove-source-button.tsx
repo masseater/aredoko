@@ -1,4 +1,4 @@
-import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { Button } from "@r_masseater/react-ui/button";
 import { Trash2 } from "lucide-react";
 import { useCallback } from "react";
 import type { ReactNode } from "react";

@@ -66,7 +66,7 @@ const retryingScan = Effect.fn("retryingScan")(function* retryingScan({
   const blm = yield* blmLinker;
   const retry = yield* FiberHandle.make();
   const scheduleScan = (wait: Duration.Duration): Effect.Effect<void> =>
-    FiberHandle.run(retry, Effect.andThen(Effect.sleep(wait), requestScan)).pipe(Effect.asVoid);
+    wait.pipe(Effect.sleep, Effect.andThen(requestScan), FiberHandle.run(retry), Effect.asVoid);
   const scan = scanLibrary({
     blm,
     report: (current) => Ref.set(activity, current),

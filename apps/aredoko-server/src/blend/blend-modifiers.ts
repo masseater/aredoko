@@ -1,4 +1,4 @@
-import { Array, Option, pipe } from "effect";
+import { Array, Option, pipe, Number as Num } from "effect";
 import { Box3, Matrix4, Vector3 } from "three";
 
 import { beveled } from "./blend-bevel.ts";
@@ -219,7 +219,7 @@ const subdivisionOf = (
   data: Instance,
   names: Readonly<{ levels: string; crease: number; simple: (value: number) => boolean }>,
 ): Modifier => {
-  const levels = Math.min(Math.max(int(data, names.levels), NONE), MAX_LEVELS);
+  const levels = Num.clamp(int(data, names.levels), { minimum: NONE, maximum: MAX_LEVELS });
   const rules = {
     smooth: !names.simple(int(data, "subdivType") + int(data, "simple")),
     corners: int(data, "boundary_smooth") === PRESERVE_CORNERS,

@@ -33,7 +33,10 @@ const BYTE_MAX = 255;
 const unsigned = (value: number): number => ((value % BYTE) + BYTE) % BYTE;
 
 const byteOf = (edge: Instance, name: string): number =>
-  unsigned(Option.getOrElse(intOf({ instance: edge, names: [name] }), () => NONE)) / BYTE_MAX;
+  intOf({ instance: edge, names: [name] }).pipe(
+    Option.getOrElse(() => NONE),
+    unsigned,
+  ) / BYTE_MAX;
 
 const legacyEdges = (mesh: Instance): Option.Option<readonly Edge[]> =>
   pipe(

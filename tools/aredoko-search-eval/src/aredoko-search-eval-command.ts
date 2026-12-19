@@ -38,5 +38,5 @@ const command = Command.make(
 );
 
 export const runAredokoSearchEval = (): void => {
-  runMain("search-eval")(Command.run(command, { version: "0.0.0" }));
+  command.pipe(Command.run({ version: "0.0.0" }), runMain("search-eval"));
 };

@@ -1,4 +1,4 @@
-import { Array, Option, String, pipe } from "effect";
+import { Array, Option, String, pipe, Number as Num } from "effect";
 import { Matrix4, Vector3 } from "three";
 
 import { surfaceOf } from "./blend-material.ts";
@@ -96,7 +96,7 @@ const groupsOf = (mesh: MeshData): readonly Group[] => {
   const slots = Math.max(mesh.slots.length, NEXT);
   const buckets = Array.makeBy(slots, (): number[] => []);
   for (const [face, material] of mesh.materials.entries()) {
-    const slot = Math.min(Math.max(material, NONE), slots - NEXT);
+    const slot = Num.clamp(material, { minimum: NONE, maximum: slots - NEXT });
     Option.map(Array.get(buckets, slot), (bucket) => bucket.push(...trianglesOf(mesh, face)));
   }
   return pipe(

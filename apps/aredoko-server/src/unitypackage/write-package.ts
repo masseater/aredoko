@@ -39,8 +39,9 @@ const collect =
     Option.match(Option.liftPredicate(entry, selected(guids)), {
       onNone: () => Effect.succeedNone,
       onSome: ({ header }) =>
-        Effect.map(Stream.mkUint8Array(entry.body), (body) =>
-          Option.some(Tar.file(header.path, body)),
+        entry.body.pipe(
+          Stream.mkUint8Array,
+          Effect.map((body) => Option.some(Tar.file(header.path, body))),
         ),
     });
 

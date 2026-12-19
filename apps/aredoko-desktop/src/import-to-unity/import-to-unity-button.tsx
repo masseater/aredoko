@@ -1,4 +1,4 @@
-import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { Button } from "@r_masseater/react-ui/button";
 import { useMutation } from "@tanstack/react-query";
 import { Check, Import } from "lucide-react";
 import { useCallback } from "react";

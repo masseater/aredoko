@@ -53,21 +53,23 @@ const vectorRankings = Effect.fn("vectorRankings")(function* rankByVector(
       where v.embedding match ${vector} and k = ${candidates}`;
   const nearestTexts = sql`select rowid as id, distance from text_vectors
       where embedding match ${vector} and k = ${candidates}`;
-  const images = yield* decodeRows(HitRow)(
-    Option.match(restriction, {
+  const images = yield* restriction.pipe(
+    Option.match({
       onNone: () => nearestImages,
       onSome: (inScope) =>
         sql`${nearestImages} and v.rowid in (
           select scoped.id from images scoped join assets a on a.id = scoped.asset_id
           where ${inScope})`,
     }),
+    decodeRows(HitRow),
   );
-  const texts = yield* decodeRows(HitRow)(
-    Option.match(restriction, {
+  const texts = yield* restriction.pipe(
+    Option.match({
       onNone: () => nearestTexts,
       onSome: (inScope) =>
         sql`${nearestTexts} and rowid in (select a.id from assets a where ${inScope})`,
     }),
+    decodeRows(HitRow),
   );
   return [hitsOf(images), hitsOf(texts)] as const;
 });
@@ -85,8 +87,8 @@ const nameRanking = Effect.fn("nameRanking")(function* rankByName(
         Array.map((term) => sql`(instr(lower(text), ${term}) > 0)`),
         sql.join(" + ", false),
       );
-      return ids(
-        Option.match(restriction, {
+      return restriction.pipe(
+        Option.match({
           onNone: () =>
             sql`select id from assets where (${hits}) > 0
           order by (${hits}) desc, length(pathname) limit ${CANDIDATES}`,
@@ -94,6 +96,7 @@ const nameRanking = Effect.fn("nameRanking")(function* rankByName(
             sql`select a.id from assets a where (${hits}) > 0 and ${inScope}
           order by (${hits}) desc, length(a.pathname) limit ${CANDIDATES}`,
         }),
+        ids,
       );
     },
   });

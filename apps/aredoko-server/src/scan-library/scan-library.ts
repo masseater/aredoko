@@ -41,10 +41,11 @@ export const scanLibrary = Effect.fn("scanLibrary")(function* scanWholeLibrary<
   if (texts) {
     return images;
   }
-  return Option.some(
-    Option.match(images, {
+  return images.pipe(
+    Option.match({
       onNone: () => TEXT_RETRY,
       onSome: (wait) => Duration.min(wait, TEXT_RETRY),
     }),
+    Option.some,
   );
 });

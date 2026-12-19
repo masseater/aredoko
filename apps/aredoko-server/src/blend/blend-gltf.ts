@@ -114,7 +114,12 @@ const storeOf = (pngs: HashMap.HashMap<number, Uint8Array>): Store => {
   const texture = (key: number): Option.Option<number> =>
     pipe(
       Option.fromNullishOr(cached.get(key)),
-      Option.orElse(() => Option.map(HashMap.get(pngs, key), (png) => created(key, png))),
+      Option.orElse(() =>
+        pngs.pipe(
+          HashMap.get(key),
+          Option.map((png) => created(key, png)),
+        ),
+      ),
     );
   const document = (meshes: readonly object[]): Document => ({ views, ...lists, meshes });
   return { add, view, texture, document };
