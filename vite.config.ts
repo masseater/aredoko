@@ -21,6 +21,18 @@ export default defineConfig({
       rules: { "coverage-gaps": "off" },
     },
     run: { remoteCache: "https://task-cache.masseater.dev/projects/aredoko" },
+    tools: {
+      dotnet: {
+        version: "11.0.101",
+        base: "https://builds.dotnet.microsoft.com/dotnet/Sdk/{version}",
+        assets: {
+          "linux-x64": "dotnet-sdk-{version}-linux-x64.tar.gz",
+          "linux-arm64": "dotnet-sdk-{version}-linux-arm64.tar.gz",
+          "darwin-arm64": "dotnet-sdk-{version}-osx-arm64.tar.gz",
+          "win32-x64": "dotnet-sdk-{version}-win-x64.zip",
+        },
+      },
+    },
   })),
   skills: {
     "artouc/stop-describe-ui": {

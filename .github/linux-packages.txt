@@ -17,4 +17,3 @@ libwebkit2gtk-4.1-dev
 libxdo-dev
 mesa-vulkan-drivers
 ffmpeg
-dotnet-sdk-8.0
