@@ -151,6 +151,20 @@ minimumReleaseAgeExclude:
   - effect
   - "@effect/*"
   - "@alchemy.run/*"
+  - vite-plus
+  - oxlint
+  - oxlint-tsgolint
+  - oxlint-plugin-eslint
+  - oxfmt
+  - tsrs
+  - vitest
+  - "@voidzero-dev/*"
+  - "@oxlint/*"
+  - "@oxlint-tsgolint/*"
+  - "@oxfmt/*"
+  - "@oxc-project/*"
+  - "@tsrs/*"
+  - "@vitest/*"
 
 cargo:
   enabled: true
