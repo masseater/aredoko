@@ -76,19 +76,6 @@ export default defineConfig({
       root: "skills",
       skills: ["systematic-debugging", "verification-before-completion"],
     },
-    "philtzjp/skills": {
-      commit: "c564444ab816e9f1eb69f6625831ceb3a4bcadad",
-      root: ".agents/skills",
-      skills: [
-        "analytics",
-        "db",
-        "e2etest",
-        "errorpage",
-        "japanese",
-        "knowledge-elicitation",
-        "m4l-project",
-      ],
-    },
     "remotion-dev/skills": {
       commit: "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       root: "skills",
