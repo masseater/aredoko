@@ -16,7 +16,7 @@ export interface Pixels {
   readonly rgba: Uint8Array;
 }
 
-const fitted = Effect.fn("fitted")(function* fitted(path: string, input: string | Uint8Array) {
+const fitted = Effect.fn(function* fitted(path: string, input: string | Uint8Array) {
   const buffer = yield* Effect.tryPromise({
     try: () =>
       sharp(input)
@@ -35,20 +35,17 @@ const fitted = Effect.fn("fitted")(function* fitted(path: string, input: string 
 });
 
 /** @internal */
-export const imagePreview = Effect.fn("imagePreview")(function* imagePreview(path: string) {
+export const imagePreview = Effect.fn(function* imagePreview(path: string) {
   return yield* fitted(path, path);
 });
 
 /** @internal */
-export const normalizePng = Effect.fn("normalizePng")(function* normalizePng(
-  path: string,
-  image: Uint8Array,
-) {
+export const normalizePng = Effect.fn(function* normalizePng(path: string, image: Uint8Array) {
   return yield* fitted(path, image);
 });
 
 /** @internal */
-export const pixelsPreview = Effect.fn("pixelsPreview")(function* pixelsPreview(
+export const pixelsPreview = Effect.fn(function* pixelsPreview(
   path: string,
   { width, height, rgba }: Pixels,
 ) {

@@ -33,14 +33,14 @@ const relabeledWith =
     return Option.liftPredicate({ id, text }, () => text !== stored);
   };
 
-const retext = Effect.fn("retext")(function* retextAsset({ id, text }: Relabeled) {
+const retext = Effect.fn(function* retextAsset({ id, text }: Relabeled) {
   const sql = yield* SqlClient.SqlClient;
   yield* sql`update assets set text = ${text} where id = ${id}`;
   yield* sql`delete from text_vectors where rowid = cast(${id} as integer)`;
 });
 
 /** @internal */
-export const linkBooth = Effect.fn("linkBooth")(function* linkBoothItem({
+export const linkBooth = Effect.fn(function* linkBoothItem({
   packageId,
   item,
 }: {

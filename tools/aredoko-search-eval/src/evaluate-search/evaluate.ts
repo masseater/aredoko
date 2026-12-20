@@ -45,10 +45,7 @@ const placedOf = (assets: readonly LibraryAsset[]): readonly Placed[] =>
     Array.map((asset, index) => ({ asset, index })),
   );
 
-const projectAsset = Effect.fn("projectAsset")(function* projectAsset(
-  condition: Condition,
-  placed: Placed,
-) {
+const projectAsset = Effect.fn(function* projectAsset(condition: Condition, placed: Placed) {
   const image = yield* imageOf(placed.asset);
   return {
     guid: guidOf(placed.index),
@@ -57,10 +54,7 @@ const projectAsset = Effect.fn("projectAsset")(function* projectAsset(
   };
 });
 
-const upload = Effect.fn("upload")(function* uploadLibrary(
-  condition: Condition,
-  placed: readonly Placed[],
-) {
+const upload = Effect.fn(function* uploadLibrary(condition: Condition, placed: readonly Placed[]) {
   const { PutProjectAssets: putProjectAssets } = yield* AredokoClient;
   const projectPath = `${PROJECT_ROOT}/${condition}`;
   yield* Effect.forEach(
@@ -74,7 +68,7 @@ const upload = Effect.fn("upload")(function* uploadLibrary(
   yield* putProjectAssets({ projectPath, assets: [], complete: true });
 });
 
-const waitUntilIndexed = Effect.fn("waitUntilIndexed")(function* waitUntilIndexed() {
+const waitUntilIndexed = Effect.fn(function* waitUntilIndexed() {
   const { GetStatus: getStatus } = yield* AredokoClient;
   yield* getStatus().pipe(
     Effect.repeat({
@@ -84,7 +78,7 @@ const waitUntilIndexed = Effect.fn("waitUntilIndexed")(function* waitUntilIndexe
   );
 });
 
-const searchAll = Effect.fn("searchAll")(function* searchAll(
+const searchAll = Effect.fn(function* searchAll(
   condition: Condition,
   placed: readonly Placed[],
   queries: readonly Query[],
@@ -113,7 +107,7 @@ const searchAll = Effect.fn("searchAll")(function* searchAll(
   );
 });
 
-const run = Effect.fn("run")(function* runCondition(
+const run = Effect.fn(function* runCondition(
   condition: Condition,
   placed: readonly Placed[],
   queries: readonly Query[],
@@ -125,7 +119,7 @@ const run = Effect.fn("run")(function* runCondition(
 });
 
 /** @internal */
-export const evaluate = Effect.fn("evaluate")(function* evaluateCondition(
+export const evaluate = Effect.fn(function* evaluateCondition(
   condition: Condition,
   assets: readonly LibraryAsset[],
   queries: readonly Query[],

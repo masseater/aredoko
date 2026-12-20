@@ -18,7 +18,7 @@ const extensionOf = (pathname: string): string =>
     Option.getOrElse(() => ""),
   );
 
-const settled = Effect.fn("settled")(function* settled(manager: LoadingManager) {
+const settled = Effect.fn(function* settled(manager: LoadingManager) {
   const done = yield* Deferred.make<boolean>();
   const finish = (): void => {
     Deferred.doneUnsafe(done, Effect.succeed(true));
@@ -27,7 +27,7 @@ const settled = Effect.fn("settled")(function* settled(manager: LoadingManager) 
   return done;
 });
 
-export const loadModel = Effect.fn("loadModel")(function* loadModel(source: ModelSource) {
+export const loadModel = Effect.fn(function* loadModel(source: ModelSource) {
   const manager = yield* managerFor(source.files);
   const parse = yield* pipe(
     Record.get(PARSERS, extensionOf(source.pathname)),

@@ -40,7 +40,7 @@ const candidate = (path: Path.Path, { folder, name, copy }: Slot): string => {
   return path.join(folder, `${stem} (${copy.toString()})${ext}`);
 };
 
-const sizeOf = Effect.fn("sizeOf")(function* sizeOfFile(file: string) {
+const sizeOf = Effect.fn(function* sizeOfFile(file: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* fileSystem.stat(file).pipe(
     Effect.map((info) => Option.some(Number(info.size))),
@@ -48,7 +48,7 @@ const sizeOf = Effect.fn("sizeOf")(function* sizeOfFile(file: string) {
   );
 });
 
-const vacancy = Effect.fn("vacancy")(function* findVacancy(
+const vacancy = Effect.fn(function* findVacancy(
   slot: Slot,
   size: number,
   sameSize: readonly string[],
@@ -66,10 +66,10 @@ const vacancy = Effect.fn("vacancy")(function* findVacancy(
   return yield* vacancy(next, size, sameSize);
 });
 
-const isAlreadyPlaced = Effect.fn("isAlreadyPlaced")(function* isAlreadyPlaced<
-  Failure,
-  Requirements,
->(sameSize: readonly string[], digest: Effect.Effect<string, Failure, Requirements>) {
+const isAlreadyPlaced = Effect.fn(function* isAlreadyPlaced<Failure, Requirements>(
+  sameSize: readonly string[],
+  digest: Effect.Effect<string, Failure, Requirements>,
+) {
   if (Array.isReadonlyArrayEmpty(sameSize)) {
     return false;
   }
@@ -81,7 +81,7 @@ const isAlreadyPlaced = Effect.fn("isAlreadyPlaced")(function* isAlreadyPlaced<
 });
 
 /** @internal */
-export const placeFile = Effect.fn("placeFile")(function* placeFileInFolder<Failure, Requirements>({
+export const placeFile = Effect.fn(function* placeFileInFolder<Failure, Requirements>({
   folder,
   name,
   size,

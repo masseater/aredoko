@@ -8,7 +8,7 @@ import { texturesOf } from "./blend-textures.ts";
 import { BlendUnreadable } from "./blend-unreadable.ts";
 import { plainFile } from "./read-blend.ts";
 
-const blendFile = Effect.fn("blendFile")(function* blendFile(path: string) {
+const blendFile = Effect.fn(function* blendFile(path: string) {
   const plain = yield* plainFile(path);
   return yield* Effect.fromOption(openBlend(plain)).pipe(
     Effect.mapError((cause) => BlendUnreadable.make({ path, cause })),
@@ -16,9 +16,7 @@ const blendFile = Effect.fn("blendFile")(function* blendFile(path: string) {
 });
 
 /** @internal */
-export const blendImageNames = Effect.fn("blendImageNames")(function* blendImageNames(
-  path: string,
-) {
+export const blendImageNames = Effect.fn(function* blendImageNames(path: string) {
   const paths = yield* Path.Path;
   const file = yield* blendFile(path);
   return pipe(
@@ -31,7 +29,7 @@ export const blendImageNames = Effect.fn("blendImageNames")(function* blendImage
 });
 
 /** @internal */
-export const blendModel = Effect.fn("blendModel")(function* blendModel(path: string) {
+export const blendModel = Effect.fn(function* blendModel(path: string) {
   const file = yield* blendFile(path);
   const parts = sceneOf(file);
   const pngs = yield* texturesOf(path, parts);

@@ -44,7 +44,7 @@ const NO_SCORES = HashMap.empty<number, number>();
 type ResultRecord = typeof ResultRow.Type;
 
 /** @internal */
-export const scopeOf = Effect.fn("scopeOf")(function* scopeClause({ packageId, kinds }: Scope) {
+export const scopeOf = Effect.fn(function* scopeClause({ packageId, kinds }: Scope) {
   const sql = yield* SqlClient.SqlClient;
   const ofKinds = Array.match(kinds, {
     onEmpty: () => sql`1 = 1`,
@@ -54,7 +54,7 @@ export const scopeOf = Effect.fn("scopeOf")(function* scopeClause({ packageId, k
 });
 
 /** @internal */
-export const scopedPage = Effect.fn("scopedPage")(function* selectScopedPage({
+export const scopedPage = Effect.fn(function* selectScopedPage({
   scope,
   offset,
   limit,
@@ -76,7 +76,7 @@ export const scopedPage = Effect.fn("scopedPage")(function* selectScopedPage({
   return { ids: page, total: counted.total };
 });
 
-const rowsOf = Effect.fn("rowsOf")(function* selectRows(ids: readonly number[], scope: Scope) {
+const rowsOf = Effect.fn(function* selectRows(ids: readonly number[], scope: Scope) {
   const sql = yield* SqlClient.SqlClient;
   const inScope = yield* scopeOf(scope);
   return yield* Array.match(ids, {
@@ -94,7 +94,7 @@ const rowsOf = Effect.fn("rowsOf")(function* selectRows(ids: readonly number[], 
 });
 
 /** @internal */
-export const rowsInOrder = Effect.fn("rowsInOrder")(function* selectRowsInOrder(
+export const rowsInOrder = Effect.fn(function* selectRowsInOrder(
   ids: readonly number[],
   scope: Scope,
 ) {

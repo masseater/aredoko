@@ -14,9 +14,7 @@ import { AssetGuidRow } from "./rows.ts";
 /** @hime5 aredoko-server.project-assets.no-size */
 const NO_SIZE = 0;
 
-const projectPackage = Effect.fn("projectPackage")(function* ensureProjectPackage(
-  projectPath: string,
-) {
+const projectPackage = Effect.fn(function* ensureProjectPackage(projectPath: string) {
   const sql = yield* SqlClient.SqlClient;
   const name = nameOf(projectPath);
   const empty = yield* encodeSummary({ name, entries: [] });
@@ -29,7 +27,7 @@ const projectPackage = Effect.fn("projectPackage")(function* ensureProjectPackag
   return yield* firstId(sql`select id from packages where path = ${projectPath}`);
 });
 
-const isChanged = Effect.fn("isChanged")(function* isChangedSinceStored({
+const isChanged = Effect.fn(function* isChangedSinceStored({
   packageId,
   packageName,
   asset: { guid, pathname, previews },
@@ -60,7 +58,7 @@ const isChanged = Effect.fn("isChanged")(function* isChangedSinceStored({
 });
 
 /** @internal */
-export const putProjectAssets = Effect.fn("putProjectAssets")(function* storeProjectAssets({
+export const putProjectAssets = Effect.fn(function* storeProjectAssets({
   projectPath,
   assets,
 }: {
@@ -96,7 +94,7 @@ export const putProjectAssets = Effect.fn("putProjectAssets")(function* storePro
 });
 
 /** @internal */
-export const pruneProject = Effect.fn("pruneProject")(function* pruneProjectAssets({
+export const pruneProject = Effect.fn(function* pruneProjectAssets({
   packageId,
   projectPath,
   seen,

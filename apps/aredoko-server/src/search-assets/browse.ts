@@ -10,7 +10,7 @@ export interface BrowseQuery extends Scope {
 }
 
 /** @internal */
-export const browse = Effect.fn("browse")(function* browseAssets({
+export const browse = Effect.fn(function* browseAssets({
   packageId,
   kinds,
   offset,

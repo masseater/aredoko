@@ -33,10 +33,9 @@ const png = (kind: number): Uint8Array => new Uint8Array([kind]);
 /** @hime5 aredoko-server.embed-images-batches-test.embed */
 const embed = embedImages(() => Effect.void);
 
-const orderedSelectsIn = Effect.fn("orderedSelectsIn")(function* countOrderedSelects<
-  Failure,
-  Requirements,
->(run: Effect.Effect<void, Failure, Requirements>) {
+const orderedSelectsIn = Effect.fn(function* countOrderedSelects<Failure, Requirements>(
+  run: Effect.Effect<void, Failure, Requirements>,
+) {
   const spans = MutableRef.make<readonly Tracer.NativeSpan[]>([]);
   const tracer = Tracer.make({
     span: (options) => {

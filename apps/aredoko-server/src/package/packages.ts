@@ -43,9 +43,7 @@ const toPackage = (
   );
 
 /** @internal */
-export const packagesWhere = Effect.fn("packagesWhere")(function* selectPackages(
-  id: Option.Option<number>,
-) {
+export const packagesWhere = Effect.fn(function* selectPackages(id: Option.Option<number>) {
   const sql = yield* SqlClient.SqlClient;
   const filter = Option.getOrNull(id);
   const rows = yield* decodeRows(PackageRow)(

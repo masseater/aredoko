@@ -22,18 +22,18 @@ const NO_PACKAGE = "パッケージが見つかりません";
 const INVALID_BOOTH_URL = "BOOTH の商品ページの URL を入力してください";
 
 /** @internal */
-export const listPackages = Effect.fn("ListPackages")(function* listRequest() {
+export const listPackages = Effect.fn(function* listRequest() {
   const packages = yield* failed(Option.none<number>().pipe(packagesWhere));
   return { packages };
 });
 
 /** @internal */
-export const packageById = Effect.fn("packageById")(function* selectPackage(id: number) {
+export const packageById = Effect.fn(function* selectPackage(id: number) {
   return yield* firstOr(NO_PACKAGE)(Option.some(id).pipe(packagesWhere));
 });
 
 /** @internal */
-export const extractAssets = Effect.fn("Extract")(function* extractRequest({
+export const extractAssets = Effect.fn(function* extractRequest({
   assetIds,
 }: {
   readonly assetIds: readonly number[];
@@ -44,7 +44,7 @@ export const extractAssets = Effect.fn("Extract")(function* extractRequest({
 });
 
 /** @internal */
-export const linkBoothItem = Effect.fn("LinkBooth")(function* linkRequest({
+export const linkBoothItem = Effect.fn(function* linkRequest({
   packageId,
   url,
 }: {
@@ -62,7 +62,7 @@ export const linkBoothItem = Effect.fn("LinkBooth")(function* linkRequest({
 });
 
 /** @internal */
-export const putAssets = Effect.fn("PutProjectAssets")(function* putRequest({
+export const putAssets = Effect.fn(function* putRequest({
   projectPath,
   assets,
   complete,
@@ -86,7 +86,7 @@ export const putAssets = Effect.fn("PutProjectAssets")(function* putRequest({
 });
 
 /** @internal */
-export const libraryInfo = Effect.fn("GetLibrary")(function* libraryInfo(libraryPath: string) {
+export const libraryInfo = Effect.fn(function* libraryInfo(libraryPath: string) {
   const blm = yield* Blm;
   const [assetStore, blmLibrary] = yield* failed(
     Effect.all([findAssetStore(), blm.library], { concurrency: 1 }),

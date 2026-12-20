@@ -123,7 +123,7 @@ const descriptors = (
   ];
 };
 
-export const csharp = Effect.fn("csharp")(function* csharp(identifier: string) {
+export const csharp = Effect.fn(function* csharp(identifier: string) {
   const { lines, names } = yield* csharpTypes({
     namespace: NAMESPACE,
     framework: "NewtonSoft",

@@ -94,7 +94,7 @@ const readBaseline = Effect.gen(function* readBaseline() {
 const encodeReport = Schema.encodeEffect(Schema.fromJsonString(Report, { space: INDENT }));
 
 /** @internal */
-export const writeReport = Effect.fn("writeReport")(function* writeReport(
+export const writeReport = Effect.fn(function* writeReport(
   report: ReportValue,
   updateBaseline: boolean,
 ) {
@@ -108,9 +108,7 @@ export const writeReport = Effect.fn("writeReport")(function* writeReport(
 });
 
 /** @internal */
-export const printComparison = Effect.fn("printComparison")(function* printComparison(
-  report: ReportValue,
-) {
+export const printComparison = Effect.fn(function* printComparison(report: ReportValue) {
   const baseline = yield* readBaseline;
   const lines = pipe(
     Record.toEntries(report),

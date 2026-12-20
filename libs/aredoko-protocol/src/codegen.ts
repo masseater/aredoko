@@ -38,7 +38,7 @@ class StaleProtocol extends taggedError<StaleProtocol, { readonly brand: unique 
   { path: Schema.String },
 ) {}
 
-const appIdentifier = Effect.fn("appIdentifier")(function* appIdentifier() {
+const appIdentifier = Effect.fn(function* appIdentifier() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const configPath = yield* path.fromFileUrl(TAURI_CONFIG);
@@ -59,7 +59,7 @@ const rustOutputs: readonly RustOutput[] = [
   },
 ];
 
-const syncCsharp = Effect.fn("syncCsharp")(function* syncCsharp(check: boolean) {
+const syncCsharp = Effect.fn(function* syncCsharp(check: boolean) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const output = yield* path.fromFileUrl(CSHARP_OUTPUT);

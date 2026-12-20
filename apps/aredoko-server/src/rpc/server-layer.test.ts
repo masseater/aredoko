@@ -116,7 +116,7 @@ const opens = (url: string): Effect.Effect<boolean> =>
     });
   });
 
-const opensWith = Effect.fn("opensWith")(function* opensWith(query: string) {
+const opensWith = Effect.fn(function* opensWith(query: string) {
   const { port } = yield* endpoint;
   return yield* opens(`ws://${HOST}:${port.toString()}/${query}`);
 });

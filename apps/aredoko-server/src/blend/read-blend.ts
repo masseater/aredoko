@@ -41,7 +41,7 @@ const unzstdPrefix = (path: string, bytes: Uint8Array): Effect.Effect<Uint8Array
     catch: (cause) => PreviewFailed.make({ path, cause }),
   });
 
-const gunzipFile = Effect.fn("gunzipFile")(function* gunzipFile(path: string) {
+const gunzipFile = Effect.fn(function* gunzipFile(path: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const compressed = yield* fileSystem.readFile(path);
   return yield* Effect.tryPromise({
@@ -55,7 +55,7 @@ const gunzipFile = Effect.fn("gunzipFile")(function* gunzipFile(path: string) {
   });
 });
 
-const plainPrefix = Effect.fn("plainPrefix")(function* plainPrefix(path: string) {
+const plainPrefix = Effect.fn(function* plainPrefix(path: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const prefix = yield* Stream.mkUint8Array(fileSystem.stream(path, { bytesToRead: PREFIX_BYTES }));
   if (isZstd(prefix)) {
@@ -68,7 +68,7 @@ const plainPrefix = Effect.fn("plainPrefix")(function* plainPrefix(path: string)
 });
 
 /** @internal */
-export const blendPreview = Effect.fn("blendPreview")(function* blendPreview(path: string) {
+export const blendPreview = Effect.fn(function* blendPreview(path: string) {
   const plain = yield* plainPrefix(path);
   return yield* Option.match(blendThumbnail(plain), {
     onNone: () => Effect.succeedNone,
@@ -77,7 +77,7 @@ export const blendPreview = Effect.fn("blendPreview")(function* blendPreview(pat
 });
 
 /** @internal */
-export const plainFile = Effect.fn("plainFile")(function* plainFile(path: string) {
+export const plainFile = Effect.fn(function* plainFile(path: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const bytes = yield* fileSystem.readFile(path);
   if (isZstd(bytes)) {

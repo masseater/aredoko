@@ -14,7 +14,7 @@ const JOBS_PER_REQUEST = 8;
 const JobRow = Schema.Struct({ assetId: Schema.Int, pathname: Schema.String });
 
 /** @internal */
-export const renderJobs = Effect.fn("renderJobs")(function* listRenderJobs() {
+export const renderJobs = Effect.fn(function* listRenderJobs() {
   const sql = yield* SqlClient.SqlClient;
   const now = yield* Clock.currentTimeMillis;
   return yield* decodeRows(JobRow)(
@@ -25,7 +25,7 @@ export const renderJobs = Effect.fn("renderJobs")(function* listRenderJobs() {
 });
 
 /** @internal */
-export const putRender = Effect.fn("putRender")(function* storeRender({
+export const putRender = Effect.fn(function* storeRender({
   assetId,
   pngs,
 }: {
@@ -59,7 +59,7 @@ export const putRender = Effect.fn("putRender")(function* storeRender({
 });
 
 /** @internal */
-export const failRender = Effect.fn("failRender")(function* postponeRender({
+export const failRender = Effect.fn(function* postponeRender({
   assetId,
   reason,
 }: {

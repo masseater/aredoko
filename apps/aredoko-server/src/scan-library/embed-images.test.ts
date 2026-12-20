@@ -65,7 +65,7 @@ const isKind =
 /** @hime5 aredoko-server.embed-images-test.embed */
 const embed = embedImages(() => Effect.void);
 
-const flakyEmbedder = Effect.fn("flakyEmbedder")(function* flakyEmbedder(failures: number) {
+const flakyEmbedder = Effect.fn(function* flakyEmbedder(failures: number) {
   const remaining = yield* Ref.make(failures);
   return embedderOf({
     embedImages: (pngs) => {
@@ -125,13 +125,11 @@ const makeRetriesDue = Effect.gen(function* makeRetriesDue() {
   yield* sql`update images set retry_at = 0`;
 });
 
-const embedWith = Effect.fn("embedWith")(function* embedWith(embedder: typeof Embedder.Service) {
+const embedWith = Effect.fn(function* embedWith(embedder: typeof Embedder.Service) {
   return yield* embed.pipe(Effect.provideService(Embedder, embedder));
 });
 
-const embedUntilDone = Effect.fn("embedUntilDone")(function* embedUntilDone(
-  embedder: typeof Embedder.Service,
-) {
+const embedUntilDone = Effect.fn(function* embedUntilDone(embedder: typeof Embedder.Service) {
   yield* Effect.andThen(makeRetriesDue, embedWith(embedder)).pipe(
     Effect.repeat({ while: (wait) => Option.isSome(wait) }),
   );

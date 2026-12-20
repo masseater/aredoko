@@ -81,7 +81,7 @@ const itemIdOf = (raw: string): Option.Option<string> => {
 };
 
 /** @internal */
-export const fetchItem = Effect.fn("fetchItem")(function* fetchBoothItem(url: string) {
+export const fetchItem = Effect.fn(function* fetchBoothItem(url: string) {
   const id = yield* pipe(
     itemIdOf(url),
     Effect.fromOption,

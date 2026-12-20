@@ -64,12 +64,12 @@ const offline =
       Effect.tap(() => Effect.logDebug("BOOTH item unavailable", item.boothId, cause)),
     );
 
-const linkOne = Effect.fn("linkOne")(function* linkFromBlmItem({ packageId, item }: Pending) {
+const linkOne = Effect.fn(function* linkFromBlmItem({ packageId, item }: Pending) {
   const boothItem = yield* fetchItem(itemUrl(item.boothId)).pipe(Effect.catchCause(offline(item)));
   yield* linkBooth({ packageId, item: boothItem });
 });
 
-const pendingIn = Effect.fn("pendingIn")(function* pendingPackages(
+const pendingIn = Effect.fn(function* pendingPackages(
   { itemDirectory, items }: BlmLibrary,
   done: HashSet.HashSet<number>,
 ) {
@@ -99,7 +99,7 @@ const pendingIn = Effect.fn("pendingIn")(function* pendingPackages(
   );
 });
 
-const linkablePaths = Effect.fn("linkablePaths")(function* linkablePackagePaths() {
+const linkablePaths = Effect.fn(function* linkablePackagePaths() {
   const blm = yield* Blm;
   const path = yield* Path.Path;
   const found = yield* blm.library;
@@ -130,9 +130,7 @@ const linkLogged = (one: Pending): Effect.Effect<void, never, Requirements> =>
     Effect.catchCause((cause) => Effect.logWarning("BOOTH link failed", one.packageId, cause)),
   );
 
-const linkFromBlm = Effect.fn("linkFromBlm")(function* linkBlmPackages(
-  tried: HashSet.HashSet<number>,
-) {
+const linkFromBlm = Effect.fn(function* linkBlmPackages(tried: HashSet.HashSet<number>) {
   const blm = yield* Blm;
   const found = yield* blm.library;
   const pending = yield* pipe(

@@ -40,9 +40,7 @@ interface PlanInput {
   readonly selected: readonly Selected[];
 }
 
-const selectedAssets = Effect.fn("selectedAssets")(function* selectAssets(
-  assetIds: readonly number[],
-) {
+const selectedAssets = Effect.fn(function* selectAssets(assetIds: readonly number[]) {
   const sql = yield* SqlClient.SqlClient;
   return yield* Array.match(assetIds, {
     onEmpty: () => Effect.succeed<readonly Selected[]>([]),
@@ -72,7 +70,7 @@ const referencesOf = (
     HashMap.fromIterable,
   );
 
-const planOf = Effect.fn("planOf")(function* plan({ packageId, selected }: PlanInput) {
+const planOf = Effect.fn(function* plan({ packageId, selected }: PlanInput) {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* decodeRows(ReferenceRow)(
     sql`select p.path, a.guid, r.guid as reference
@@ -91,7 +89,7 @@ const planOf = Effect.fn("planOf")(function* plan({ packageId, selected }: PlanI
   return { source: source.path, guids: included, missing: missingOf({ included, references }) };
 });
 
-const destinationIn = Effect.fn("destinationIn")(function* destinationIn(directory: string) {
+const destinationIn = Effect.fn(function* destinationIn(directory: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* fileSystem.makeDirectory(directory, { recursive: true });
@@ -100,7 +98,7 @@ const destinationIn = Effect.fn("destinationIn")(function* destinationIn(directo
 });
 
 /** @internal */
-export const extract = Effect.fn("extract")(function* extractAssets(
+export const extract = Effect.fn(function* extractAssets(
   assetIds: readonly number[],
   directory: string,
 ) {

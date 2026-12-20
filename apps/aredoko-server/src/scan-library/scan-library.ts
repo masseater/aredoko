@@ -16,7 +16,7 @@ export type Activity =
   | { readonly status: "analyzing"; readonly batch: Option.Option<AnalyzedBatch> };
 
 /** @internal */
-export const scanLibrary = Effect.fn("scanLibrary")(function* scanWholeLibrary<
+export const scanLibrary = Effect.fn(function* scanWholeLibrary<
   Failure,
   Requirements,
   LinkableRequirements,

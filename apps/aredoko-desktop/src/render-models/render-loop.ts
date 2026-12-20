@@ -16,13 +16,13 @@ interface Job {
   readonly pathname: string;
 }
 
-const rendered = Effect.fn("rendered")(function* renderJob({ assetId }: Job) {
+const rendered = Effect.fn(function* renderJob({ assetId }: Job) {
   const { name, model, files } = yield* Effect.promise(() => readModel(assetId));
   const object = yield* loadModel({ pathname: name, model, files });
   return yield* renderViews(object);
 }, Effect.scoped);
 
-const renderOne = Effect.fn("renderOne")(function* renderOne(job: Job) {
+const renderOne = Effect.fn(function* renderOne(job: Job) {
   const exit = yield* Effect.exit(rendered(job));
   if (Exit.isSuccess(exit)) {
     const pngs = exit.value;

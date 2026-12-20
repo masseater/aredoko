@@ -44,7 +44,7 @@ const writeBody = (
   });
 
 /** @internal */
-export const extractAssets = Effect.fn("extractAssets")(function* extractAssets({
+export const extractAssets = Effect.fn(function* extractAssets({
   path,
   destinations,
 }: {

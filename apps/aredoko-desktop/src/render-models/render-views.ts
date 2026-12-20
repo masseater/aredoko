@@ -162,7 +162,7 @@ const boundsOf = (object: Object3D): Option.Option<Sphere> => {
 };
 
 /** @internal */
-export const renderViews = Effect.fn("renderViews")(function* renderViews(object: Object3D) {
+export const renderViews = Effect.fn(function* renderViews(object: Object3D) {
   const sphere = boundsOf(object);
   if (Option.isNone(sphere)) {
     return [];

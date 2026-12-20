@@ -89,7 +89,7 @@ const itemOf = (row: typeof ItemRow.Type): BlmItem => ({
   shop: Option.fromNullOr(row.shop),
 });
 
-const readBlm = Effect.fn("readBlm")(function* readBlmDatabase() {
+const readBlm = Effect.fn(function* readBlmDatabase() {
   const sql = yield* SqlClient.SqlClient;
   const directories = yield* decodeRows(DirectoryRow)(
     sql`select item_directory_path from preferences order by id desc limit 1`,

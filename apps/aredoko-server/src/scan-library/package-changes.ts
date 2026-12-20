@@ -13,7 +13,7 @@ const watchFolder =
     );
 
 /** @internal */
-export const packageChanges = Effect.fn("packageChanges")(function* watchPackages(
+export const packageChanges = Effect.fn(function* watchPackages(
   paths: readonly string[],
   settleMillis: number,
 ) {

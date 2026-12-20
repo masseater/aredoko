@@ -67,11 +67,7 @@ interface Located {
   readonly file: string;
 }
 
-const readInline = Effect.fn("readInline")(function* readInlineFile({
-  entry,
-  guid,
-  file,
-}: Located) {
+const readInline = Effect.fn(function* readInlineFile({ entry, guid, file }: Located) {
   const bytes = yield* Stream.mkUint8Array(entry.body);
   return {
     guid,
@@ -81,7 +77,7 @@ const readInline = Effect.fn("readInline")(function* readInlineFile({
   } satisfies RawFile;
 });
 
-const readLarge = Effect.fn("readLarge")(function* readLargeFile({ entry, guid, file }: Located) {
+const readLarge = Effect.fn(function* readLargeFile({ entry, guid, file }: Located) {
   const references = yield* scanBody(entry);
   return { guid, file, data: Option.none(), references } satisfies RawFile;
 });
@@ -160,7 +156,7 @@ const entriesOf = (files: readonly Option.Option<RawFile>[]): readonly PackageEn
   );
 
 /** @internal */
-export const readPackage = Effect.fn("readPackage")(function* readUnityPackage(path: string) {
+export const readPackage = Effect.fn(function* readUnityPackage(path: string) {
   const entries = yield* tarEntries(path);
   const files = yield* entries.pipe(Stream.mapEffect(readEntry), Stream.runCollect);
   return entriesOf(files);
