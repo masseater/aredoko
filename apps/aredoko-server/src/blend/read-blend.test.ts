@@ -69,7 +69,7 @@ const fixturePath = Effect.gen(function* fixturePath() {
   return path.join(import.meta.dirname, "fixtures", "cube.blend");
 });
 
-const sizeOf = Effect.fn("sizeOf")(function* sizeOf(png: Uint8Array) {
+const sizeOf = Effect.fn(function* sizeOf(png: Uint8Array) {
   const { width, height } = yield* Effect.promise(() => sharp(png).metadata());
   return [width, height] as const;
 });

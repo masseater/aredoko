@@ -41,12 +41,12 @@ const guidOf = (pathname: string): Effect.Effect<string> =>
 const unityPath = (packageName: string, relative: string): string =>
   pipe([UNITY_ROOT, packageName, ...pathPartsOf(relative)], Array.join(SEPARATOR));
 
-const looseFile = Effect.fn("looseFile")(function* looseFile(pathname: string, data: Uint8Array) {
+const looseFile = Effect.fn(function* looseFile(pathname: string, data: Uint8Array) {
   const guid = yield* guidOf(pathname);
   return { guid, pathname, data } satisfies LooseFile;
 });
 
-const filesOf = Effect.fn("filesOf")(function* filesOfLoose(loose: Loose) {
+const filesOf = Effect.fn(function* filesOfLoose(loose: Loose) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const folder = yield* bundleFolder(loose.package_path);
@@ -68,9 +68,7 @@ const filesOf = Effect.fn("filesOf")(function* filesOfLoose(loose: Loose) {
 });
 
 /** @internal */
-export const looseEntries = Effect.fn("looseEntries")(function* selectLoose(
-  assetIds: readonly number[],
-) {
+export const looseEntries = Effect.fn(function* selectLoose(assetIds: readonly number[]) {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* Array.match(assetIds, {
     onEmpty: () => Effect.succeed<readonly Loose[]>([]),

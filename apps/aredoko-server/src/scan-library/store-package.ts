@@ -12,7 +12,7 @@ import { boothOf, insertPackage } from "./package-row.ts";
 import type { PackageFile, StoredKind } from "./package-row.ts";
 
 /** @internal */
-export const storePackage = Effect.fn("storePackage")(function* storePackageRows({
+export const storePackage = Effect.fn(function* storePackageRows({
   kind,
   file,
   name,

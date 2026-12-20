@@ -68,7 +68,7 @@ const stored = Effect.gen(function* stored() {
   return { assets, images };
 });
 
-const assetIdOf = Effect.fn("assetIdOf")(function* assetIdOf(guid: string) {
+const assetIdOf = Effect.fn(function* assetIdOf(guid: string) {
   const sql = yield* SqlClient.SqlClient;
   return yield* firstId(sql`select id from assets where guid = ${guid}`);
 });
@@ -82,7 +82,7 @@ const imageOwners = Effect.gen(function* imageOwners() {
 /** @hime5 aredoko-server.project-assets-test.asset-ids */
 const assetIds = Effect.all([assetIdOf(WALL.guid), assetIdOf(ROOF.guid)], { concurrency: 1 });
 
-const register = Effect.fn("register")(function* register(
+const register = Effect.fn(function* register(
   assets: readonly Asset[],
   embedder: typeof Embedder.Service,
 ) {

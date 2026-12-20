@@ -13,18 +13,16 @@ const TEXT_BATCH = 16;
 
 type AssetText = typeof AssetTextRow.Type;
 
-const insertVector = Effect.fn("insertTextVector")(function* insertTextVector([
-  { id },
-  vector,
-]: readonly [AssetText, Vector]) {
+const insertVector = Effect.fn(function* insertTextVector([{ id }, vector]: readonly [
+  AssetText,
+  Vector,
+]) {
   const sql = yield* SqlClient.SqlClient;
   const embedding = vectorBytes(vector);
   yield* sql`insert into text_vectors(rowid, embedding) values (cast(${id} as integer), ${embedding})`;
 });
 
-const embedBatch = Effect.fn("embedTextBatch")(function* embedTextBatch(
-  batch: readonly AssetText[],
-) {
+const embedBatch = Effect.fn(function* embedTextBatch(batch: readonly AssetText[]) {
   const embedder = yield* Embedder;
   const texts = pipe(
     batch,
@@ -35,9 +33,7 @@ const embedBatch = Effect.fn("embedTextBatch")(function* embedTextBatch(
 });
 
 /** @internal */
-export const embedTexts = Effect.fn("embedTexts")(function* embedMissingTexts(
-  packageId: Option.Option<number>,
-) {
+export const embedTexts = Effect.fn(function* embedMissingTexts(packageId: Option.Option<number>) {
   const sql = yield* SqlClient.SqlClient;
   const inPackage = Option.match(packageId, {
     onNone: () => sql`1 = 1`,

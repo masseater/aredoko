@@ -28,10 +28,7 @@ const hitsOf = (rows: readonly (typeof HitRow.Type)[]): readonly Hit[] =>
     Array.map(({ id, distance }) => ({ id, similarity: FULL_SIMILARITY - distance })),
   );
 
-const restrictionOf = Effect.fn("restrictionOf")(function* scopeRestriction({
-  packageId,
-  kinds,
-}: Scope) {
+const restrictionOf = Effect.fn(function* scopeRestriction({ packageId, kinds }: Scope) {
   const inScope = yield* scopeOf({ packageId, kinds });
   const scoped =
     Option.isSome(Option.fromNullOr(packageId)) || Array.isReadonlyArrayNonEmpty(kinds);
@@ -40,10 +37,7 @@ const restrictionOf = Effect.fn("restrictionOf")(function* scopeRestriction({
 
 type Restriction = Effect.Success<ReturnType<typeof restrictionOf>>;
 
-const vectorRankings = Effect.fn("vectorRankings")(function* rankByVector(
-  query: string,
-  restriction: Restriction,
-) {
+const vectorRankings = Effect.fn(function* rankByVector(query: string, restriction: Restriction) {
   const sql = yield* SqlClient.SqlClient;
   const embedder = yield* Embedder;
   const embedded = yield* embedder.embedQuery(query);
@@ -74,10 +68,7 @@ const vectorRankings = Effect.fn("vectorRankings")(function* rankByVector(
   return [hitsOf(images), hitsOf(texts)] as const;
 });
 
-const nameRanking = Effect.fn("nameRanking")(function* rankByName(
-  query: string,
-  restriction: Restriction,
-) {
+const nameRanking = Effect.fn(function* rankByName(query: string, restriction: Restriction) {
   const sql = yield* SqlClient.SqlClient;
   const ranked = yield* Array.match(termsOf(query), {
     onEmpty: () => Effect.succeed<readonly number[]>([]),
@@ -104,7 +95,7 @@ const nameRanking = Effect.fn("nameRanking")(function* rankByName(
 });
 
 /** @internal */
-export const search = Effect.fn("search")(function* searchAssets({
+export const search = Effect.fn(function* searchAssets({
   query,
   limit,
   kinds,

@@ -23,7 +23,7 @@ const piped = <Failure, Requirements>(
   );
 
 /** @internal */
-export const tarEntries = Effect.fn("tarEntries")(function* openTar(path: string) {
+export const tarEntries = Effect.fn(function* openTar(path: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const archive = yield* piped(
     fileSystem.stream(path).pipe(Stream.map((chunk) => Uint8Array.from(chunk))),
@@ -41,7 +41,7 @@ export const tarEntries = Effect.fn("tarEntries")(function* openTar(path: string
 });
 
 /** @internal */
-export const writeTar = Effect.fn("writeTar")(function* writeTarArchive(
+export const writeTar = Effect.fn(function* writeTarArchive(
   destination: string,
   entries: Stream.Stream<Tar.Entry, UnityPackageUnreadable>,
 ) {
@@ -78,7 +78,7 @@ const absorb = ({ references, tail }: Scan, chunk: Uint8Array): Scan => {
 };
 
 /** @internal */
-export const scanBody = Effect.fn("scanBody")(function* scanReferences(
+export const scanBody = Effect.fn(function* scanReferences(
   entry: Tar.Entry<UnityPackageUnreadable>,
 ) {
   const { references } = yield* Stream.runFold(

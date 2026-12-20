@@ -48,7 +48,7 @@ const candidates = Effect.gen(function* candidates() {
   );
 });
 
-const isFolder = Effect.fn("isFolder")(function* isFolder(candidate: string) {
+const isFolder = Effect.fn(function* isFolder(candidate: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const info = yield* fileSystem.stat(candidate).pipe(Effect.option);
   return pipe(
@@ -58,15 +58,13 @@ const isFolder = Effect.fn("isFolder")(function* isFolder(candidate: string) {
 });
 
 /** @internal */
-export const findAssetStore = Effect.fn("findAssetStore")(function* findAssetStoreFolder() {
+export const findAssetStore = Effect.fn(function* findAssetStoreFolder() {
   const found = yield* candidates;
   return yield* Effect.findFirst(found, isFolder);
 });
 
 /** @internal */
-export const rememberAssetStore = Effect.fn("rememberAssetStore")(function* rememberAssetStore(
-  location: string,
-) {
+export const rememberAssetStore = Effect.fn(function* rememberAssetStore(location: string) {
   const sql = yield* SqlClient.SqlClient;
   yield* sql`insert into settings(key, value) values (${SETTING}, ${location})
     on conflict(key) do update set value = excluded.value`;

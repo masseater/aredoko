@@ -77,7 +77,7 @@ const indexInTemporaryFolder = Layer.unwrap(
   }),
 ).pipe(Layer.provideMerge(nodeServices));
 
-const addSource = Effect.fn("addSource")(function* addFolderSource(files: readonly LooseFile[]) {
+const addSource = Effect.fn(function* addFolderSource(files: readonly LooseFile[]) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const sql = yield* SqlClient.SqlClient;
@@ -96,7 +96,7 @@ const scan = scanFolders(
   () => false,
 );
 
-const packagePaths = Effect.fn("packagePaths")(function* packagePathsOf(sourceId: number) {
+const packagePaths = Effect.fn(function* packagePathsOf(sourceId: number) {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* decodeRows(PathRow)(
     sql`select path from packages where source_id = ${sourceId} order by path`,
@@ -107,7 +107,7 @@ const packagePaths = Effect.fn("packagePaths")(function* packagePathsOf(sourceId
   );
 });
 
-const assetPathnames = Effect.fn("assetPathnames")(function* assetPathnamesOf(sourceId: number) {
+const assetPathnames = Effect.fn(function* assetPathnamesOf(sourceId: number) {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* decodeRows(PathRow)(
     sql`select a.pathname as path from assets a join packages p on p.id = a.package_id

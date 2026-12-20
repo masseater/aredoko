@@ -10,9 +10,7 @@ const SETTLE_MILLIS = 2000;
 const PENDING_CHANGES = 1;
 
 /** @internal */
-export const watchSources = Effect.fn("watchSources")(function* watchSourceFolders(
-  onChange: Effect.Effect<void>,
-) {
+export const watchSources = Effect.fn(function* watchSourceFolders(onChange: Effect.Effect<void>) {
   const changes = yield* Queue.sliding<boolean>(PENDING_CHANGES);
   const watch = folderSources().pipe(
     Effect.map(Array.map(({ path }) => path)),

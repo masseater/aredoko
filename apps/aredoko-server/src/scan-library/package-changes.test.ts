@@ -19,7 +19,7 @@ const QUIET = "500 millis";
 /** @hime5 aredoko-server.package-changes-test.first */
 const FIRST = 1;
 
-const firstChange = Effect.fn("firstChange")(function* firstChange(root: string) {
+const firstChange = Effect.fn(function* firstChange(root: string) {
   return yield* Stream.unwrap(packageChanges([root], SETTLE_MILLIS)).pipe(
     Stream.take(FIRST),
     Stream.runCollect,

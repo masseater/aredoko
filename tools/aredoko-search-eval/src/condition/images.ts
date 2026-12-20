@@ -24,14 +24,14 @@ const TextureFiles = Schema.Struct({ Diffuse });
 
 export type AssetType = Extract<typeof AssetKind.Type, "model" | "texture">;
 
-const fetchBytes = Effect.fn("fetchBytes")(function* fetchBytes(url: string) {
+const fetchBytes = Effect.fn(function* fetchBytes(url: string) {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client.get(url).pipe(Effect.flatMap(HttpClientResponse.filterStatusOk));
   const buffer = yield* response.arrayBuffer;
   return new Uint8Array(buffer);
 });
 
-const textureUrl = Effect.fn("textureUrl")(function* textureUrl(id: string) {
+const textureUrl = Effect.fn(function* textureUrl(id: string) {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client
     .get(filesUrl(id))
@@ -47,7 +47,7 @@ const SOURCES = {
 } as const;
 
 /** @internal */
-export const imageOf = Effect.fn("imageOf")(function* cachedImage({
+export const imageOf = Effect.fn(function* cachedImage({
   id,
   type,
 }: Readonly<{ id: string; type: AssetType }>) {

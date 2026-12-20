@@ -63,9 +63,7 @@ const FOLDER = "22222222222222222222222222222222";
 /** @hime5 aredoko-server.read-package-test.large-asset-bytes */
 const LARGE_ASSET_BYTES = 2_097_153;
 
-const readFixture = Effect.fn("readFixture")(function* readFixturePackage(
-  assets: readonly FixtureAsset[],
-) {
+const readFixture = Effect.fn(function* readFixturePackage(assets: readonly FixtureAsset[]) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const directory = yield* fileSystem.makeTempDirectoryScoped();

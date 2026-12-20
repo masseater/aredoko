@@ -64,14 +64,14 @@ const ServerManifest = Schema.Struct({
   dependencies: Schema.Record(Schema.String, Schema.String),
 });
 
-const versionOf = Effect.fn("versionOf")(function* versionOf(name: string) {
+const versionOf = Effect.fn(function* versionOf(name: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const text = yield* fileSystem.readFileString(`node_modules/${name}/package.json`);
   const { version } = yield* Schema.decodeEffect(Schema.fromJsonString(Version))(text);
   return [name, version] as const;
 });
 
-const copyServer = Effect.fn("copyServer")(function* copyServer(server: string) {
+const copyServer = Effect.fn(function* copyServer(server: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const files = yield* fileSystem.readDirectory(BUNDLE);
@@ -92,7 +92,7 @@ const copyServer = Effect.fn("copyServer")(function* copyServer(server: string) 
   yield* fileSystem.writeFileString(path.join(server, "pnpm-workspace.yaml"), WORKSPACE);
 });
 
-const installServer = Effect.fn("installServer")(function* installServer(server: string) {
+const installServer = Effect.fn(function* installServer(server: string) {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const exitCode = yield* spawner.exitCode(
     ChildProcess.make(INSTALL, [], {
@@ -108,9 +108,7 @@ const installServer = Effect.fn("installServer")(function* installServer(server:
   return exitCode;
 });
 
-const dropForeignBinaries = Effect.fn("dropForeignBinaries")(function* dropForeignBinaries(
-  server: string,
-) {
+const dropForeignBinaries = Effect.fn(function* dropForeignBinaries(server: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const binaries = path.join(server, ONNX_BINARIES);
@@ -126,14 +124,14 @@ const dropForeignBinaries = Effect.fn("dropForeignBinaries")(function* dropForei
   );
 });
 
-const copyRuntime = Effect.fn("copyRuntime")(function* copyRuntime(runtime: string) {
+const copyRuntime = Effect.fn(function* copyRuntime(runtime: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* fileSystem.makeDirectory(runtime, { recursive: true });
   yield* fileSystem.copyFile(process.execPath, path.join(runtime, "node.exe"));
 });
 
-const prepare = Effect.fn("prepareInstallerResources")(function* prepare() {
+const prepare = Effect.fn(function* prepare() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const resources = path.resolve(RESOURCES);

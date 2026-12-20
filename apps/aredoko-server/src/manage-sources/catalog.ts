@@ -25,9 +25,7 @@ const TotalRow = Schema.Struct({ total: Schema.Int });
 /** @hime5 aredoko-server.catalog.nothing */
 const NOTHING = { done: 0, total: 0 };
 
-const sourcesWhere = Effect.fn("sourcesWhere")(function* selectSources(
-  where: Option.Option<string>,
-) {
+const sourcesWhere = Effect.fn(function* selectSources(where: Option.Option<string>) {
   const sql = yield* SqlClient.SqlClient;
   const path = Option.getOrNull(where);
   return yield* decodeRows(SourceRow)(
@@ -43,7 +41,7 @@ const sourcesWhere = Effect.fn("sourcesWhere")(function* selectSources(
 export const listSources = sourcesWhere(Option.none());
 
 /** @internal */
-export const addSource = Effect.fn("addSource")(function* insertSource(
+export const addSource = Effect.fn(function* insertSource(
   path: string,
   kind: typeof Source.Type.kind,
 ) {
@@ -54,13 +52,13 @@ export const addSource = Effect.fn("addSource")(function* insertSource(
 });
 
 /** @internal */
-export const removeSource = Effect.fn("removeSource")(function* deleteSource(id: number) {
+export const removeSource = Effect.fn(function* deleteSource(id: number) {
   const sql = yield* SqlClient.SqlClient;
   yield* sql`delete from sources where id = ${id}`;
 });
 
 /** @internal */
-export const preview = Effect.fn("preview")(function* selectPreview(assetId: number) {
+export const preview = Effect.fn(function* selectPreview(assetId: number) {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* decodeRows(PreviewRow)(
     sql`select png from images where asset_id = ${assetId} order by id limit 1`,

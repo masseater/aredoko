@@ -118,7 +118,7 @@ const assemble = (
   return glb;
 };
 
-export const glbOf = Effect.fn("glbOf")(function* glbOf(
+export const glbOf = Effect.fn(function* glbOf(
   parts: readonly Part[],
   pngs: HashMap.HashMap<number, Uint8Array>,
 ) {

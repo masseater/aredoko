@@ -44,7 +44,7 @@ const decodeFailed = Schema.decodeUnknownEffect(RequestFailed);
 
 const encodeExit = Schema.encodeEffect(SourcesExit);
 
-const sendFromCsharp = Effect.fn("sendFromCsharp")(function* sendFromCsharp(params: unknown) {
+const sendFromCsharp = Effect.fn(function* sendFromCsharp(params: unknown) {
   const request = yield* encodeRequest({
     jsonrpc: "2.0",
     id: REQUEST_ID,
@@ -58,7 +58,7 @@ const sendFromCsharp = Effect.fn("sendFromCsharp")(function* sendFromCsharp(para
   return yield* decodeReceived(decoded);
 });
 
-const answerToCsharp = Effect.fn("answerToCsharp")(function* answerToCsharp(
+const answerToCsharp = Effect.fn(function* answerToCsharp(
   exit: Exit.Exit<typeof Sources.Type, RequestFailed>,
 ) {
   const received = yield* Option.none().pipe(Option.getOrNull, sendFromCsharp);

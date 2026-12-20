@@ -45,14 +45,14 @@ const collect =
         ),
     });
 
-const filesOf = Effect.fn("filesOf")(function* selectedFiles({ source, guids }: Selection) {
+const filesOf = Effect.fn(function* selectedFiles({ source, guids }: Selection) {
   const entries = yield* tarEntries(source);
   const files = yield* entries.pipe(Stream.mapEffect(collect(guids)), Stream.runCollect);
   return Array.getSomes(files);
 });
 
 /** @internal */
-export const writePackage = Effect.fn("writePackage")(function* writeUnityPackage(
+export const writePackage = Effect.fn(function* writeUnityPackage(
   selections: readonly Selection[],
   loose: readonly LooseFile[],
   destination: string,

@@ -177,7 +177,7 @@ const loadConfig = Effect.gen(function* loadConfig() {
 });
 
 /** @internal */
-export const fetchModel = Effect.fn("fetchModel")(function* fetchModelFiles(directory: string) {
+export const fetchModel = Effect.fn(function* fetchModelFiles(directory: string) {
   yield* Effect.sync(() => {
     Object.assign(env, {
       cacheDir: directory,

@@ -113,7 +113,7 @@ const indexInTemporaryFolder = Layer.unwrap(
   }),
 ).pipe(Layer.provideMerge(nodeServices));
 
-const addPackage = Effect.fn("addPackage")(function* addPackage(name: string) {
+const addPackage = Effect.fn(function* addPackage(name: string) {
   const sql = yield* SqlClient.SqlClient;
   yield* sql`insert into sources(path, kind) values (${LIBRARY}, 'folder')
     on conflict(path) do nothing`;
@@ -124,10 +124,7 @@ const addPackage = Effect.fn("addPackage")(function* addPackage(name: string) {
   );
 });
 
-const addImageVector = Effect.fn("addImageVector")(function* addImageVector(
-  assetId: number,
-  nearness: number,
-) {
+const addImageVector = Effect.fn(function* addImageVector(assetId: number, nearness: number) {
   const sql = yield* SqlClient.SqlClient;
   const imageId = yield* firstId(
     sql`insert into images(asset_id, png, embedded)
@@ -137,7 +134,7 @@ const addImageVector = Effect.fn("addImageVector")(function* addImageVector(
     values (cast(${imageId} as integer), ${vectorBytes(vectorOf(nearness))})`;
 });
 
-const addAsset = Effect.fn("addAsset")(function* addAsset({
+const addAsset = Effect.fn(function* addAsset({
   packageId,
   pathname,
   kind,
@@ -166,7 +163,7 @@ const addAsset = Effect.fn("addAsset")(function* addAsset({
   );
 });
 
-const addAssets = Effect.fn("addAssets")(function* addAssets(assets: readonly Asset[]) {
+const addAssets = Effect.fn(function* addAssets(assets: readonly Asset[]) {
   const sql = yield* SqlClient.SqlClient;
   yield* sql.withTransaction(Effect.forEach(assets, addAsset, { concurrency: 1 }));
 });

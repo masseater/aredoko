@@ -28,7 +28,7 @@ const candidatesOf = (path: Path.Path, blend: string, filepath: string): readonl
   );
 };
 
-const fromDisk = Effect.fn("fromDisk")(function* fromDisk(blend: string, filepath: string) {
+const fromDisk = Effect.fn(function* fromDisk(blend: string, filepath: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const candidates = candidatesOf(path, blend, filepath);
@@ -58,10 +58,7 @@ const pngOf = (
   );
 
 /** @internal */
-export const texturesOf = Effect.fn("texturesOf")(function* texturesOf(
-  blend: string,
-  parts: readonly Part[],
-) {
+export const texturesOf = Effect.fn(function* texturesOf(blend: string, parts: readonly Part[]) {
   const sources = pipe(
     parts,
     Array.filter(({ uvs }) => Option.isSome(uvs)),

@@ -26,7 +26,7 @@ export interface AnalyzedBatch {
   readonly pathname: string;
 }
 
-const save = Effect.fn("saveImageVector")(function* saveImageVector([{ id }, vector]: readonly [
+const save = Effect.fn(function* saveImageVector([{ id }, vector]: readonly [
   Image,
   readonly number[],
 ]) {
@@ -36,14 +36,14 @@ const save = Effect.fn("saveImageVector")(function* saveImageVector([{ id }, vec
   yield* sql`update images set embedded = ${EMBEDDING.done} where id = ${id}`;
 });
 
-const markFailed = Effect.fn("markImageFailed")(function* markImageFailed({ id }: Image) {
+const markFailed = Effect.fn(function* markImageFailed({ id }: Image) {
   const sql = yield* SqlClient.SqlClient;
   const now = yield* Clock.currentTimeMillis;
   yield* sql`update images set attempts = attempts + 1, retry_at = ${now} + min(${RETRY.firstMillis} << min(attempts, ${RETRY.doublings}), ${RETRY.longestMillis})
     where id = ${id}`;
 });
 
-const embedBatch = Effect.fn("embedBatch")(function* embedImageBatch(images: readonly Image[]) {
+const embedBatch = Effect.fn(function* embedImageBatch(images: readonly Image[]) {
   const sql = yield* SqlClient.SqlClient;
   const embedder = yield* Embedder;
   const vectors = yield* embedder.embedImages(
@@ -65,7 +65,7 @@ const embedBatch = Effect.fn("embedBatch")(function* embedImageBatch(images: rea
   yield* sql.withTransaction(Effect.forEach(embedded, save, { concurrency: 1 }));
 });
 
-const embedOneByOne = Effect.fn("embedOneByOne")(function* embedOneByOne(images: readonly Image[]) {
+const embedOneByOne = Effect.fn(function* embedOneByOne(images: readonly Image[]) {
   yield* Effect.forEach(
     images,
     (image) =>
@@ -80,7 +80,7 @@ const embedOneByOne = Effect.fn("embedOneByOne")(function* embedOneByOne(images:
   );
 });
 
-const loadImages = Effect.fn("loadImages")(function* loadPendingImages(
+const loadImages = Effect.fn(function* loadPendingImages(
   batch: Array.NonEmptyReadonlyArray<PendingImage>,
 ) {
   const sql = yield* SqlClient.SqlClient;
@@ -94,13 +94,13 @@ const loadImages = Effect.fn("loadImages")(function* loadPendingImages(
   );
 });
 
-const embedLoaded = Effect.fn("embedLoaded")(function* embedLoadedImages(
+const embedLoaded = Effect.fn(function* embedLoadedImages(
   images: Array.NonEmptyReadonlyArray<Image>,
 ) {
   yield* embedBatch(images).pipe(Effect.catchCause(() => embedOneByOne(images)));
 });
 
-const analyze = Effect.fn("analyzeBatch")(function* analyzeBatch(
+const analyze = Effect.fn(function* analyzeBatch(
   batch: Array.NonEmptyReadonlyArray<PendingImage>,
   onBatch: (batch: AnalyzedBatch) => Effect.Effect<void>,
 ) {
@@ -116,7 +116,7 @@ const analyze = Effect.fn("analyzeBatch")(function* analyzeBatch(
   yield* Array.match(images, { onEmpty: () => Effect.void, onNonEmpty: embedLoaded });
 });
 
-const embedPending = Effect.fn("embedPending")(function* embedPendingImages(
+const embedPending = Effect.fn(function* embedPendingImages(
   onBatch: (batch: AnalyzedBatch) => Effect.Effect<void>,
 ) {
   const sql = yield* SqlClient.SqlClient;
@@ -147,7 +147,7 @@ const nextRetry = Effect.gen(function* nextRetry() {
 }).pipe(Effect.withSpan("nextImageRetry"));
 
 /** @internal */
-export const embedImages = Effect.fn("embedImages")(function* embedAllImages(
+export const embedImages = Effect.fn(function* embedAllImages(
   onBatch: (batch: AnalyzedBatch) => Effect.Effect<void>,
 ) {
   yield* embedPending(onBatch).pipe(Effect.repeat({ while: (count) => count > NO_IMAGES }));

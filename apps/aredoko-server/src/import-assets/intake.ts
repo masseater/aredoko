@@ -13,7 +13,7 @@ const NONE = 0;
 
 const isAsset = (name: string): boolean => isLoose(name) || isCompanion(name);
 
-const copyInto = Effect.fn("copyInto")(function* copyFileInto(file: string, folder: string) {
+const copyInto = Effect.fn(function* copyFileInto(file: string, folder: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const { size } = yield* fileSystem.stat(file);
@@ -26,7 +26,7 @@ const copyInto = Effect.fn("copyInto")(function* copyFileInto(file: string, fold
   });
 });
 
-const siblingsOf = Effect.fn("siblingsOf")(function* companionSiblings(file: string) {
+const siblingsOf = Effect.fn(function* companionSiblings(file: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const folder = path.dirname(file);
@@ -39,7 +39,7 @@ const siblingsOf = Effect.fn("siblingsOf")(function* companionSiblings(file: str
   );
 });
 
-const takeAsset = Effect.fn("takeAsset")(function* takeAsset(file: string, library: string) {
+const takeAsset = Effect.fn(function* takeAsset(file: string, library: string) {
   const path = yield* Path.Path;
   const folder = path.join(library, path.parse(file).name);
   const siblings = yield* siblingsOf(file);
@@ -49,7 +49,7 @@ const takeAsset = Effect.fn("takeAsset")(function* takeAsset(file: string, libra
   return bundleCount(placed);
 });
 
-const takeFile = Effect.fn("takeFile")(function* takeFile(file: string, library: string) {
+const takeFile = Effect.fn(function* takeFile(file: string, library: string) {
   if (isZip(file)) {
     return yield* unzipPackages(file, library);
   }
@@ -63,7 +63,7 @@ const takeFile = Effect.fn("takeFile")(function* takeFile(file: string, library:
   return yield* takeAsset(file, library);
 });
 
-const takeFolder = Effect.fn("takeFolder")(function* takeFolder(folder: string, library: string) {
+const takeFolder = Effect.fn(function* takeFolder(folder: string, library: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const names = yield* fileSystem.readDirectory(folder, { recursive: true });
@@ -86,7 +86,7 @@ const takeFolder = Effect.fn("takeFolder")(function* takeFolder(folder: string, 
   return Number.sumAll([...archives, bundleCount(assets)]);
 });
 
-const takeIn = Effect.fn("takeIn")(function* takeIn(dropped: string, library: string) {
+const takeIn = Effect.fn(function* takeIn(dropped: string, library: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const info = yield* fileSystem.stat(dropped);
   if (info.type === "Directory") {
@@ -96,7 +96,7 @@ const takeIn = Effect.fn("takeIn")(function* takeIn(dropped: string, library: st
 });
 
 /** @internal */
-export const intake = Effect.fn("intake")(function* intakeFiles(dropped: readonly string[]) {
+export const intake = Effect.fn(function* intakeFiles(dropped: readonly string[]) {
   const library = yield* libraryFolder;
   const placed = yield* Effect.forEach(dropped, (file) => takeIn(file, library), {
     concurrency: 1,

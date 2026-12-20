@@ -39,7 +39,7 @@ const fileKey = ({
 }: Readonly<{ path: string; size: number; modifiedAt: number }>): string =>
   `${path}\n${size.toString()}\n${modifiedAt.toString()}`;
 
-const fileOf = Effect.fn("fileOf")(function* statFile({ id, path: root }: Source, name: string) {
+const fileOf = Effect.fn(function* statFile({ id, path: root }: Source, name: string) {
   const path = yield* Path.Path;
   const full = path.join(root, name);
   const stat = yield* statIfPresent(full);
@@ -49,7 +49,7 @@ const fileOf = Effect.fn("fileOf")(function* statFile({ id, path: root }: Source
   );
 });
 
-const filesOf = Effect.fn("filesOf")(function* listPackageFiles(source: Source) {
+const filesOf = Effect.fn(function* listPackageFiles(source: Source) {
   const fileSystem = yield* FileSystem.FileSystem;
   const names = yield* fileSystem.readDirectory(source.path, { recursive: true });
   const packages = yield* pipe(names, Array.filter(isPackage), (items) =>
@@ -69,12 +69,12 @@ const filesOf = Effect.fn("filesOf")(function* listPackageFiles(source: Source) 
 });
 
 /** @internal */
-export const folderSources = Effect.fn("folderSources")(function* listFolderSources() {
+export const folderSources = Effect.fn(function* listFolderSources() {
   const sql = yield* SqlClient.SqlClient;
   return yield* decodeRows(SourcePathRow)(sql`select id, path from sources where kind = 'folder'`);
 });
 
-const listingOf = Effect.fn("listingOf")(function* listSource(source: Source) {
+const listingOf = Effect.fn(function* listSource(source: Source) {
   return yield* filesOf(source).pipe(
     Effect.map((files) => Option.some<Listing>({ sourceId: source.id, files })),
     Effect.catch((error) =>
@@ -85,7 +85,7 @@ const listingOf = Effect.fn("listingOf")(function* listSource(source: Source) {
   );
 });
 
-const currentListings = Effect.fn("currentListings")(function* listCurrentSources() {
+const currentListings = Effect.fn(function* listCurrentSources() {
   const sources = yield* folderSources();
   const listings = yield* Effect.forEach(sources, listingOf, { concurrency: 1 });
   return Array.getSomes(listings);
@@ -97,7 +97,7 @@ const filesIn = (listings: readonly Listing[]): readonly Scanned[] =>
     Array.flatMap(({ files }) => files),
   );
 
-const removeStale = Effect.fn("removeStale")(function* removeStalePackages(
+const removeStale = Effect.fn(function* removeStalePackages(
   known: readonly KnownPackage[],
   listings: readonly Listing[],
 ) {
@@ -126,7 +126,7 @@ const removeStale = Effect.fn("removeStale")(function* removeStalePackages(
   });
 });
 
-const indexScanned = Effect.fn("indexScanned")(function* indexScannedFile(
+const indexScanned = Effect.fn(function* indexScannedFile(
   scanned: Scanned,
   linkable: (packagePath: string) => boolean,
 ) {
@@ -137,7 +137,7 @@ const indexScanned = Effect.fn("indexScanned")(function* indexScannedFile(
 });
 
 /** @internal */
-export const scanFolders = Effect.fn("scanFolders")(function* scanSourceFolders(
+export const scanFolders = Effect.fn(function* scanSourceFolders(
   onFile: (file: ScannedFile) => Effect.Effect<void>,
   linkable: (packagePath: string) => boolean,
 ) {

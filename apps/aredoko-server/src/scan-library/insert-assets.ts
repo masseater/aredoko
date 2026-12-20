@@ -41,7 +41,7 @@ const renderState = (render: boolean): number =>
     Option.getOrElse(() => RENDER.none),
   );
 
-const insertAsset = Effect.fn("insertAsset")(function* insertOneAsset({
+const insertAsset = Effect.fn(function* insertOneAsset({
   packageId,
   packageName,
   asset: { guid, pathname, previews, references, file, render },
@@ -71,7 +71,7 @@ const insertAsset = Effect.fn("insertAsset")(function* insertOneAsset({
 });
 
 /** @internal */
-export const insertAssets = Effect.fn("insertAssets")(function* insertAllAssets({
+export const insertAssets = Effect.fn(function* insertAllAssets({
   packageId,
   packageName,
   assets,

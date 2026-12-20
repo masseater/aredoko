@@ -51,7 +51,7 @@ const dataInTemporaryFolder = Layer.unwrap(
   }),
 ).pipe(Layer.provideMerge(nodeServices));
 
-const stateOf = Effect.fn("stateOf")(function* stateOf(assetId: number) {
+const stateOf = Effect.fn(function* stateOf(assetId: number) {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* decodeRows(RenderStateRow)(
     sql`select render, (select count(*) from images where asset_id = a.id) as images
@@ -60,9 +60,7 @@ const stateOf = Effect.fn("stateOf")(function* stateOf(assetId: number) {
   return yield* Effect.fromOption(Array.head(rows));
 });
 
-const addRenderPackage = Effect.fn("addRenderPackage")(function* addRenderPackage(
-  files: readonly LooseFile[],
-) {
+const addRenderPackage = Effect.fn(function* addRenderPackage(files: readonly LooseFile[]) {
   const sql = yield* SqlClient.SqlClient;
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -160,7 +158,7 @@ const addLibraryPackage = Effect.gen(function* addLibraryPackage() {
   );
 });
 
-const addImage = Effect.fn("addImage")(function* addImageOfNewAsset(
+const addImage = Effect.fn(function* addImageOfNewAsset(
   packageId: number,
   png: Uint8Array,
   index: number,
@@ -176,7 +174,7 @@ const addImage = Effect.fn("addImage")(function* addImageOfNewAsset(
   );
 });
 
-const addImages = Effect.fn("addImages")(function* addImagesOfNewAssets({
+const addImages = Effect.fn(function* addImagesOfNewAssets({
   packageId,
   offset,
   pngs,
@@ -200,7 +198,7 @@ const imageStates = Effect.gen(function* imageStates() {
   );
 });
 
-const countOf = Effect.fn("countOf")(function* countRows(table: "image_vectors" | "text_vectors") {
+const countOf = Effect.fn(function* countRows(table: "image_vectors" | "text_vectors") {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* decodeRows(CountRow)(sql`select count(*) as total from ${sql(table)}`);
   return pipe(
@@ -209,7 +207,7 @@ const countOf = Effect.fn("countOf")(function* countRows(table: "image_vectors" 
   );
 });
 
-const addFolderSource = Effect.fn("addFolderSource")(function* addFolderSourceWithPackage(
+const addFolderSource = Effect.fn(function* addFolderSourceWithPackage(
   relativeFile: string,
   files: readonly LooseFile[],
 ) {

@@ -38,9 +38,7 @@ const isNeeded = (name: string): boolean =>
   kindOf(name) === AssetKind.enums.texture || isCompanion(name);
 
 /** @internal */
-export const bundleFolder = Effect.fn("bundleFolder")(function* bundleFolderOf(
-  packagePath: string,
-) {
+export const bundleFolder = Effect.fn(function* bundleFolderOf(packagePath: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const info = yield* fileSystem.stat(packagePath);
@@ -79,17 +77,14 @@ const referenced =
     return pipe(texts, Array.some(String.includes(base)));
   };
 
-const namesIn = Effect.fn("namesIn")(function* namesIn(folder: Folder, texts: readonly string[]) {
+const namesIn = Effect.fn(function* namesIn(folder: Folder, texts: readonly string[]) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const names = yield* fileSystem.readDirectory(folder.path, { recursive: folder.recursive });
   return pipe(names, Array.filter(isNeeded), Array.filter(referenced(texts, path)));
 });
 
-const readCompanion = Effect.fn("readCompanion")(function* readCompanionFile(
-  folder: Folder,
-  name: string,
-) {
+const readCompanion = Effect.fn(function* readCompanionFile(folder: Folder, name: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const data = yield* fileSystem.readFile(path.join(folder.path, name));
@@ -97,7 +92,7 @@ const readCompanion = Effect.fn("readCompanion")(function* readCompanionFile(
 });
 
 /** @internal */
-export const mentionedIn = Effect.fn("mentionedIn")(function* mentionedIn({
+export const mentionedIn = Effect.fn(function* mentionedIn({
   bytes,
   names,
 }: {
@@ -110,7 +105,7 @@ export const mentionedIn = Effect.fn("mentionedIn")(function* mentionedIn({
 });
 
 /** @internal */
-export const companionNamesOf = Effect.fn("companionNamesOf")(function* companionNamesOfModel(
+export const companionNamesOf = Effect.fn(function* companionNamesOfModel(
   folder: Folder,
   model: Uint8Array,
 ) {
@@ -129,7 +124,7 @@ export const companionNamesOf = Effect.fn("companionNamesOf")(function* companio
 });
 
 /** @internal */
-export const companionsOf = Effect.fn("companionsOf")(function* companionsOfModel(
+export const companionsOf = Effect.fn(function* companionsOfModel(
   folder: Folder,
   model: Uint8Array,
 ) {
@@ -138,10 +133,7 @@ export const companionsOf = Effect.fn("companionsOf")(function* companionsOfMode
 });
 
 /** @internal */
-export const companionPath = Effect.fn("companionPath")(function* companionPathIn(
-  folder: Folder,
-  name: string,
-) {
+export const companionPath = Effect.fn(function* companionPathIn(folder: Folder, name: string) {
   const path = yield* Path.Path;
   const resolved = path.resolve(folder.path, name);
   const relative = path.relative(folder.path, resolved);

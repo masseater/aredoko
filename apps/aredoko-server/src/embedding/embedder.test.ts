@@ -88,7 +88,7 @@ const recordFetches = Effect.gen(function* recordFetches() {
   return requested;
 });
 
-const loadFailure = Effect.fn("loadFailure")(function* loadFailure(directory: string) {
+const loadFailure = Effect.fn(function* loadFailure(directory: string) {
   const failure = yield* Option.some(directory).pipe(
     localEmbedderLayer,
     Layer.build,

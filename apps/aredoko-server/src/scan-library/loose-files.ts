@@ -29,7 +29,7 @@ export interface Bundle extends PackageFile {
 type FileStat = Effect.Success<ReturnType<typeof statOf>>;
 
 /** @internal */
-export const statIfPresent = Effect.fn("statIfPresent")(function* statPresentFile(file: string) {
+export const statIfPresent = Effect.fn(function* statPresentFile(file: string) {
   return yield* statOf(file).pipe(
     Effect.map((stat) => Option.some<FileStat>(stat)),
     Effect.catch((error) =>
@@ -38,7 +38,7 @@ export const statIfPresent = Effect.fn("statIfPresent")(function* statPresentFil
   );
 });
 
-const memberOf = Effect.fn("memberOf")(function* statMember(root: string, name: string) {
+const memberOf = Effect.fn(function* statMember(root: string, name: string) {
   const path = yield* Path.Path;
   const file = path.join(root, name);
   const stat = yield* statIfPresent(file);
@@ -91,7 +91,7 @@ const bundleOf =
   };
 
 /** @internal */
-export const bundlesIn = Effect.fn("bundlesIn")(function* listBundles(
+export const bundlesIn = Effect.fn(function* listBundles(
   { id, path: root }: { readonly id: number; readonly path: string },
   names: readonly string[],
 ) {

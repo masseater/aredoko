@@ -32,9 +32,7 @@ const MODEL_BYTE = 7;
 /** @hime5 aredoko-server.render-test.outside */
 const OUTSIDE = "../secret.png";
 
-const writeModelFolder = Effect.fn("writeModelFolder")(function* writeModelFolder(
-  model: Uint8Array,
-) {
+const writeModelFolder = Effect.fn(function* writeModelFolder(model: Uint8Array) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const folder = yield* fileSystem.makeTempDirectoryScoped();
@@ -46,7 +44,7 @@ const writeModelFolder = Effect.fn("writeModelFolder")(function* writeModelFolde
   return { folder, file };
 });
 
-const addModel = Effect.fn("addModel")(function* addModel(model: Uint8Array) {
+const addModel = Effect.fn(function* addModel(model: Uint8Array) {
   const sql = yield* SqlClient.SqlClient;
   const { folder, file } = yield* writeModelFolder(model);
   yield* sql`insert into sources(path, kind) values (${folder}, 'folder')`;
@@ -77,7 +75,7 @@ const makeRetriesDue = Effect.gen(function* makeRetriesDue() {
   yield* sql`update assets set render_retry_at = 0`;
 });
 
-const twoParts = Effect.fn("twoParts")(function* twoParts(assetId: number) {
+const twoParts = Effect.fn(function* twoParts(assetId: number) {
   const file = MAIN_FILE;
   const { data: first } = yield* readModelPart({ assetId, file, offset: FIRST });
   const { data: second } = yield* readModelPart({ assetId, file, offset: first.length });

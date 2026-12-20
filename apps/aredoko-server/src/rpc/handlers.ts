@@ -67,7 +67,7 @@ const analyzingOf = (activity: Activity): readonly number[] => {
   return NO_ASSETS;
 };
 
-const getStatus = Effect.fn("GetStatus")(function* status() {
+const getStatus = Effect.fn(function* status() {
   const library = yield* Library;
   const embedder = yield* Embedder;
   const activity = yield* library.activity;

@@ -54,10 +54,7 @@ const runner = Effect.gen(function* runner() {
   return run;
 });
 
-const writeEntry = Effect.fn("writeEntry")(function* writeEntryTo(
-  entry: FileEntry,
-  partial: string,
-) {
+const writeEntry = Effect.fn(function* writeEntryTo(entry: FileEntry, partial: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const run = yield* runner;
   yield* fileSystem.writeFile(partial, EMPTY);
@@ -67,7 +64,7 @@ const writeEntry = Effect.fn("writeEntry")(function* writeEntryTo(
   yield* attempt(() => entry.getData(writable));
 });
 
-const digestOfEntry = Effect.fn("digestOfEntry")(function* digestOfEntry(entry: FileEntry) {
+const digestOfEntry = Effect.fn(function* digestOfEntry(entry: FileEntry) {
   const run = yield* runner;
   return yield* digestWith((feed) => {
     const writable = new WritableStream<Uint8Array>({
@@ -77,11 +74,7 @@ const digestOfEntry = Effect.fn("digestOfEntry")(function* digestOfEntry(entry: 
   });
 });
 
-const readRange = Effect.fn("readRange")(function* readRange(
-  zip: string,
-  offset: number,
-  bytesToRead: number,
-) {
+const readRange = Effect.fn(function* readRange(zip: string, offset: number, bytesToRead: number) {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* Stream.mkUint8Array(fileSystem.stream(zip, { offset, bytesToRead }));
 });
@@ -91,7 +84,7 @@ const rangeOf =
   (index, length) =>
     run(readRange(zip, index, length));
 
-const placeEntry = Effect.fn("placeEntry")(function* placeEntry(folder: string, entry: FileEntry) {
+const placeEntry = Effect.fn(function* placeEntry(folder: string, entry: FileEntry) {
   const path = yield* Path.Path;
   return yield* placeFile({
     folder: pipe(
@@ -105,7 +98,7 @@ const placeEntry = Effect.fn("placeEntry")(function* placeEntry(folder: string, 
   });
 });
 
-const openZip = Effect.fn("openZip")(function* openZip(zip: string) {
+const openZip = Effect.fn(function* openZip(zip: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const run = yield* runner;
   const { size } = yield* fileSystem.stat(zip);
@@ -120,10 +113,7 @@ const openZip = Effect.fn("openZip")(function* openZip(zip: string) {
 });
 
 /** @internal */
-export const unzipPackages = Effect.fn("unzipPackages")(function* unzipPackagesInto(
-  zip: string,
-  library: string,
-) {
+export const unzipPackages = Effect.fn(function* unzipPackagesInto(zip: string, library: string) {
   const path = yield* Path.Path;
   const folder = path.join(library, path.parse(zip).name);
   const reader = yield* openZip(zip);

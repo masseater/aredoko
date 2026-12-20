@@ -14,14 +14,14 @@ class NotACompanion extends taggedError<NotACompanion, { readonly brand: unique 
   { file: Schema.String },
 ) {}
 
-const sizeOf = Effect.fn("sizeOf")(function* sizeOfFile(file: string) {
+const sizeOf = Effect.fn(function* sizeOfFile(file: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const info = yield* fileSystem.stat(file);
   return globalThis.Number(info.size);
 });
 
 /** @internal */
-export const readModel = Effect.fn("readModel")(function* readModelFiles(assetId: number) {
+export const readModel = Effect.fn(function* readModelFiles(assetId: number) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* stage(assetId);
@@ -36,7 +36,7 @@ export const readModel = Effect.fn("readModel")(function* readModelFiles(assetId
   return { name: path.basename(main), size: model.length, files };
 });
 
-const partPath = Effect.fn("partPath")(function* partPathOf(assetId: number, file: string | null) {
+const partPath = Effect.fn(function* partPathOf(assetId: number, file: string | null) {
   const { main, folder } = yield* sourceOf(assetId);
   if (file === null) {
     return main;
@@ -48,7 +48,7 @@ const partPath = Effect.fn("partPath")(function* partPathOf(assetId: number, fil
 });
 
 /** @internal */
-export const readModelPart = Effect.fn("readModelPart")(function* readModelFilePart({
+export const readModelPart = Effect.fn(function* readModelFilePart({
   assetId,
   file,
   offset,

@@ -21,7 +21,7 @@ const THREE = 3;
 /** @hime5 aredoko-server.intake-test.none */
 const NONE = 0;
 
-const withSettings = Effect.fn("withSettings")(function* withSettings<Value, Failure, Requirements>(
+const withSettings = Effect.fn(function* withSettings<Value, Failure, Requirements>(
   run: (folder: string) => Effect.Effect<Value, Failure, Requirements>,
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
@@ -35,7 +35,7 @@ const withSettings = Effect.fn("withSettings")(function* withSettings<Value, Fai
   return yield* run(library).pipe(Effect.provideService(Settings, settings));
 });
 
-const listed = Effect.fn("listed")(function* listed(folder: string) {
+const listed = Effect.fn(function* listed(folder: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const names = yield* fileSystem.readDirectory(folder, { recursive: true });
   return pipe(
@@ -44,7 +44,7 @@ const listed = Effect.fn("listed")(function* listed(folder: string) {
   );
 });
 
-const writeTree = Effect.fn("writeTree")(function* writeTree(
+const writeTree = Effect.fn(function* writeTree(
   root: string,
   files: Readonly<Record<string, string>>,
 ) {

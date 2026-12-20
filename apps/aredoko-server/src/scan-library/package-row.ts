@@ -24,14 +24,12 @@ const BoothRow = Schema.Struct({ booth_item: Schema.NullOr(StoredBooth) });
 const encode = Schema.encodeEffect(StoredBooth);
 
 /** @internal */
-export const encodeBooth = Effect.fn("encodeBooth")(function* encodeBoothItem(
-  item: typeof BoothItem.Type,
-) {
+export const encodeBooth = Effect.fn(function* encodeBoothItem(item: typeof BoothItem.Type) {
   return yield* encode(item);
 });
 
 /** @internal */
-export const boothOf = Effect.fn("boothOf")(function* storedBooth(path: string) {
+export const boothOf = Effect.fn(function* storedBooth(path: string) {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* decodeRows(BoothRow)(
     sql`select booth_item from packages where path = ${path}`,
@@ -43,7 +41,7 @@ export const boothOf = Effect.fn("boothOf")(function* storedBooth(path: string) 
 });
 
 /** @internal */
-export const insertPackage = Effect.fn("insertPackage")(function* insertPackageRow({
+export const insertPackage = Effect.fn(function* insertPackageRow({
   kind,
   file,
   name,

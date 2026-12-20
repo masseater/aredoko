@@ -59,7 +59,7 @@ const remember =
     return [all, HashMap.set(seen, projectPath, all)];
   };
 
-const retryingScan = Effect.fn("retryingScan")(function* retryingScan({
+const retryingScan = Effect.fn(function* retryingScan({
   activity,
   requestScan,
 }: Readonly<{ activity: Ref.Ref<Activity>; requestScan: Effect.Effect<void> }>) {

@@ -61,7 +61,7 @@ const isPackaged = (model: Model): boolean => model.package_kind === UNITY_PACKA
 
 const isStaged = (model: Model): boolean => isPackaged(model) || isBlend(model.pathname);
 
-const modelOf = Effect.fn("modelOf")(function* findModel(assetId: number) {
+const modelOf = Effect.fn(function* findModel(assetId: number) {
   const sql = yield* SqlClient.SqlClient;
   const rows = yield* decodeRows(ModelRow)(
     sql`select a.file, a.guid, a.pathname, a.package_id,
@@ -79,7 +79,7 @@ const stagingRoot = Effect.gen(function* stagingRoot() {
   return path.join(dataDirectory, STAGING);
 });
 
-const stagingOf = Effect.fn("stagingOf")(function* stagingOf(assetId: number) {
+const stagingOf = Effect.fn(function* stagingOf(assetId: number) {
   const path = yield* Path.Path;
   const root = yield* stagingRoot;
   return path.join(root, assetId.toString());
@@ -93,7 +93,7 @@ const renderedName = (path: Path.Path, model: Model): string => {
 };
 
 /** @internal */
-export const sourceOf = Effect.fn("sourceOf")(function* sourceOf(assetId: number) {
+export const sourceOf = Effect.fn(function* sourceOf(assetId: number) {
   const path = yield* Path.Path;
   const model = yield* modelOf(assetId);
   if (!isStaged(model)) {
@@ -105,7 +105,7 @@ export const sourceOf = Effect.fn("sourceOf")(function* sourceOf(assetId: number
   return { main: path.join(staging, renderedName(path, model)), folder } satisfies Source;
 });
 
-const packageNames = Effect.fn("packageNames")(function* packageNames(model: Model) {
+const packageNames = Effect.fn(function* packageNames(model: Model) {
   const sql = yield* SqlClient.SqlClient;
   return yield* decodeRows(NameRow)(
     sql`select guid, pathname from assets
@@ -113,7 +113,7 @@ const packageNames = Effect.fn("packageNames")(function* packageNames(model: Mod
   );
 });
 
-const mentionedBy = Effect.fn("mentionedBy")(function* mentionedBy(
+const mentionedBy = Effect.fn(function* mentionedBy(
   sources: readonly string[],
   candidates: readonly Name[],
 ) {
@@ -138,7 +138,7 @@ const mentionedBy = Effect.fn("mentionedBy")(function* mentionedBy(
   );
 });
 
-const extractWanted = Effect.fn("extractWanted")(function* extractWanted(
+const extractWanted = Effect.fn(function* extractWanted(
   { model, staging }: Staging,
   wanted: readonly Name[],
 ) {
@@ -157,7 +157,7 @@ const extractWanted = Effect.fn("extractWanted")(function* extractWanted(
   );
 });
 
-const extractMentioned = Effect.fn("extractMentioned")(function* extractMentioned(
+const extractMentioned = Effect.fn(function* extractMentioned(
   staged: Staging,
   sources: readonly string[],
 ) {
@@ -166,10 +166,7 @@ const extractMentioned = Effect.fn("extractMentioned")(function* extractMentione
   return yield* extractWanted(staged, wanted);
 });
 
-const extractNamed = Effect.fn("extractNamed")(function* extractNamed(
-  staged: Staging,
-  names: readonly string[],
-) {
+const extractNamed = Effect.fn(function* extractNamed(staged: Staging, names: readonly string[]) {
   const path = yield* Path.Path;
   const candidates = yield* packageNames(staged.model);
   const wanted = pipe(
@@ -182,7 +179,7 @@ const extractNamed = Effect.fn("extractNamed")(function* extractNamed(
   return yield* extractWanted(staged, wanted);
 });
 
-const stageBlend = Effect.fn("stageBlend")(function* stageBlend(
+const stageBlend = Effect.fn(function* stageBlend(
   staged: Staging,
   { blend, main }: Readonly<{ blend: string; main: string }>,
 ) {
@@ -195,10 +192,7 @@ const stageBlend = Effect.fn("stageBlend")(function* stageBlend(
   yield* fileSystem.writeFile(main, glb);
 });
 
-const extractCompanions = Effect.fn("extractCompanions")(function* extractCompanions(
-  staged: Staging,
-  main: string,
-) {
+const extractCompanions = Effect.fn(function* extractCompanions(staged: Staging, main: string) {
   const direct = yield* extractMentioned(staged, [main]);
   const materials = pipe(direct, Array.filter(isMaterial));
   yield* Array.match(materials, {
@@ -207,10 +201,7 @@ const extractCompanions = Effect.fn("extractCompanions")(function* extractCompan
   });
 });
 
-const extractModel = Effect.fn("extractModel")(function* extractModel(
-  { model, staging }: Staging,
-  main: string,
-) {
+const extractModel = Effect.fn(function* extractModel({ model, staging }: Staging, main: string) {
   const path = yield* Path.Path;
   if (!isPackaged(model)) {
     return model.file ?? "";
@@ -226,7 +217,7 @@ const extractModel = Effect.fn("extractModel")(function* extractModel(
   return target;
 });
 
-const freshStaging = Effect.fn("freshStaging")(function* freshStaging(assetId: number) {
+const freshStaging = Effect.fn(function* freshStaging(assetId: number) {
   const fileSystem = yield* FileSystem.FileSystem;
   const root = yield* stagingRoot;
   const staging = yield* stagingOf(assetId);
@@ -236,7 +227,7 @@ const freshStaging = Effect.fn("freshStaging")(function* freshStaging(assetId: n
 });
 
 /** @internal */
-export const stage = Effect.fn("stage")(function* stage(assetId: number) {
+export const stage = Effect.fn(function* stage(assetId: number) {
   const model = yield* modelOf(assetId);
   if (!isStaged(model)) {
     return;
@@ -251,9 +242,7 @@ export const stage = Effect.fn("stage")(function* stage(assetId: number) {
 });
 
 /** @internal */
-export const discardStaging = Effect.fn("discardStaging")(function* discardStaging(
-  assetId: number,
-) {
+export const discardStaging = Effect.fn(function* discardStaging(assetId: number) {
   const fileSystem = yield* FileSystem.FileSystem;
   const staging = yield* stagingOf(assetId);
   yield* fileSystem.remove(staging, { recursive: true, force: true });

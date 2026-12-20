@@ -20,7 +20,7 @@ const packagedAsset = ({ guid, pathname, preview, references }: PackageEntry): A
 });
 
 /** @internal */
-export const indexPackage = Effect.fn("indexPackage")(function* indexPackageFile(
+export const indexPackage = Effect.fn(function* indexPackageFile(
   file: PackageFile,
   linkable: boolean,
 ) {
@@ -40,10 +40,7 @@ export const indexPackage = Effect.fn("indexPackage")(function* indexPackageFile
 });
 
 /** @internal */
-export const indexBundle = Effect.fn("indexBundle")(function* indexLooseFiles(
-  bundle: Bundle,
-  linkable: boolean,
-) {
+export const indexBundle = Effect.fn(function* indexLooseFiles(bundle: Bundle, linkable: boolean) {
   const assets = yield* Effect.forEach(bundle.members, looseAsset, { concurrency: 1 });
   yield* storePackage({
     kind: PackageKind.enums.files,
