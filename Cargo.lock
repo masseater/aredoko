@@ -4475,6 +4475,8 @@ dependencies = [
 [[package]]
 name = "tauri-macros"
 version = "2.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "564854181dbca954a49e852140be2d810c4fc3e882538e8f530bb197bd69cfec"
 dependencies = [
  "heck",
  "proc-macro2",
