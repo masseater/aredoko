@@ -374,8 +374,6 @@ overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.2000
   glob@>=9.0.0 <=14.0.5: ^14.0.6
 
-packageExtensionsChecksum: sha256-oL+GDQBjbPt3oAOdfnknsPG522rUB+lbk/1r184cStg=
-
 importers:
 
   .:
