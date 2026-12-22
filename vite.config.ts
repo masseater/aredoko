@@ -7,9 +7,7 @@ export default defineConfig({
     usage: { endpoint: "https://telemetry.masseater.dev" },
     fallow: {
       production: true,
-      entry: ["**/*.test.html"],
       ignoreDependencies: ["@effect/language-service"],
-      overrides: [{ files: ["**/generated/**"], rules: { "unused-enum-members": "off" } }],
       framework: [
         {
           name: "tauri",
