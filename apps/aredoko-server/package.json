@@ -5,6 +5,7 @@
   "description": "aredoko search server on the Unity PC: indexes the user's assets with image embeddings and answers searches from the Unity editor extension.",
   "type": "module",
   "imports": {
+    "#package.json": "./package.json",
     "#/*": "./src/*"
   },
   "exports": {
@@ -14,6 +15,7 @@
     "@effect/platform-node": "catalog:",
     "@effect/sql-sqlite-node": "catalog:",
     "@huggingface/transformers": "catalog:stack",
+    "@r_masseater/morvexa": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "@zip.js/zip.js": "catalog:",

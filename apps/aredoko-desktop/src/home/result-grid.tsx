@@ -1,4 +1,4 @@
-import type { SearchResult } from "aredoko-protocol";
+import type { searchResultSchema } from "aredoko-protocol";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
@@ -6,7 +6,7 @@ import { ResultTile } from "./result-tile.tsx";
 
 export const ResultGrid = ({
   results,
-}: Readonly<{ results: readonly (typeof SearchResult.Type)[] }>): ReactNode => (
+}: Readonly<{ results: readonly ReturnType<typeof searchResultSchema>["Type"][] }>): ReactNode => (
   <ul className="grid grid-cols-3 gap-4 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8" role="list">
     {pipe(
       results,

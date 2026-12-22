@@ -1,4 +1,4 @@
-import { PackageKind } from "aredoko-protocol";
+import { packageKindSchema } from "aredoko-protocol";
 import { Array, Effect, FileSystem, HashMap, Option, Path, Schema, String, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -19,7 +19,7 @@ const RENDERED = "model";
 const GLB = ".glb";
 
 /** @hime5 aredoko-server.model-source.unity-package */
-const UNITY_PACKAGE = PackageKind.enums.unitypackage;
+const UNITY_PACKAGE = packageKindSchema().enums.unitypackage;
 
 /** @hime5 aredoko-server.model-source.extracted-blend */
 const EXTRACTED_BLEND = "source.blend";

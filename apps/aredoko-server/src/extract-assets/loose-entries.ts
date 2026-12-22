@@ -1,4 +1,4 @@
-import { AssetKind, pathPartsOf } from "aredoko-protocol";
+import { assetKindSchema, pathPartsOf } from "aredoko-protocol";
 import { Array, Effect, FileSystem, Path, Schema, String, pipe } from "effect";
 import { Hex } from "effect/encoding";
 import { SqlClient } from "effect/sql";
@@ -55,7 +55,7 @@ const filesOf = Effect.fn(function* filesOfLoose(loose: Loose) {
     unityPath(loose.package_name, path.relative(folder.path, loose.file)),
     data,
   );
-  if (kindOf(loose.file) !== AssetKind.enums.model) {
+  if (kindOf(loose.file) !== assetKindSchema().enums.model) {
     return [own];
   }
   const companions = yield* companionsOf(folder, data);

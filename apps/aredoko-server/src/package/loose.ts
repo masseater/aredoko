@@ -1,14 +1,9 @@
-import { AssetKind, pathPartsOf } from "aredoko-protocol";
-import { Array, String, pipe } from "effect";
+import { looseExtensions, pathPartsOf } from "aredoko-protocol";
+import { Array, Record, String, pipe } from "effect";
 
 import { hasExtension } from "./file-name.ts";
+import type { AssetKind } from "./kind.ts";
 import { kindOf } from "./kind.ts";
-
-const LOOSE_KINDS = [
-  AssetKind.enums.texture,
-  AssetKind.enums.model,
-  AssetKind.enums.audio,
-] as const;
 
 /** @hime5 aredoko-server.loose.companion-extensions */
 const COMPANION_EXTENSIONS = [".mtl", ".bin"] as const;
@@ -23,10 +18,7 @@ const isHidden = (name: string): boolean =>
   );
 
 export const isLoose = (name: string): boolean =>
-  pipe(
-    LOOSE_KINDS,
-    Array.some((kind) => kind === kindOf(name)),
-  ) && !isHidden(name);
+  pipe(looseExtensions(), Record.keys, Array.contains<AssetKind>(kindOf(name))) && !isHidden(name);
 
 const hasCompanionExtension = hasExtension(...COMPANION_EXTENSIONS);
 

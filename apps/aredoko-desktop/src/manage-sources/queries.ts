@@ -1,7 +1,7 @@
 import { queryOptions, useMutation, useMutationState, useQuery } from "@tanstack/react-query";
 import type { UseMutationResult, UseQueryResult } from "@tanstack/react-query";
-import { SourceKind } from "aredoko-protocol";
-import type { Source } from "aredoko-protocol";
+import { sourceKindSchema } from "aredoko-protocol";
+import type { sourceSchema } from "aredoko-protocol";
 import { Array, Option, pipe } from "effect";
 
 import {
@@ -24,7 +24,7 @@ const LIBRARY_KEY = ["library"];
 /** @hime5 aredoko-desktop.queries.import-key */
 const IMPORT_KEY = ["import"];
 
-export const useSources = (): UseQueryResult<readonly (typeof Source.Type)[]> =>
+export const useSources = (): UseQueryResult<readonly ReturnType<typeof sourceSchema>["Type"][]> =>
   useQuery(
     queryOptions({
       queryKey: SOURCES_KEY,
@@ -33,10 +33,14 @@ export const useSources = (): UseQueryResult<readonly (typeof Source.Type)[]> =>
     }),
   );
 
-const addFolder = (path: string): Promise<typeof Source.Type> =>
-  addSource({ path, kind: SourceKind.enums.folder });
+const addFolder = (path: string): Promise<ReturnType<typeof sourceSchema>["Type"]> =>
+  addSource({ path, kind: sourceKindSchema().enums.folder });
 
-export const useAddFolder = (): UseMutationResult<typeof Source.Type, Error, string> => {
+export const useAddFolder = (): UseMutationResult<
+  ReturnType<typeof sourceSchema>["Type"],
+  Error,
+  string
+> => {
   const refresh = useRefreshLibrary();
   return useMutation({ mutationFn: addFolder, onSuccess: refresh });
 };

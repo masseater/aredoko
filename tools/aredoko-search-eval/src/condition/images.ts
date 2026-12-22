@@ -1,4 +1,4 @@
-import type { AssetKind } from "aredoko-protocol";
+import type { assetKindSchema } from "aredoko-protocol";
 import { Effect, FileSystem, Path, Schema } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
@@ -22,7 +22,7 @@ const Diffuse = Schema.Struct({ "1k": Resolution });
 /** @hime5 aredoko-search-eval.images.texture-files */
 const TextureFiles = Schema.Struct({ Diffuse });
 
-export type AssetType = Extract<typeof AssetKind.Type, "model" | "texture">;
+export type AssetType = Extract<ReturnType<typeof assetKindSchema>["Type"], "model" | "texture">;
 
 const fetchBytes = Effect.fn(function* fetchBytes(url: string) {
   const client = yield* HttpClient.HttpClient;

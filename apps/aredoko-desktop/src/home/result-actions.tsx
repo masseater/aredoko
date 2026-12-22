@@ -1,4 +1,4 @@
-import type { SearchResult } from "aredoko-protocol";
+import type { searchResultSchema } from "aredoko-protocol";
 import { Option } from "effect";
 import type { ReactNode } from "react";
 
@@ -10,7 +10,7 @@ import { useResultLinks } from "./use-result-links.ts";
 
 export const ResultActions = ({
   result,
-}: Readonly<{ result: typeof SearchResult.Type }>): ReactNode => {
+}: Readonly<{ result: ReturnType<typeof searchResultSchema>["Type"] }>): ReactNode => {
   const { file, revealed, booth } = useResultLinks(result);
   return (
     <div className="flex flex-col gap-2">

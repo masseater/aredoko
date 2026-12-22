@@ -1,5 +1,6 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-import { codegen } from "#/codegen.ts";
+import manifest from "#package.json" with { type: "json" };
 
-runMain("codegen")(codegen);
+start(manifest, import("#/codegen.ts"));

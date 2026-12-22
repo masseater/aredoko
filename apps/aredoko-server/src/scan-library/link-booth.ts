@@ -1,4 +1,4 @@
-import type { BoothItem } from "aredoko-protocol";
+import type { boothItemSchema } from "aredoko-protocol";
 import { Array, Effect, Option, Schema, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -26,7 +26,7 @@ interface Relabeled {
 }
 
 const relabeledWith =
-  (item: typeof BoothItem.Type) =>
+  (item: ReturnType<typeof boothItemSchema>["Type"]) =>
   ({ id, pathname, name, text: stored }: AssetPath): Option.Option<Relabeled> => {
     const packageName = labelOf({ name, booth: Option.some(item) });
     const text = searchableText({ pathname, kind: kindOf(pathname), packageName });
@@ -45,7 +45,7 @@ export const linkBooth = Effect.fn(function* linkBoothItem({
   item,
 }: {
   readonly packageId: number;
-  readonly item: typeof BoothItem.Type;
+  readonly item: ReturnType<typeof boothItemSchema>["Type"];
 }) {
   const sql = yield* SqlClient.SqlClient;
   const stored = yield* encodeBooth(item);

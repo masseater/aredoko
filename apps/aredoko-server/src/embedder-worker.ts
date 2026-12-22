@@ -1,9 +1,11 @@
 import { layer as nodeWorkerRunner } from "@effect/platform-node/NodeWorkerRunner";
-import { runMain } from "@r_masseater/node-repo/node-main";
+import { start } from "@r_masseater/node-repo/command";
 import { Effect, Layer } from "effect";
+import { Command } from "effect/cli";
 import { RpcServer, RpcWorker } from "effect/rpc";
 
 import { Embedder, EmbedderRpcs, WorkerSettings, localEmbedderLayer } from "#/embedding/index.ts";
+import manifest from "#package.json" with { type: "json" };
 
 /** @hime5 aredoko-server.embedder-worker.handlers-layer */
 const handlersLayer = EmbedderRpcs.toLayer(
@@ -34,4 +36,7 @@ const workerLayer = RpcServer.layer(EmbedderRpcs).pipe(
   Layer.provide(nodeWorkerRunner),
 );
 
-workerLayer.pipe(Layer.launch, runMain("aredoko-embedder"));
+/** @hime5 aredoko-server.embedder-worker.command */
+const command = Command.make("aredoko-embedder", {}, () => Layer.launch(workerLayer));
+
+start(manifest, { command });

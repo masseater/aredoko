@@ -1,80 +1,74 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { expect, layer } from "@effect/vitest";
-import {
-  AredokoClient,
-  ENDPOINT_FILE,
-  HOST,
-  ServerEndpoint,
-  ServerUrl,
-  TOKEN_PARAMETER,
-  aredokoClientLayer,
-  awaitEndpoint,
-} from "aredoko-protocol";
+import { endpointContract } from "@r_masseater/morvexa/client";
+import { AredokoClient, aredokoClientLayer } from "aredoko-protocol";
 import { Effect, FileSystem, Layer, Option, Path, Schema, String, pipe } from "effect";
 
 import { Settings } from "#/settings/index.ts";
 
 import { VERSION } from "./handlers.ts";
-import { serverLayer } from "./server-layer.ts";
+import { serve } from "./serve.ts";
 
-/** @hime5 aredoko-server.server-layer-test.embedder-worker */
+/** @hime5 aredoko-server.serve-test.embedder-worker */
 const EMBEDDER_WORKER = new URL("./embedder-worker.test.worklet.ts", import.meta.url);
 
-/** @hime5 aredoko-server.server-layer-test.wrong-token */
+/** @hime5 aredoko-server.serve-test.wrong-token */
 const WRONG_TOKEN = "wrong";
 
-/** @hime5 aredoko-server.server-layer-test.filler */
+/** @hime5 aredoko-server.serve-test.filler */
 const FILLER = "0";
 
-/** @hime5 aredoko-server.server-layer-test.token-length */
+/** @hime5 aredoko-server.serve-test.token-length */
 const TOKEN_LENGTH = 64;
 
-/** @hime5 aredoko-server.server-layer-test.stale-endpoint */
+/** @hime5 aredoko-server.serve-test.stale-endpoint */
 const STALE_ENDPOINT = "{}";
 
-/** @hime5 aredoko-server.server-layer-test.world-readable */
+/** @hime5 aredoko-server.serve-test.world-readable */
 const WORLD_READABLE = 0o644;
 
-/** @hime5 aredoko-server.server-layer-test.owner-only */
+/** @hime5 aredoko-server.serve-test.owner-only */
 const OWNER_ONLY = 0o600;
 
-/** @hime5 aredoko-server.server-layer-test.permission-range */
+/** @hime5 aredoko-server.serve-test.permission-range */
 const PERMISSION_RANGE = 0o1000;
 
-const decodeEndpoint = Schema.decodeUnknownEffect(Schema.fromJsonString(ServerEndpoint));
+/** @hime5 aredoko-server.serve-test.contract */
+const CONTRACT = endpointContract();
 
-/** @hime5 aredoko-server.server-layer-test.endpoint-path */
-const endpointPath = Effect.gen(function* endpointPath() {
+const decodeEndpoint = Schema.decodeUnknownEffect(Schema.fromJsonString(CONTRACT.schema));
+
+const readEndpoint = Effect.fn(function* readEndpoint(name: string) {
+  const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const { dataDirectory } = yield* Settings;
-  return path.join(dataDirectory, ENDPOINT_FILE);
+  return yield* fileSystem.readFileString(path.join(dataDirectory, name));
 });
 
-/** @hime5 aredoko-server.server-layer-test.endpoint-text */
-const endpointText = Effect.gen(function* endpointText() {
-  const fileSystem = yield* FileSystem.FileSystem;
-  const file = yield* endpointPath;
-  return yield* fileSystem.readFileString(file);
+/** @hime5 aredoko-server.serve-test.endpoint */
+const endpoint = Effect.gen(function* endpoint() {
+  const { GetStatus: getStatus } = yield* AredokoClient;
+  yield* getStatus();
+  const text = yield* readEndpoint(CONTRACT.file);
+  return yield* decodeEndpoint(text);
 });
 
-/** @hime5 aredoko-server.server-layer-test.endpoint */
-const endpoint = endpointText.pipe(Effect.flatMap(decodeEndpoint));
-
-/** @hime5 aredoko-server.server-layer-test.endpoint-permissions */
+/** @hime5 aredoko-server.serve-test.endpoint-permissions */
 const endpointPermissions = Effect.gen(function* endpointPermissions() {
   const fileSystem = yield* FileSystem.FileSystem;
-  const file = yield* endpointPath;
-  const { mode } = yield* fileSystem.stat(file);
+  const path = yield* Path.Path;
+  const { dataDirectory } = yield* Settings;
+  const { mode } = yield* fileSystem.stat(path.join(dataDirectory, CONTRACT.file));
   return mode % PERMISSION_RANGE;
 });
 
-/** @hime5 aredoko-server.server-layer-test.server-in-temporary-folder */
+/** @hime5 aredoko-server.serve-test.server-in-temporary-folder */
 const serverInTemporaryFolder = Layer.unwrap(
   Effect.gen(function* serverInTemporaryFolder() {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const dataDirectory = yield* fileSystem.makeTempDirectoryScoped();
-    yield* fileSystem.writeFileString(path.join(dataDirectory, ENDPOINT_FILE), STALE_ENDPOINT, {
+    yield* fileSystem.writeFileString(path.join(dataDirectory, CONTRACT.file), STALE_ENDPOINT, {
       mode: WORLD_READABLE,
     });
     const settings = Layer.succeed(Settings, {
@@ -82,22 +76,14 @@ const serverInTemporaryFolder = Layer.unwrap(
       modelDirectory: Option.none<string>(),
       embedderWorker: EMBEDDER_WORKER,
     });
-    return serverLayer.pipe(Layer.provideMerge(settings));
+    return Layer.effectDiscard(Option.none().pipe(serve, Effect.forkScoped)).pipe(
+      Layer.provideMerge(settings),
+    );
   }),
 ).pipe(Layer.provideMerge(nodeServices));
 
-/** @hime5 aredoko-server.server-layer-test.server-url-layer */
-const serverUrlLayer = Layer.effect(
-  ServerUrl,
-  Effect.gen(function* serverUrl() {
-    const context = yield* Effect.context<FileSystem.FileSystem | Path.Path | Settings>();
-    return { url: endpointText.pipe(Effect.provideContext(context), awaitEndpoint) };
-  }),
-);
-
-/** @hime5 aredoko-server.server-layer-test.client-and-server */
-const clientAndServer = aredokoClientLayer.pipe(
-  Layer.provide(serverUrlLayer),
+/** @hime5 aredoko-server.serve-test.client-and-server */
+const clientAndServer = aredokoClientLayer(readEndpoint).pipe(
   Layer.provideMerge(serverInTemporaryFolder),
 );
 
@@ -118,10 +104,10 @@ const opens = (url: string): Effect.Effect<boolean> =>
 
 const opensWith = Effect.fn(function* opensWith(query: string) {
   const { port } = yield* endpoint;
-  return yield* opens(`ws://${HOST}:${port.toString()}/${query}`);
+  return yield* opens(`ws://${CONTRACT.host}:${port.toString()}/${query}`);
 });
 
-layer(clientAndServer, { excludeTestServices: true })("serverLayer", (it) => {
+layer(clientAndServer, { excludeTestServices: true })("serve", (it) => {
   it.effect("トークンを付けない接続を断る", () =>
     Effect.gen(function* refusesWithoutToken() {
       const opened = yield* opensWith("");
@@ -132,7 +118,7 @@ layer(clientAndServer, { excludeTestServices: true })("serverLayer", (it) => {
 
   it.effect("違うトークンを付けた接続を断る", () =>
     Effect.gen(function* refusesWrongToken() {
-      const opened = yield* opensWith(`?${TOKEN_PARAMETER}=${WRONG_TOKEN}`);
+      const opened = yield* opensWith(`?${CONTRACT.tokenParameter}=${WRONG_TOKEN}`);
 
       expect(opened).toBe(false);
     }),
@@ -146,18 +132,18 @@ layer(clientAndServer, { excludeTestServices: true })("serverLayer", (it) => {
       expect(token).toHaveLength(TOKEN_LENGTH);
       expect(forged).not.toBe(token);
 
-      const opened = yield* opensWith(`?${TOKEN_PARAMETER}=${forged}`);
+      const opened = yield* opensWith(`?${CONTRACT.tokenParameter}=${forged}`);
 
       expect(opened).toBe(false);
     }),
   );
 });
 
-layer(clientAndServer, { excludeTestServices: true })("serverLayer with the token", (it) => {
+layer(clientAndServer, { excludeTestServices: true })("serve with the token", (it) => {
   it.effect("エンドポイントファイルのトークンを付けた接続を受け付ける", () =>
     Effect.gen(function* acceptsToken() {
       const { token } = yield* endpoint;
-      const opened = yield* opensWith(`?${TOKEN_PARAMETER}=${token}`);
+      const opened = yield* opensWith(`?${CONTRACT.tokenParameter}=${token}`);
 
       expect(opened).toBe(true);
     }),

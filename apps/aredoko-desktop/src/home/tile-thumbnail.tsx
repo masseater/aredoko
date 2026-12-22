@@ -1,5 +1,5 @@
 import { cn } from "@r_masseater/react-ui/cn";
-import type { SearchResult } from "aredoko-protocol";
+import type { searchResultSchema } from "aredoko-protocol";
 import type { ReactNode } from "react";
 
 import { ResultPreview } from "#/asset/index.ts";
@@ -8,7 +8,10 @@ import { useAnalysis } from "#/follow-indexing/index.ts";
 export const TileThumbnail = ({
   result,
   active,
-}: Readonly<{ result: typeof SearchResult.Type; active: boolean }>): ReactNode => {
+}: Readonly<{
+  result: ReturnType<typeof searchResultSchema>["Type"];
+  active: boolean;
+}>): ReactNode => {
   const { waiting, now } = useAnalysis(result);
   return (
     <span

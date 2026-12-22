@@ -1,4 +1,4 @@
-import { AssetKind } from "aredoko-protocol";
+import { assetKindSchema } from "aredoko-protocol";
 import { Array, String, pipe } from "effect";
 
 import type { AssetType } from "./images.ts";
@@ -53,10 +53,10 @@ export const libraryAssets = (library: {
 }): readonly LibraryAsset[] => [
   ...pipe(
     library.models,
-    Array.map((id): LibraryAsset => ({ id, type: AssetKind.enums.model })),
+    Array.map((id): LibraryAsset => ({ id, type: assetKindSchema().enums.model })),
   ),
   ...pipe(
     library.textures,
-    Array.map((id): LibraryAsset => ({ id, type: AssetKind.enums.texture })),
+    Array.map((id): LibraryAsset => ({ id, type: assetKindSchema().enums.texture })),
   ),
 ];

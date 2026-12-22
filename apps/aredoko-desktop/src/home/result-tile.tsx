@@ -1,4 +1,4 @@
-import type { SearchResult } from "aredoko-protocol";
+import type { searchResultSchema } from "aredoko-protocol";
 import { fileNameOf } from "aredoko-protocol";
 import { Option } from "effect";
 import { useCallback } from "react";
@@ -10,7 +10,7 @@ import { TileThumbnail } from "./tile-thumbnail.tsx";
 
 export const ResultTile = ({
   result,
-}: Readonly<{ result: typeof SearchResult.Type }>): ReactNode => {
+}: Readonly<{ result: ReturnType<typeof searchResultSchema>["Type"] }>): ReactNode => {
   const selected = useSelectedResult();
   const select = useSelectResult();
   const active = Option.exists(selected, ({ assetId }) => assetId === result.assetId);

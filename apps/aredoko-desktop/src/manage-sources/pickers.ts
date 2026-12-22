@@ -1,17 +1,9 @@
 import { open } from "@tauri-apps/plugin-dialog";
-import { ARCHIVE_EXTENSIONS, LOOSE_EXTENSIONS } from "aredoko-protocol";
+import { sourceExtensions } from "aredoko-protocol";
 import { Array, Effect, Option, pipe } from "effect";
 
-/** @hime5 aredoko-desktop.pickers.pickable-extensions */
-const PICKABLE_EXTENSIONS = [
-  ...ARCHIVE_EXTENSIONS,
-  ...LOOSE_EXTENSIONS.texture,
-  ...LOOSE_EXTENSIONS.model,
-  ...LOOSE_EXTENSIONS.audio,
-];
-
 /** @hime5 aredoko-desktop.pickers.filter */
-const FILTER = { name: "アセット", extensions: PICKABLE_EXTENSIONS };
+const FILTER = { name: "アセット", extensions: sourceExtensions() };
 
 /** @hime5 aredoko-desktop.pickers.folder-title */
 const FOLDER_TITLE = "アセットを置いているフォルダ";

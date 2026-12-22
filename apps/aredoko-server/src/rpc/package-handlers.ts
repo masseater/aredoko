@@ -1,6 +1,5 @@
-import { failed } from "@r_masseater/node-repo/local-server";
-import { RequestFailed } from "aredoko-protocol";
-import type { ProjectAsset } from "aredoko-protocol";
+import { failed, requestFailed } from "aredoko-protocol";
+import type { projectAssetSchema } from "aredoko-protocol";
 import { Array, Effect, Option, Path, pipe } from "effect";
 
 import { fetchItem } from "#/booth/index.ts";
@@ -52,9 +51,7 @@ export const linkBoothItem = Effect.fn(function* linkRequest({
   readonly url: string;
 }) {
   const item = yield* fetchItem(url).pipe(
-    Effect.catchTag("InvalidBoothUrl", () =>
-      Effect.fail(RequestFailed.make({ reason: "Invalid", message: INVALID_BOOTH_URL })),
-    ),
+    Effect.catchTag("InvalidBoothUrl", () => requestFailed("Invalid", INVALID_BOOTH_URL)),
     failed,
   );
   yield* failed(linkBooth({ packageId, item }));
@@ -68,7 +65,7 @@ export const putAssets = Effect.fn(function* putRequest({
   complete,
 }: {
   readonly projectPath: string;
-  readonly assets: readonly (typeof ProjectAsset.Type)[];
+  readonly assets: readonly ReturnType<typeof projectAssetSchema>["Type"][];
   readonly complete: boolean;
 }) {
   const library = yield* Library;

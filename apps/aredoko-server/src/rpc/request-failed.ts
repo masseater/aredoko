@@ -1,5 +1,7 @@
-import { RequestFailed, failed } from "@r_masseater/node-repo/local-server";
-import { Array, Effect, pipe } from "effect";
+import { failed, requestFailed } from "aredoko-protocol";
+import { Array, Effect, Option, pipe } from "effect";
+
+type RequestFailed = Effect.Error<ReturnType<typeof requestFailed>>;
 
 export const firstOr =
   (message: string) =>
@@ -10,8 +12,10 @@ export const firstOr =
       Effect.flatMap((items) =>
         pipe(
           Array.head(items),
-          Effect.fromOption,
-          Effect.mapError(() => RequestFailed.make({ reason: "NotFound", message })),
+          Option.match({
+            onNone: () => requestFailed("NotFound", message),
+            onSome: (item) => Effect.succeed(item),
+          }),
         ),
       ),
     );

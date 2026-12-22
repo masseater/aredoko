@@ -1,4 +1,4 @@
-import type { Source } from "aredoko-protocol";
+import type { sourceSchema } from "aredoko-protocol";
 import { Option } from "effect";
 import type { ReactNode } from "react";
 
@@ -11,7 +11,10 @@ import { SourceName } from "./source-name.tsx";
 export const SourceRow = ({
   source,
   named,
-}: Readonly<{ source: typeof Source.Type; named: Option.Option<NamedFolder> }>): ReactNode => {
+}: Readonly<{
+  source: ReturnType<typeof sourceSchema>["Type"];
+  named: Option.Option<NamedFolder>;
+}>): ReactNode => {
   const removable = Option.match(named, {
     onNone: () => true,
     onSome: ({ removable: allowed }) => allowed,

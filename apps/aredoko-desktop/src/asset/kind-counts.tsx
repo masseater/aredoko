@@ -1,4 +1,4 @@
-import type { Summary } from "aredoko-protocol";
+import type { summarySchema } from "aredoko-protocol";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
@@ -7,7 +7,7 @@ import { Badge } from "#/ui/index.ts";
 
 export const KindCounts = ({
   counts,
-}: Readonly<{ counts: (typeof Summary.Type)["counts"] }>): ReactNode => (
+}: Readonly<{ counts: ReturnType<typeof summarySchema>["Type"]["counts"] }>): ReactNode => (
   <div className="flex flex-wrap gap-1.5">
     {pipe(
       counts,

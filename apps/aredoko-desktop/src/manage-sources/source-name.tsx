@@ -1,4 +1,4 @@
-import type { Source } from "aredoko-protocol";
+import type { sourceSchema } from "aredoko-protocol";
 import { Option } from "effect";
 import type { ReactNode } from "react";
 
@@ -6,7 +6,7 @@ import type { NamedFolder } from "#/manage-sources/queries.ts";
 import { Badge } from "#/ui/index.ts";
 
 /** @hime5 aredoko-desktop.source-name.kind-labels */
-const KIND_LABELS: Readonly<Record<(typeof Source.Type)["kind"], string>> = {
+const KIND_LABELS: Readonly<Record<ReturnType<typeof sourceSchema>["Type"]["kind"], string>> = {
   folder: "フォルダ",
   project: "Unity プロジェクト",
 };
@@ -14,7 +14,10 @@ const KIND_LABELS: Readonly<Record<(typeof Source.Type)["kind"], string>> = {
 export const SourceName = ({
   source,
   named,
-}: Readonly<{ source: typeof Source.Type; named: Option.Option<NamedFolder> }>): ReactNode => {
+}: Readonly<{
+  source: ReturnType<typeof sourceSchema>["Type"];
+  named: Option.Option<NamedFolder>;
+}>): ReactNode => {
   if (Option.isSome(named)) {
     return (
       <span className="min-w-0 flex-1 truncate text-sm font-medium" title={source.path}>

@@ -1,6 +1,6 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { expect, layer } from "@effect/vitest";
-import { AssetKind } from "aredoko-protocol";
+import { assetKindSchema } from "aredoko-protocol";
 import { Array, Effect, FileSystem, Layer, Option, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -63,7 +63,13 @@ const PACKAGES = 3;
 /** @hime5 aredoko-server.search-test.library */
 const LIBRARY = "/library";
 
-const KINDS = [AssetKind.enums.texture, AssetKind.enums.model, AssetKind.enums.material] as const;
+/** @hime5 aredoko-server.search-test.kinds */
+const KINDS = [
+  assetKindSchema().enums.texture,
+  assetKindSchema().enums.model,
+  assetKindSchema().enums.material,
+] as const;
+
 /** @hime5 aredoko-server.search-test.everywhere */
 const EVERYWHERE = Option.getOrNull(Option.none<number>());
 

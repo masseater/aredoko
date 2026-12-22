@@ -1,5 +1,5 @@
-import { BoothItem, PackageKind, Summary } from "aredoko-protocol";
-import type { Package } from "aredoko-protocol";
+import { boothItemSchema, packageKindSchema, summarySchema } from "aredoko-protocol";
+import type { packageSchema } from "aredoko-protocol";
 import { Array, Effect, Option, Record, Schema, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -10,15 +10,15 @@ import { StoredSummary } from "./summary.ts";
 /** @hime5 aredoko-server.packages.package-row */
 const PackageRow = Schema.Struct({
   id: Schema.Int,
-  kind: PackageKind,
+  kind: packageKindSchema(),
   path: Schema.String,
   name: Schema.String,
   assets: Schema.Int,
   summary: Schema.fromJsonString(StoredSummary),
-  booth_item: BoothItem.pipe(Schema.fromJsonString, Schema.NullOr),
+  booth_item: boothItemSchema().pipe(Schema.fromJsonString, Schema.NullOr),
 });
 
-const decodeSummary = Schema.decodeUnknownEffect(Summary);
+const decodeSummary = Schema.decodeUnknownEffect(summarySchema());
 
 const countsOf = (counts: Readonly<Record<string, number>>): readonly unknown[] =>
   pipe(
@@ -28,7 +28,7 @@ const countsOf = (counts: Readonly<Record<string, number>>): readonly unknown[] 
 
 const toPackage = (
   row: typeof PackageRow.Type,
-): Effect.Effect<typeof Package.Type, Schema.SchemaError> =>
+): Effect.Effect<ReturnType<typeof packageSchema>["Type"], Schema.SchemaError> =>
   pipe(
     decodeSummary({ ...row.summary, counts: countsOf(row.summary.counts) }),
     Effect.map((summary) => ({

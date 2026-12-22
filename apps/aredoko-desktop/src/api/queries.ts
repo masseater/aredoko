@@ -1,6 +1,6 @@
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UseQueryResult } from "@tanstack/react-query";
-import type { Status } from "aredoko-protocol";
+import type { statusSchema } from "aredoko-protocol";
 
 import { getStatus } from "./aredoko.ts";
 
@@ -22,7 +22,7 @@ export const PACKAGES_KEY = ["packages"];
 /** @hime5 aredoko-desktop.queries.assets-key */
 export const ASSETS_KEY = ["assets"];
 
-export const useStatus = (): UseQueryResult<typeof Status.Type> =>
+export const useStatus = (): UseQueryResult<ReturnType<typeof statusSchema>["Type"]> =>
   useQuery(
     queryOptions({
       queryKey: STATUS_KEY,

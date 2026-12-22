@@ -1,4 +1,4 @@
-import { AredokoClient, SERVER_FLAGS } from "aredoko-protocol";
+import { AredokoClient, serverFlags } from "aredoko-protocol";
 import { Duration, Effect, Schedule } from "effect";
 import { ChildProcess } from "effect/process";
 
@@ -15,7 +15,7 @@ const READY_ATTEMPTS = 120;
 export const startServer = Effect.fn(function* startServer(dataDirectory: string) {
   yield* ChildProcess.make(
     globalThis.process.execPath,
-    [SERVER_ENTRY, `--${SERVER_FLAGS.dataDirectory}`, dataDirectory],
+    [SERVER_ENTRY, `--${serverFlags().dataDirectory}`, dataDirectory],
     { stdout: "ignore", stderr: "inherit" },
   );
   const { GetStatus: getStatus } = yield* AredokoClient;

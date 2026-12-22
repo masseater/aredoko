@@ -1,21 +1,18 @@
-import { socketProtocolLayer } from "@r_masseater/node-repo/local-server";
+import { connect } from "@r_masseater/morvexa/client";
 import { Context, Layer } from "effect";
-import { RpcClient } from "effect/rpc";
+import type { Effect } from "effect";
+import type { RpcClient, RpcClientError } from "effect/rpc";
 
 import { AredokoRpcs } from "#/serve-catalog/aredoko-rpcs.ts";
 
 /** @internal */
-export class AredokoClient extends Context.Service<AredokoClient>()(
-  "aredoko-protocol/serve-catalog/client/AredokoClient",
-  {
-    make: RpcClient.make(AredokoRpcs),
-  },
-) {}
+export class AredokoClient extends Context.Service<
+  AredokoClient,
+  RpcClient.FromGroup<typeof AredokoRpcs, RpcClientError.RpcClientError>
+>()("aredoko-protocol/serve-catalog/client/AredokoClient") {}
 
-/**
- * @hime5 aredoko-protocol.client.aredoko-client-layer
- * @internal
- */
-export const aredokoClientLayer = Layer.effect(AredokoClient, AredokoClient.make).pipe(
-  Layer.provide(socketProtocolLayer),
-);
+/** @internal */
+export const aredokoClientLayer = <Failure, Requirements>(
+  readEndpoint: (file: string) => Effect.Effect<string, Failure, Requirements>,
+): Layer.Layer<AredokoClient, never, Requirements> =>
+  Layer.effect(AredokoClient, connect(AredokoRpcs, readEndpoint));

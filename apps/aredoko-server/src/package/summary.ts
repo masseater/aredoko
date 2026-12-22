@@ -1,4 +1,4 @@
-import { AssetKind as AssetKindSchema } from "aredoko-protocol";
+import { assetKindSchema } from "aredoko-protocol";
 import type { Effect } from "effect";
 import { Array, HashMap, Option, Order, Record, Schema, String, pipe } from "effect";
 
@@ -96,13 +96,15 @@ const countKinds = (entries: readonly SummaryEntry[]): Readonly<Record<string, n
     Record.map(Array.length),
   );
 
+const { enums: assetKinds } = assetKindSchema();
+
 const shadersOf = (entries: readonly SummaryEntry[]): readonly string[] => {
   const shaders = HashMap.fromIterable(
-    pipe(entries, ofKind(AssetKindSchema.enums.shader), Array.map(shaderEntry), Array.getSomes),
+    pipe(entries, ofKind(assetKinds.shader), Array.map(shaderEntry), Array.getSomes),
   );
   return pipe(
     entries,
-    ofKind(AssetKindSchema.enums.material),
+    ofKind(assetKinds.material),
     Array.map(textOf),
     Array.getSomes,
     Array.map(shaderOfMaterial(shaders)),
@@ -129,7 +131,7 @@ const summarize = ({
   counts: countKinds(entries),
   shaders: shadersOf(entries),
   avatars: avatarsIn(`${name}\n${pathsOf(entries)}`),
-  colors: colorsIn(pathsOf(ofKind(AssetKindSchema.enums.material)(entries))),
+  colors: colorsIn(pathsOf(ofKind(assetKinds.material)(entries))),
 });
 
 export const listedEntry = ({

@@ -1,11 +1,11 @@
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
-import type { AssetKind, SearchResult } from "aredoko-protocol";
+import type { assetKindSchema, searchResultSchema } from "aredoko-protocol";
 import { Array, Option, pipe } from "effect";
 import { Atom } from "effect/reactivity";
 
-export type Kind = typeof AssetKind.Type;
+export type Kind = ReturnType<typeof assetKindSchema>["Type"];
 
-export type Result = typeof SearchResult.Type;
+export type Result = ReturnType<typeof searchResultSchema>["Type"];
 
 /** @hime5 aredoko-desktop.search-state.draft-atom */
 const draftAtom = Atom.make("");

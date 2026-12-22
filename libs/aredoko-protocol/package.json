@@ -5,18 +5,22 @@
   "description": "Effect Schema types shared by the parts of aredoko; the C# and Rust types are generated from them.",
   "type": "module",
   "imports": {
+    "#package.json": "./package.json",
     "#/*": "./src/*"
   },
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@r_masseater/node-repo": "catalog:",
-    "effect": "catalog:stack",
-    "quicktype-core": "catalog:"
+    "@r_masseater/morvexa": "catalog:",
+    "effect": "catalog:stack"
   },
   "devDependencies": {
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/tarquelo": "catalog:",
     "@types/node": "catalog:",
+    "@vscode/tree-sitter-wasm": "catalog:",
+    "quicktype-core": "catalog:",
     "vite-plus": "catalog:stack"
   }
 }
