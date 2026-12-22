@@ -3,9 +3,9 @@ import {
   tauriAppConfig,
   tauriAppTasks,
   tauriCargoTest,
-} from "@r_masseater/masseater-utils/desktop-shell/vite";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+} from "@r_masseater/desktop-shell/vite";
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 

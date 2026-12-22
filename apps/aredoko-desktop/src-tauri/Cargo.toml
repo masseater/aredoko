@@ -9,12 +9,12 @@ publish = false
 name = "aredoko_desktop"
 
 [build-dependencies]
-tauri-build = { version = "=2.8.0", features = [] }
+tauri-build = { version = "=2.8.1", features = [] }
 
 [dependencies]
-desktop-shell = { path = "../../../node_modules/.pnpm-config/@r_masseater/masseater-utils/native/desktop-shell" }
+desktop-shell = { path = "../../../node_modules/.pnpm-config/@r_masseater/desktop-shell/native/desktop-shell" }
 dunce = "=1.0.5"
-tauri = { version = "=2.13.0", features = ["protocol-asset", "tray-icon"] }
+tauri = { version = "=2.13.1", features = ["protocol-asset", "tray-icon"] }
 tauri-plugin-autostart = "=2.7.0"
 tauri-plugin-dialog = "=2.9.0"
 tauri-plugin-opener = "=2.7.3"

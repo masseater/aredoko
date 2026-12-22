@@ -1,4 +1,4 @@
-import { csharpTypes } from "@r_masseater/masseater-utils/effect2cs";
+import { csharpTypes } from "@r_masseater/node-repo/effect2cs";
 import { Array, Effect, HashMap, HashSet, Option, Record, SchemaAST, pipe } from "effect";
 
 import {

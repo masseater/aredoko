@@ -14,8 +14,10 @@
   },
   "devDependencies": {
     "@effect/tsgo": "catalog:stack",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/desktop-shell": "catalog:",
     "@r_masseater/msch": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
     "fallow": "catalog:stack",
