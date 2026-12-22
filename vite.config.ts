@@ -40,31 +40,10 @@ export default defineConfig({
       root: "skills",
       skills: ["stop-describing-ui"],
     },
-    "better-auth/skills": {
-      commit: "20c9e88a5c007461a703f1c213572b073196113e",
-      skills: [
-        "better-auth-best-practices",
-        "better-auth-security-best-practices",
-        "email-and-password-best-practices",
-      ],
-    },
-    "cloudflare/skills": {
-      commit: "ff191de7d903788eceaf516a514ae7d3b56b924a",
-      root: "skills",
-      skills: ["cloudflare", "workers-best-practices"],
-    },
     "Effect-TS/skills": {
       commit: "155c50c911f9c99c294ef8a4461981c5bbe6453e",
       root: "skills",
       skills: ["effect-ts"],
-    },
-    "elysiajs/skills": {
-      commit: "1466d85aa4f2a0fec91f71311e65bbfa91aa7dc5",
-      skills: ["elysiajs"],
-    },
-    "feature-sliced/skills": {
-      commit: "5e95aaebb84541742686e56352b7569acf4306f1",
-      skills: ["feature-sliced-design"],
     },
     "mkosir/typescript-style-guide": {
       commit: "170074a0df9b07f4a4a78e3596ec1edf06a14da7",
@@ -75,18 +54,6 @@ export default defineConfig({
       commit: "22f0b463e7a5e579904dd6211a520321035526f7",
       root: "skills",
       skills: ["systematic-debugging", "verification-before-completion"],
-    },
-    "remotion-dev/skills": {
-      commit: "10b5cd071dbddba63e0cf14f651a0dea529eae53",
-      root: "skills",
-      skills: [
-        "remotion-best-practices",
-        "remotion-captions",
-        "remotion-markup",
-        "remotion-multimedia",
-        "remotion-render",
-        "remotion-studio",
-      ],
     },
     "shadcn-ui/ui": {
       commit: "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
