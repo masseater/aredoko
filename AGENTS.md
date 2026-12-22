@@ -1,6 +1,6 @@
 # aredoko
 
-Follow `mstyle`, a skill in [masseater/agent-plugins](github:masseater/agent-plugins) that says which skills to load in each situation. `vp install` puts the skills in `.agents/skills/`.
+Follow `mstyle`, a skill in the `mstyle` plugin of [masseater/agent-plugins](github:masseater/agent-plugins) that says which skills to load in each situation. The project settings of Claude Code enable that plugin and `mstyle-principles`, and `vp install` puts the other skills in `.agents/skills/`.
 
 Each workspace has its own AGENTS.md describing it and the rules that apply only there. Read it before changing that workspace.
 
@@ -21,4 +21,3 @@ The base stack is TypeScript 7, Effect, Tauri, Unity and Vite+.
 
 - Build every check of the repository into msch. Do not create checks anywhere else.
 - Do not write the owner's email address in this repository.
-- Every deviation from an upstream package is temporary. Put it only in the root `pnpm-workspace.yaml` (`overrides`, `patchedDependencies`, `packageExtensions`) or the root `Cargo.toml` (`[patch]`), and end its line with `# exit: <condition>` that msch-exits can check.
