@@ -1,4 +1,4 @@
-import { startScreenTelemetry } from "@r_masseater/masseater-utils/desktop-shell/telemetry";
+import { startScreenTelemetry } from "@r_masseater/desktop-shell/telemetry";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 

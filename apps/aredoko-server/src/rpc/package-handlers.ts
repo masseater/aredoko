@@ -1,4 +1,4 @@
-import { failed } from "@r_masseater/masseater-utils/local-server";
+import { failed } from "@r_masseater/node-repo/local-server";
 import { RequestFailed } from "aredoko-protocol";
 import type { ProjectAsset } from "aredoko-protocol";
 import { Array, Effect, Option, Path, pipe } from "effect";

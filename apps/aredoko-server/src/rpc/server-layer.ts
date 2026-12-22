@@ -1,4 +1,4 @@
-import { EndpointDirectory, transportLayer } from "@r_masseater/masseater-utils/local-server/node";
+import { EndpointDirectory, transportLayer } from "@r_masseater/node-repo/local-server/node";
 import { AredokoRpcs } from "aredoko-protocol";
 import { Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";

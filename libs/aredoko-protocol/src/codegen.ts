@@ -1,5 +1,5 @@
-import { syncRust } from "@r_masseater/masseater-utils/effect2rs";
-import type { RustOutput } from "@r_masseater/masseater-utils/effect2rs";
+import { syncRust } from "@r_masseater/node-repo/effect2rs";
+import type { RustOutput } from "@r_masseater/node-repo/effect2rs";
 import { Effect, FileSystem, Path, Record, Schema, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 

@@ -1,4 +1,4 @@
-import { socketProtocolLayer } from "@r_masseater/masseater-utils/local-server";
+import { socketProtocolLayer } from "@r_masseater/node-repo/local-server";
 import { Context, Layer } from "effect";
 import { RpcClient } from "effect/rpc";
 

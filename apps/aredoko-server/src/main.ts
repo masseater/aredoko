@@ -1,4 +1,4 @@
-import { runMain, whileParentAlive } from "@r_masseater/masseater-utils/node-main";
+import { runMain, whileParentAlive } from "@r_masseater/node-repo/node-main";
 import { SERVER_FLAGS } from "aredoko-protocol";
 import { Effect, Layer, Option, String, pipe } from "effect";
 import { Command, Flag } from "effect/cli";

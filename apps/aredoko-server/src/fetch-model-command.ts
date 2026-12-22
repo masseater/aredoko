@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Command, Flag } from "effect/cli";
 
 import { fetchModel } from "#/embedding/index.ts";
