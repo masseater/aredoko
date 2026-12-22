@@ -1,6 +1,5 @@
 import process from "node:process";
 
-import { runMain } from "@r_masseater/node-repo/node-main";
 import {
   Array as Arr,
   Effect,
@@ -11,6 +10,7 @@ import {
   String as Str,
   pipe,
 } from "effect";
+import { Command } from "effect/cli";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { fetchModel } from "#/embedding/index.ts";
@@ -144,6 +144,8 @@ const prepare = Effect.fn(function* prepare() {
   yield* fetchModel(path.join(resources, "models"));
 });
 
-export const runInstallerResources = (): void => {
-  runMain("aredoko-installer-resources")(prepare());
-};
+/**
+ * @hime5 aredoko-server.installer-resources-command.command
+ * @internal
+ */
+export const command = Command.make("installer-resources", {}, prepare);

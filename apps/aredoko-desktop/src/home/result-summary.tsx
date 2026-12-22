@@ -1,4 +1,4 @@
-import type { SearchResult } from "aredoko-protocol";
+import type { searchResultSchema } from "aredoko-protocol";
 import { fileNameOf } from "aredoko-protocol";
 import type { ReactNode } from "react";
 
@@ -8,7 +8,7 @@ import { ResultActions } from "./result-actions.tsx";
 
 export const ResultSummary = ({
   result,
-}: Readonly<{ result: typeof SearchResult.Type }>): ReactNode => (
+}: Readonly<{ result: ReturnType<typeof searchResultSchema>["Type"] }>): ReactNode => (
   <>
     <div className="bg-muted flex aspect-square items-center justify-center overflow-hidden rounded-lg border">
       <ResultPreview result={result} />

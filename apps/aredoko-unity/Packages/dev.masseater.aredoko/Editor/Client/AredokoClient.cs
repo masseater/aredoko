@@ -273,7 +273,7 @@ namespace Aredoko.Client
             var reasons = TokenOf(error.Data).ToObject<RpcCauseReason[]>(serializer) ?? Array.Empty<RpcCauseReason>();
             foreach (var reason in reasons)
             {
-                if (reason.Tag == WireCauseReasonTag.Fail && TokenOf(reason.Error).ToObject<TError>(serializer) is RequestFailedEncoded failed)
+                if (reason.Tag == RpcCauseReasonTag.Fail && TokenOf(reason.Error).ToObject<TError>(serializer) is RequestFailedEncoded failed)
                 {
                     return failed.Message;
                 }

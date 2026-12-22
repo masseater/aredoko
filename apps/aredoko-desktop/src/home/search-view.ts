@@ -1,10 +1,10 @@
-import type { SearchResult } from "aredoko-protocol";
+import type { searchResultSchema } from "aredoko-protocol";
 import { Array, Option, pipe } from "effect";
 import type { ComponentProps } from "react";
 
 import type { Notice } from "#/ui/index.ts";
 
-export type Results = readonly (typeof SearchResult.Type)[];
+export type Results = readonly ReturnType<typeof searchResultSchema>["Type"][];
 
 /** @hime5 aredoko-desktop.search-view.search-phase */
 export type SearchPhase = "idle" | "searching" | "settled";

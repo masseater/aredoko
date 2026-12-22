@@ -1,3 +1,6 @@
-import { runFetchModel } from "#/fetch-model-command.ts";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-runFetchModel();
+import manifest from "#package.json" with { type: "json" };
+
+start(manifest, import("#/fetch-model-command.ts"));

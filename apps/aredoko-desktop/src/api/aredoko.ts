@@ -1,20 +1,14 @@
 import { layerGlobal } from "@effect/opentelemetry/OtelTracer";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { appLocalDataDir, join } from "@tauri-apps/api/path";
-import {
-  AredokoClient,
-  ENDPOINT_FILE,
-  ServerUrl,
-  aredokoClientLayer,
-  awaitEndpoint,
-} from "aredoko-protocol";
+import { AredokoClient, aredokoClientLayer } from "aredoko-protocol";
 import type {
-  AssetKind,
-  Package,
-  SearchResult,
-  Source,
-  SourceKind,
-  Status,
+  assetKindSchema,
+  packageSchema,
+  searchResultSchema,
+  sourceSchema,
+  sourceKindSchema,
+  statusSchema,
 } from "aredoko-protocol";
 import { Array, Duration, Effect, Layer, ManagedRuntime, Option, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
@@ -35,34 +29,26 @@ const UNREACHABLE = "接続できません";
 
 const unreachable = (): ServerError => ServerError.make({ message: UNREACHABLE });
 
-/** @hime5 aredoko-desktop.aredoko.server-url-layer */
-const serverUrlLayer = Layer.effect(
-  ServerUrl,
-  Effect.gen(function* serverUrl() {
+const readEndpoint = Effect.fn(
+  function* readEndpoint(name: string) {
     const httpClient = yield* HttpClient.HttpClient;
-    const client = HttpClient.filterStatusOk(httpClient);
-    const endpointFile = Effect.gen(function* endpointFile() {
-      const directory = yield* Effect.tryPromise({ try: appLocalDataDir, catch: unreachable });
-      const file = yield* Effect.tryPromise({
-        try: () => join(directory, ENDPOINT_FILE),
-        catch: unreachable,
-      });
-      const response = yield* client.get(convertFileSrc(file));
-      return yield* response.text;
-    }).pipe(
-      Effect.provideService(FetchHttpClient.RequestInit, { cache: "no-store" }),
-      Effect.provideService(HttpClient.TracerPropagationEnabled, false),
-    );
-    return { url: awaitEndpoint(endpointFile) };
-  }),
+    const directory = yield* Effect.tryPromise({ try: appLocalDataDir, catch: unreachable });
+    const file = yield* Effect.tryPromise({
+      try: () => join(directory, name),
+      catch: unreachable,
+    });
+    const response = yield* HttpClient.filterStatusOk(httpClient).get(convertFileSrc(file));
+    return yield* response.text;
+  },
+  Effect.provideService(FetchHttpClient.RequestInit, { cache: "no-store" }),
+  Effect.provideService(HttpClient.TracerPropagationEnabled, false),
 );
-
-/** @hime5 aredoko-desktop.aredoko.client-layer */
-const clientLayer = aredokoClientLayer.pipe(Layer.provide(serverUrlLayer));
 
 /** @hime5 aredoko-desktop.aredoko.runtime */
 const runtime = ManagedRuntime.make(
-  Layer.mergeAll(clientLayer, layerGlobal).pipe(Layer.provide(FetchHttpClient.layer)),
+  Layer.mergeAll(aredokoClientLayer(readEndpoint), layerGlobal).pipe(
+    Layer.provide(FetchHttpClient.layer),
+  ),
 );
 
 const run = <Value>(
@@ -91,7 +77,7 @@ const callWithin =
 const call = callWithin(REQUEST_TIMEOUT);
 const callLong = callWithin(LONG_REQUEST_TIMEOUT);
 
-export const getStatus = (): Promise<typeof Status.Type> =>
+export const getStatus = (): Promise<ReturnType<typeof statusSchema>["Type"]> =>
   call(({ GetStatus: getStatusRpc }) =>
     getStatusRpc().pipe(
       Effect.timeoutOrElse({
@@ -101,13 +87,14 @@ export const getStatus = (): Promise<typeof Status.Type> =>
     ),
   );
 
-export const listSources = (): Promise<readonly (typeof Source.Type)[]> =>
+export const listSources = (): Promise<readonly ReturnType<typeof sourceSchema>["Type"][]> =>
   call(({ ListSources: listSourcesRpc }) => Effect.map(listSourcesRpc(), ({ sources }) => sources));
 
 export const addSource = (source: {
   readonly path: string;
-  readonly kind: typeof SourceKind.Type;
-}): Promise<typeof Source.Type> => call(({ AddSource: addSourceRpc }) => addSourceRpc(source));
+  readonly kind: ReturnType<typeof sourceKindSchema>["Type"];
+}): Promise<ReturnType<typeof sourceSchema>["Type"]> =>
+  call(({ AddSource: addSourceRpc }) => addSourceRpc(source));
 
 export const removeSource = (id: number): Promise<void> =>
   call(({ RemoveSource: removeSourceRpc }) => removeSourceRpc({ id }));
@@ -133,7 +120,7 @@ export const importFiles = (paths: readonly string[]): Promise<number> =>
     Effect.map(importFilesRpc({ paths }), ({ packages }) => packages),
   );
 
-export const listPackages = (): Promise<readonly (typeof Package.Type)[]> =>
+export const listPackages = (): Promise<readonly ReturnType<typeof packageSchema>["Type"][]> =>
   call(({ ListPackages: listPackagesRpc }) =>
     Effect.map(listPackagesRpc(), ({ packages }) => packages),
   );
@@ -141,23 +128,25 @@ export const listPackages = (): Promise<readonly (typeof Package.Type)[]> =>
 export const linkBooth = (link: {
   readonly packageId: number;
   readonly url: string;
-}): Promise<typeof Package.Type> => call(({ LinkBooth: linkBoothRpc }) => linkBoothRpc(link));
+}): Promise<ReturnType<typeof packageSchema>["Type"]> =>
+  call(({ LinkBooth: linkBoothRpc }) => linkBoothRpc(link));
 
 export const search = (query: {
   readonly query: string;
-  readonly kinds: readonly (typeof AssetKind.Type)[];
+  readonly kinds: readonly ReturnType<typeof assetKindSchema>["Type"][];
   readonly limit: number;
   readonly packageId: number | null;
-}): Promise<readonly (typeof SearchResult.Type)[]> =>
+}): Promise<readonly ReturnType<typeof searchResultSchema>["Type"][]> =>
   call(({ Search: searchRpc }) => Effect.map(searchRpc(query), ({ results }) => results));
 
 export const listAssets = (query: {
   readonly packageId: number | null;
-  readonly kinds: readonly (typeof AssetKind.Type)[];
+  readonly kinds: readonly ReturnType<typeof assetKindSchema>["Type"][];
   readonly offset: number;
   readonly limit: number;
-}): Promise<Readonly<{ assets: readonly (typeof SearchResult.Type)[]; total: number }>> =>
-  call(({ ListAssets: listAssetsRpc }) => listAssetsRpc(query));
+}): Promise<
+  Readonly<{ assets: readonly ReturnType<typeof searchResultSchema>["Type"][]; total: number }>
+> => call(({ ListAssets: listAssetsRpc }) => listAssetsRpc(query));
 
 export const extract = (
   assetIds: readonly number[],

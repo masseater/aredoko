@@ -5,7 +5,7 @@ import {
   useQuery,
 } from "@tanstack/react-query";
 import type { UseInfiniteQueryResult, UseQueryResult, InfiniteData } from "@tanstack/react-query";
-import type { AssetKind, Package, SearchResult } from "aredoko-protocol";
+import type { assetKindSchema, packageSchema, searchResultSchema } from "aredoko-protocol";
 import { Array, Effect, Number, Option, String, pipe } from "effect";
 import { useCallback } from "react";
 
@@ -28,15 +28,17 @@ const PAGE_SIZE = 120;
 /** @hime5 aredoko-desktop.queries.first-page */
 const FIRST_PAGE = 0;
 
-export type Kind = typeof AssetKind.Type;
+export type Kind = ReturnType<typeof assetKindSchema>["Type"];
 
 /** @hime5 aredoko-desktop.queries.asset-page */
 export interface AssetPage {
-  readonly assets: readonly (typeof SearchResult.Type)[];
+  readonly assets: readonly ReturnType<typeof searchResultSchema>["Type"][];
   readonly total: number;
 }
 
-export const usePackages = (): UseQueryResult<readonly (typeof Package.Type)[]> =>
+export const usePackages = (): UseQueryResult<
+  readonly ReturnType<typeof packageSchema>["Type"][]
+> =>
   useQuery(
     queryOptions({
       queryKey: PACKAGES_KEY,
@@ -45,7 +47,9 @@ export const usePackages = (): UseQueryResult<readonly (typeof Package.Type)[]> 
     }),
   );
 
-export const usePackage = (id: Option.Option<number>): Option.Option<typeof Package.Type> => {
+export const usePackage = (
+  id: Option.Option<number>,
+): Option.Option<ReturnType<typeof packageSchema>["Type"]> => {
   const { data } = usePackages();
   return pipe(
     id,
@@ -117,7 +121,7 @@ export const useSearch = ({
   query: string;
   kinds: readonly Kind[];
   packageId: Option.Option<number>;
-}>): UseQueryResult<readonly (typeof SearchResult.Type)[]> => {
+}>): UseQueryResult<readonly ReturnType<typeof searchResultSchema>["Type"][]> => {
   const enabled = String.isNonEmpty(String.trim(query));
   const scope = Option.getOrNull(packageId);
   return useQuery(

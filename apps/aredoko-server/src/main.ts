@@ -1,11 +1,11 @@
-import { runMain, whileParentAlive } from "@r_masseater/node-repo/node-main";
-import { SERVER_FLAGS } from "aredoko-protocol";
-import { Effect, Layer, Option, String, pipe } from "effect";
+import { start } from "@r_masseater/node-repo/command";
+import { serverFlags } from "aredoko-protocol";
+import { Effect, Option, String, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 
 import { Settings } from "#/settings/index.ts";
 
-import { VERSION, serverLayer } from "./rpc/index.ts";
+import { VERSION, serve } from "./rpc/index.ts";
 
 const extensionOf = (url: string): string => {
   const { pathname } = new URL(url);
@@ -26,16 +26,14 @@ const EMBEDDER_WORKER = new URL(
 const command = Command.make(
   "aredoko-server",
   {
-    dataDirectory: Flag.String(SERVER_FLAGS.dataDirectory),
-    modelDirectory: Flag.String(SERVER_FLAGS.modelDirectory).pipe(Flag.optional),
-    parentPid: Flag.String(SERVER_FLAGS.parentPid).pipe(Flag.optional),
+    dataDirectory: Flag.String(serverFlags().dataDirectory),
+    modelDirectory: Flag.String(serverFlags().modelDirectory).pipe(Flag.optional),
+    parentPid: Flag.String(serverFlags().parentPid).pipe(Flag.optional),
   },
-  ({ parentPid, ...settings }) => {
-    const server = Layer.launch(serverLayer).pipe(
+  ({ parentPid, ...settings }) =>
+    serve(parentPid).pipe(
       Effect.provideService(Settings, { ...settings, embedderWorker: EMBEDDER_WORKER }),
-    );
-    return whileParentAlive(parentPid)(server);
-  },
+    ),
 );
 
-command.pipe(Command.run({ version: VERSION }), runMain("aredoko-server"));
+start({ version: VERSION }, { command });

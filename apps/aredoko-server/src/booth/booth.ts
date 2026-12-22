@@ -1,4 +1,4 @@
-import type { BoothItem } from "aredoko-protocol";
+import type { boothItemSchema } from "aredoko-protocol";
 import { Array, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
@@ -100,5 +100,5 @@ export const fetchItem = Effect.fn(function* fetchBoothItem(url: string) {
       item.tags,
       Array.map(({ name }) => name),
     ),
-  } satisfies typeof BoothItem.Type;
+  } satisfies ReturnType<typeof boothItemSchema>["Type"];
 });

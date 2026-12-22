@@ -1,4 +1,4 @@
-import { AssetKind } from "aredoko-protocol";
+import { assetKindSchema } from "aredoko-protocol";
 import { Array, Effect, FileSystem, Option, Path, String, pipe } from "effect";
 
 import { hasExtension } from "./file-name.ts";
@@ -35,7 +35,7 @@ const latin1 = new TextDecoder("latin1");
 const isMaterialName = hasExtension(MATERIAL_EXTENSION);
 
 const isNeeded = (name: string): boolean =>
-  kindOf(name) === AssetKind.enums.texture || isCompanion(name);
+  kindOf(name) === assetKindSchema().enums.texture || isCompanion(name);
 
 /** @internal */
 export const bundleFolder = Effect.fn(function* bundleFolderOf(packagePath: string) {

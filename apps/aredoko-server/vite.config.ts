@@ -1,4 +1,4 @@
-import { LOCKED } from "@r_masseater/msch/locked-inputs";
+import { lockedCache } from "@r_masseater/msch/locked-inputs";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
@@ -18,7 +18,7 @@ export default defineConfig({
   },
   run: {
     tasks: {
-      build: { command: "vp pack", cache: LOCKED },
+      build: { command: "vp pack", cache: lockedCache() },
       "fetch-model": "node bin/fetch-model.ts",
       "installer:resources": {
         command: "node bin/installer-resources.ts",

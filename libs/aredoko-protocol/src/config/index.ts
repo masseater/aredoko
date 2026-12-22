@@ -1,1 +1,1 @@
-export { SERVER_FLAGS } from "./server-flags.ts";
+export { serverFlags } from "./server-flags.ts";

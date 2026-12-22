@@ -1,4 +1,3 @@
-import { RequestFailed } from "@r_masseater/node-repo/local-server";
 import { Schema } from "effect";
 import { Rpc, RpcGroup } from "effect/rpc";
 
@@ -12,6 +11,8 @@ import {
   SourceKind,
   Status,
 } from "#/catalog/index.ts";
+
+import { RequestFailed } from "./request-failed.ts";
 
 /** @hime5 aredoko-protocol.aredoko-rpcs.max-results */
 const MAX_RESULTS = 200;
@@ -159,3 +160,6 @@ export class AredokoRpcs extends RpcGroup.make(
   }),
   Rpc.make("PutAssetStore", { payload: { path: Schema.String }, error: RequestFailed }),
 ) {}
+
+/** @internal */
+export const aredokoRpcs = (): typeof AredokoRpcs => AredokoRpcs;

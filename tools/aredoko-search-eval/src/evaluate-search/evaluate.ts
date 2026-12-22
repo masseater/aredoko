@@ -1,10 +1,4 @@
-import {
-  AredokoClient,
-  ENDPOINT_FILE,
-  ServerUrl,
-  aredokoClientLayer,
-  awaitEndpoint,
-} from "aredoko-protocol";
+import { AredokoClient, aredokoClientLayer } from "aredoko-protocol";
 import {
   Array,
   Duration,
@@ -127,11 +121,10 @@ export const evaluate = Effect.fn(function* evaluateCondition(
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const dataDirectory = yield* fileSystem.makeTempDirectoryScoped({ prefix: "aredoko-eval-" });
-  const endpointFile = path.join(dataDirectory, ENDPOINT_FILE);
-  const serverUrlLayer = Layer.succeed(ServerUrl, {
-    url: awaitEndpoint(fileSystem.readFileString(endpointFile)),
-  });
-  const context = yield* Layer.build(aredokoClientLayer.pipe(Layer.provide(serverUrlLayer)));
+  const clientLayer = aredokoClientLayer((file) =>
+    fileSystem.readFileString(path.join(dataDirectory, file)),
+  );
+  const context = yield* Layer.build(clientLayer);
   const evaluation = run(condition, placedOf(assets), queries);
   return yield* startServer(dataDirectory).pipe(
     Effect.andThen(evaluation),

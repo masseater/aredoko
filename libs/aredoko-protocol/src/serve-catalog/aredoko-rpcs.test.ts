@@ -1,29 +1,30 @@
-import { RequestFailed } from "@r_masseater/node-repo/local-server";
 import { Array, Effect, Exit, Option, Predicate, Schema, pipe } from "effect";
 import { RpcSerialization } from "effect/rpc";
 import { expect, test } from "vite-plus/test";
 
-import { RpcCauseReason, RpcRequest, RpcResponse } from "./wire.ts";
+import { RpcCauseReason, RpcRequest, RpcResponse } from "#/wire.ts";
 
-/** @hime5 aredoko-protocol.wire-test.request-id */
+import { RequestFailed } from "./request-failed.ts";
+
+/** @hime5 aredoko-protocol.aredoko-rpcs-test.request-id */
 const REQUEST_ID = 7;
 
-/** @hime5 aredoko-protocol.wire-test.not-found */
+/** @hime5 aredoko-protocol.aredoko-rpcs-test.not-found */
 const NOT_FOUND = "見つかりません";
 
-/** @hime5 aredoko-protocol.wire-test.trace-id */
+/** @hime5 aredoko-protocol.aredoko-rpcs-test.trace-id */
 const TRACE_ID = "0123456789abcdef0123456789abcdef";
 
-/** @hime5 aredoko-protocol.wire-test.span-id */
+/** @hime5 aredoko-protocol.aredoko-rpcs-test.span-id */
 const SPAN_ID = "0123456789abcdef";
 
-/** @hime5 aredoko-protocol.wire-test.sources */
+/** @hime5 aredoko-protocol.aredoko-rpcs-test.sources */
 const Sources = Schema.Struct({ sources: Schema.Array(Schema.String) });
 
-/** @hime5 aredoko-protocol.wire-test.sources-exit */
+/** @hime5 aredoko-protocol.aredoko-rpcs-test.sources-exit */
 const SourcesExit = Schema.toCodecJson(Schema.Exit(Sources, RequestFailed, Schema.Defect()));
 
-/** @hime5 aredoko-protocol.wire-test.received-request */
+/** @hime5 aredoko-protocol.aredoko-rpcs-test.received-request */
 const ReceivedRequest = Schema.TaggedStruct("Request", {
   id: Schema.Unknown,
   tag: Schema.String,

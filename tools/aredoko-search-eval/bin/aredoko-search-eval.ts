@@ -1,3 +1,6 @@
-import { runAredokoSearchEval } from "#/aredoko-search-eval-command.ts";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-runAredokoSearchEval();
+import manifest from "#package.json" with { type: "json" };
+
+start(manifest, import("#/aredoko-search-eval-command.ts"));

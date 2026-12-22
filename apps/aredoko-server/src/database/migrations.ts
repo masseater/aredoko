@@ -1,4 +1,4 @@
-import { PackageKind } from "aredoko-protocol";
+import { packageKindSchema } from "aredoko-protocol";
 import { Effect } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -120,7 +120,7 @@ const retries = Effect.gen(function* retries() {
 const MODEL = "model";
 
 /** @hime5 aredoko-server.migrations.rendered-elsewhere */
-const RENDERED_ELSEWHERE = PackageKind.enums.project;
+const RENDERED_ELSEWHERE = packageKindSchema().enums.project;
 
 /** @hime5 aredoko-server.migrations.render-all-models */
 const renderAllModels = Effect.gen(function* renderAllModels() {

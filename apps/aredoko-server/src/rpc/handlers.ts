@@ -1,5 +1,4 @@
-import { failed } from "@r_masseater/node-repo/local-server";
-import { AredokoRpcs, RequestFailed } from "aredoko-protocol";
+import { aredokoRpcs, failed, requestFailed } from "aredoko-protocol";
 import { Effect, Option, pipe } from "effect";
 
 import { Embedder } from "#/embedding/index.ts";
@@ -88,13 +87,13 @@ const getStatus = Effect.fn(function* status() {
  * @hime5 aredoko-server.handlers.handlers-layer
  * @internal
  */
-export const handlersLayer = AredokoRpcs.toLayer(
+export const handlersLayer = aredokoRpcs().toLayer(
   Effect.gen(function* handlers() {
     const library = yield* Library;
     const libraryPath = yield* ensureLibraryFolder;
     yield* library.sourcesChanged;
     yield* library.requestScan;
-    return AredokoRpcs.of({
+    return aredokoRpcs().of({
       GetStatus: getStatus,
       ListSources: () => failed(listSources).pipe(Effect.map((sources) => ({ sources }))),
       AddSource: ({ path, kind }) =>
@@ -116,9 +115,9 @@ export const handlersLayer = AredokoRpcs.toLayer(
       Search: (request) => failed(search(request)).pipe(Effect.map((results) => ({ results }))),
       GetPreview: ({ assetId }) =>
         preview(assetId).pipe(
-          Effect.mapBoth({
-            onFailure: () => RequestFailed.make({ reason: "NotFound", message: NO_PREVIEW }),
-            onSuccess: (png) => ({ png }),
+          Effect.matchEffect({
+            onFailure: () => requestFailed("NotFound", NO_PREVIEW),
+            onSuccess: (png) => Effect.succeed({ png }),
           }),
         ),
       Extract: extractAssets,

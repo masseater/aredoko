@@ -1,11 +1,14 @@
-import { BoothItem } from "aredoko-protocol";
-import type { PackageKind } from "aredoko-protocol";
+import { boothItemSchema } from "aredoko-protocol";
+import type { packageKindSchema } from "aredoko-protocol";
 import { Array, Effect, Option, Schema, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
 import { decodeRows, firstId } from "#/sql/index.ts";
 
-export type StoredKind = Extract<typeof PackageKind.Type, "unitypackage" | "files">;
+export type StoredKind = Extract<
+  ReturnType<typeof packageKindSchema>["Type"],
+  "unitypackage" | "files"
+>;
 
 /** @hime5 aredoko-server.package-row.package-file */
 export interface PackageFile {
@@ -16,7 +19,7 @@ export interface PackageFile {
 }
 
 /** @hime5 aredoko-server.package-row.stored-booth */
-const StoredBooth = Schema.fromJsonString(BoothItem);
+const StoredBooth = Schema.fromJsonString(boothItemSchema());
 
 /** @hime5 aredoko-server.package-row.booth-row */
 const BoothRow = Schema.Struct({ booth_item: Schema.NullOr(StoredBooth) });
@@ -24,7 +27,9 @@ const BoothRow = Schema.Struct({ booth_item: Schema.NullOr(StoredBooth) });
 const encode = Schema.encodeEffect(StoredBooth);
 
 /** @internal */
-export const encodeBooth = Effect.fn(function* encodeBoothItem(item: typeof BoothItem.Type) {
+export const encodeBooth = Effect.fn(function* encodeBoothItem(
+  item: ReturnType<typeof boothItemSchema>["Type"],
+) {
   return yield* encode(item);
 });
 
@@ -52,7 +57,7 @@ export const insertPackage = Effect.fn(function* insertPackageRow({
   readonly file: PackageFile;
   readonly name: string;
   readonly summary: string;
-  readonly booth: Option.Option<typeof BoothItem.Type>;
+  readonly booth: Option.Option<ReturnType<typeof boothItemSchema>["Type"]>;
 }) {
   const sql = yield* SqlClient.SqlClient;
   const boothId = pipe(

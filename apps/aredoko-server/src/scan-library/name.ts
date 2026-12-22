@@ -1,5 +1,5 @@
 import { fileNameOf } from "aredoko-protocol";
-import type { BoothItem } from "aredoko-protocol";
+import type { boothItemSchema } from "aredoko-protocol";
 import { Array, Option, String, pipe } from "effect";
 
 /** @hime5 aredoko-server.name.package-extension */
@@ -16,18 +16,18 @@ export const nameOf = (path: string): string => {
   return fileName;
 };
 
-const boothWords = ({ name, shop, tags }: typeof BoothItem.Type): readonly string[] => [
+const boothWords = ({
   name,
   shop,
-  ...tags,
-];
+  tags,
+}: ReturnType<typeof boothItemSchema>["Type"]): readonly string[] => [name, shop, ...tags];
 
 export const labelOf = ({
   name,
   booth,
 }: {
   readonly name: string;
-  readonly booth: Option.Option<typeof BoothItem.Type>;
+  readonly booth: Option.Option<ReturnType<typeof boothItemSchema>["Type"]>;
 }): string =>
   pipe(
     booth,

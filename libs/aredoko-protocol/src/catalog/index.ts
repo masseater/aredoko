@@ -1,14 +1,22 @@
-export { ARCHIVE_EXTENSIONS, LOOSE_EXTENSIONS } from "./extensions.ts";
+export { looseExtensions, sourceExtensions } from "./extensions.ts";
 export {
   AssetKind,
-  BoothItem,
   Id,
   Package,
-  PackageKind,
   ProjectAsset,
   SearchResult,
   Source,
   SourceKind,
   Status,
-  Summary,
+  assetKindSchema,
+  boothItemSchema,
+  idSchema,
+  packageSchema,
+  packageKindSchema,
+  projectAssetSchema,
+  searchResultSchema,
+  sourceSchema,
+  sourceKindSchema,
+  statusSchema,
+  summarySchema,
 } from "./models.ts";

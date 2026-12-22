@@ -1,4 +1,4 @@
-import type { SearchResult } from "aredoko-protocol";
+import type { searchResultSchema } from "aredoko-protocol";
 import { Option, pipe } from "effect";
 
 import { usePackage } from "#/asset/index.ts";
@@ -10,7 +10,9 @@ export interface ResultLinks {
   readonly booth: Option.Option<string>;
 }
 
-export const useResultLinks = (result: typeof SearchResult.Type): ResultLinks => {
+export const useResultLinks = (
+  result: ReturnType<typeof searchResultSchema>["Type"],
+): ResultLinks => {
   const owner = usePackage(Option.some(result.packageId));
   const file = Option.fromNullOr(result.file);
   return {

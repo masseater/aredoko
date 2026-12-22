@@ -1,4 +1,4 @@
-import type { Source } from "aredoko-protocol";
+import type { sourceSchema } from "aredoko-protocol";
 import { Array, Effect, Option, Schema, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -43,7 +43,7 @@ export const listSources = sourcesWhere(Option.none());
 /** @internal */
 export const addSource = Effect.fn(function* insertSource(
   path: string,
-  kind: typeof Source.Type.kind,
+  kind: ReturnType<typeof sourceSchema>["Type"]["kind"],
 ) {
   const sql = yield* SqlClient.SqlClient;
   yield* sql`insert into sources(path, kind) values (${path}, ${kind}) on conflict(path) do nothing`;

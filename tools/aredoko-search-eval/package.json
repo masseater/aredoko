@@ -5,6 +5,7 @@
   "description": "Measures how well aredoko finds the right assets for pairs of search words and expected assets.",
   "type": "module",
   "imports": {
+    "#package.json": "./package.json",
     "#/*": "./src/*"
   },
   "dependencies": {

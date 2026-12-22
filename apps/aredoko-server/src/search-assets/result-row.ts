@@ -1,5 +1,5 @@
-import { AssetKind, PackageKind } from "aredoko-protocol";
-import type { SearchResult } from "aredoko-protocol";
+import { assetKindSchema, packageKindSchema } from "aredoko-protocol";
+import type { searchResultSchema } from "aredoko-protocol";
 import { Array, Effect, HashMap, Option, Schema, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -11,10 +11,10 @@ const ResultRow = Schema.Struct({
   id: Schema.Int,
   guid: Schema.String,
   pathname: Schema.String,
-  kind: AssetKind,
+  kind: assetKindSchema(),
   package_id: Schema.Int,
   package_name: Schema.String,
-  package_kind: PackageKind,
+  package_kind: packageKindSchema(),
   images: Schema.Int,
   pending: Schema.Int,
   file: Schema.NullOr(Schema.String),
@@ -114,7 +114,7 @@ export const rowsInOrder = Effect.fn(function* selectRowsInOrder(
 
 export const resultOf =
   (scores: HashMap.HashMap<number, number>) =>
-  (row: typeof ResultRow.Type): typeof SearchResult.Type => ({
+  (row: typeof ResultRow.Type): ReturnType<typeof searchResultSchema>["Type"] => ({
     assetId: row.id,
     guid: row.guid,
     pathname: row.pathname,

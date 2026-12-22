@@ -1,7 +1,5 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
-import { Effect, Layer, Record } from "effect";
+import { Effect, Record } from "effect";
 import { Command, Flag } from "effect/cli";
-import { FetchHttpClient } from "effect/http";
 
 import { CONDITIONS, libraryAssets } from "#/condition/index.ts";
 import { evaluate } from "#/evaluate-search/index.ts";
@@ -24,19 +22,17 @@ const evaluateAll = Effect.gen(function* evaluateAll() {
   return Record.fromEntries(entries);
 });
 
-/** @hime5 aredoko-search-eval.aredoko-search-eval-command.command */
-const command = Command.make(
-  "search-eval",
+/**
+ * @hime5 aredoko-search-eval.aredoko-search-eval-command.command
+ * @internal
+ */
+export const command = Command.make(
+  "aredoko-search-eval",
   { updateBaseline: Flag.Boolean("update-baseline").pipe(Flag.withDefault(false)) },
   ({ updateBaseline }) =>
     Effect.gen(function* run() {
-      const http = yield* Layer.build(FetchHttpClient.layer);
-      const report = yield* evaluateAll.pipe(Effect.provideContext(http));
+      const report = yield* evaluateAll;
       yield* printComparison(report);
       yield* writeReport(report, updateBaseline);
-    }).pipe(Effect.scoped),
+    }),
 );
-
-export const runAredokoSearchEval = (): void => {
-  command.pipe(Command.run({ version: "0.0.0" }), runMain("search-eval"));
-};

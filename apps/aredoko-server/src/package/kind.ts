@@ -1,14 +1,14 @@
-import { AssetKind as AssetKindSchema, LOOSE_EXTENSIONS, fileNameOf } from "aredoko-protocol";
+import { assetKindSchema, looseExtensions, fileNameOf } from "aredoko-protocol";
 import { Array, Option, Record, String, pipe } from "effect";
 
-export type AssetKind = typeof AssetKindSchema.Type;
+export type AssetKind = ReturnType<typeof assetKindSchema>["Type"];
 
 /** @hime5 aredoko-server.kind.next-offset */
 const NEXT = 1;
 
 /** @hime5 aredoko-server.kind.extensions */
 const EXTENSIONS = {
-  ...LOOSE_EXTENSIONS,
+  ...looseExtensions(),
   material: ["mat"],
   prefab: ["prefab"],
   shader: ["shader", "cginc", "hlsl", "shadergraph", "compute"],
@@ -37,7 +37,7 @@ export const kindOf = (pathname: string): AssetKind =>
       ),
     ),
     Option.match({
-      onNone: (): AssetKind => AssetKindSchema.enums.other,
+      onNone: (): AssetKind => assetKindSchema().enums.other,
       onSome: ([kind]) => kind,
     }),
   );

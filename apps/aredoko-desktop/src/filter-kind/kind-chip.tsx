@@ -1,5 +1,5 @@
 import { Button } from "@r_masseater/react-ui/button";
-import type { AssetKind } from "aredoko-protocol";
+import type { assetKindSchema } from "aredoko-protocol";
 import { Array } from "effect";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
@@ -13,7 +13,9 @@ const variantOf = (selected: boolean): "secondary" | "outline" => {
   return "outline";
 };
 
-export const KindChip = ({ kind }: Readonly<{ kind: typeof AssetKind.Type }>): ReactNode => {
+export const KindChip = ({
+  kind,
+}: Readonly<{ kind: ReturnType<typeof assetKindSchema>["Type"] }>): ReactNode => {
   const kinds = useKinds();
   const toggle = useToggleKind();
   const selected = Array.contains(kinds, kind);

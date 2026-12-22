@@ -1,3 +1,6 @@
-import { runInstallerResources } from "#/installer-resources-command.ts";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-runInstallerResources();
+import manifest from "#package.json" with { type: "json" };
+
+start(manifest, import("#/installer-resources-command.ts"));

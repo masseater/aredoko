@@ -1,4 +1,4 @@
-import type { BoothItem } from "aredoko-protocol";
+import type { boothItemSchema } from "aredoko-protocol";
 import type { Cause } from "effect";
 import { Array, Effect, HashMap, HashSet, Option, Path, Ref, Schema, String, pipe } from "effect";
 import { SqlClient } from "effect/sql";
@@ -42,7 +42,11 @@ const folderOf =
       Option.filter(isFolderName(path)),
     );
 
-const fromBlm = ({ boothId, name, shop }: BlmItem): Option.Option<typeof BoothItem.Type> =>
+const fromBlm = ({
+  boothId,
+  name,
+  shop,
+}: BlmItem): Option.Option<ReturnType<typeof boothItemSchema>["Type"]> =>
   pipe(
     name,
     Option.map((itemName) => ({
@@ -57,7 +61,9 @@ const fromBlm = ({ boothId, name, shop }: BlmItem): Option.Option<typeof BoothIt
 
 const offline =
   (item: BlmItem) =>
-  (cause: Cause.Cause<unknown>): Effect.Effect<typeof BoothItem.Type, Cause.NoSuchElementError> =>
+  (
+    cause: Cause.Cause<unknown>,
+  ): Effect.Effect<ReturnType<typeof boothItemSchema>["Type"], Cause.NoSuchElementError> =>
     pipe(
       fromBlm(item),
       Effect.fromOption,
