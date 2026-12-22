@@ -2,7 +2,7 @@
   "name": "aredoko-repository",
   "version": "0.0.1",
   "private": true,
-  "description": "Repository of yakusu, a desktop app that translates text with PLaMo 3 Translate on the user's own PC.",
+  "description": "Repository of aredoko, a search inside the Unity editor that finds assets by the words for how they look.",
   "license": "AGPL-3.0-only",
   "author": {
     "name": "masseater",
