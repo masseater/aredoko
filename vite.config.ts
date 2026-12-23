@@ -44,12 +44,12 @@ export default defineConfig({
       skills: ["typescript-discriminated-unions", "typescript-variables"],
     },
     "obra/superpowers": {
-      commit: "22f0b463e7a5e579904dd6211a520321035526f7",
+      commit: "522986dabe61efd8bee711a6ffe30df679cf6195",
       root: "skills",
       skills: ["systematic-debugging", "verification-before-completion"],
     },
     "shadcn-ui/ui": {
-      commit: "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      commit: "b37b8de86abf8da35698ac8a0249118959330ed6",
       root: "skills",
       skills: ["shadcn"],
     },
