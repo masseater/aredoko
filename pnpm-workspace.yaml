@@ -42,7 +42,7 @@ catalog:
   "@effect/opentelemetry": 4.2.1
   class-variance-authority: 0.7.1
   "@effect/platform-node": 4.2.1
-  "@r_masseater/desktop-shell": 0.14.2
+  "@r_masseater/desktop-shell": &desktop-shell 0.14.2
   "@r_masseater/workers-otel": 0.20.1
   "@r_masseater/node-repo": 0.20.0
   "@r_masseater/morvexa": 0.1.1
@@ -141,4 +141,4 @@ minimumReleaseAgeExclude:
 cargo:
   enabled: true
 configDependencies:
-  "@r_masseater/desktop-shell": 0.14.2
+  "@r_masseater/desktop-shell": *desktop-shell
