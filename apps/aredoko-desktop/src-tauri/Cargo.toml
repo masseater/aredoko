@@ -14,17 +14,12 @@ tauri-build = { version = "=2.8.1", features = [] }
 [dependencies]
 desktop-shell = { path = "../../../node_modules/.pnpm-config/@r_masseater/desktop-shell/native/desktop-shell" }
 dunce = "=1.0.5"
+mimalloc = "=3.7.3"
 tauri = { version = "=2.13.1", features = ["protocol-asset", "tray-icon"] }
 tauri-plugin-autostart = "=2.7.0"
 tauri-plugin-dialog = "=2.9.0"
 tauri-plugin-opener = "=2.7.3"
 tauri-plugin-single-instance = "=2.5.5"
 
-[lints.rust]
-unsafe_code = "forbid"
-
-[lints.clippy]
-pedantic = { level = "deny", priority = -1 }
-nursery = { level = "deny", priority = -1 }
-missing_errors_doc = "allow"
-missing_panics_doc = "allow"
+[lints]
+workspace = true
