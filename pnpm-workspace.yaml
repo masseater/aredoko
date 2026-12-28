@@ -40,8 +40,8 @@ catalog:
   "@r_masseater/desktop-shell": &desktop-shell 0.15.0
   "@r_masseater/workers-otel": 0.20.5
   "@r_masseater/node-repo": 0.20.1
-  "@r_masseater/morvexa": 0.1.2
-  "@r_masseater/tarquelo": 0.1.2
+  "@r_masseater/local-rpc-server": 0.1.0
+  "@r_masseater/schema-bindings": 0.1.0
   "@vscode/tree-sitter-wasm": 0.3.1
   "@r_masseater/msch": 0.207.3
   "@effect/vitest": 4.2.2
@@ -78,9 +78,9 @@ permissions:
     skills: true
   "@r_masseater/node-repo":
     skills: true
-  "@r_masseater/morvexa":
+  "@r_masseater/local-rpc-server":
     skills: true
-  "@r_masseater/tarquelo":
+  "@r_masseater/schema-bindings":
     skills: true
   "@r_masseater/msch":
     skills: true
