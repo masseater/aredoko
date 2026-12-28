@@ -1,4 +1,4 @@
-import { appServer } from "@r_masseater/morvexa";
+import { appServer } from "@r_masseater/local-rpc-server";
 import { aredokoRpcs } from "aredoko-protocol";
 import { Effect, Layer } from "effect";
 import type { Option } from "effect";

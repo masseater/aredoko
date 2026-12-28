@@ -12,12 +12,12 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@r_masseater/morvexa": "catalog:",
+    "@r_masseater/local-rpc-server": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {
     "@r_masseater/node-repo": "catalog:",
-    "@r_masseater/tarquelo": "catalog:",
+    "@r_masseater/schema-bindings": "catalog:",
     "@types/node": "catalog:",
     "@vscode/tree-sitter-wasm": "catalog:",
     "quicktype-core": "catalog:",

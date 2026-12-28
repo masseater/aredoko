@@ -1,4 +1,4 @@
-import { connect } from "@r_masseater/morvexa/client";
+import { connect } from "@r_masseater/local-rpc-server/client";
 import { Context, Layer } from "effect";
 import type { Effect } from "effect";
 import type { RpcClient, RpcClientError } from "effect/rpc";

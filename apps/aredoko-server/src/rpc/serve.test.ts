@@ -1,6 +1,6 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { expect, layer } from "@effect/vitest";
-import { endpointContract } from "@r_masseater/morvexa/client";
+import { endpointContract } from "@r_masseater/local-rpc-server/client";
 import { AredokoClient, aredokoClientLayer } from "aredoko-protocol";
 import { Effect, FileSystem, Layer, Option, Path, Schema, String, pipe } from "effect";
 

@@ -1,4 +1,4 @@
-import { endpointContract } from "@r_masseater/morvexa/client";
+import { endpointContract } from "@r_masseater/local-rpc-server/client";
 import { Array, Option, Record, SchemaAST, pipe } from "effect";
 import type { Schema } from "effect";
 

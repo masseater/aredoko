@@ -1,5 +1,5 @@
-import { endpointContract } from "@r_masseater/morvexa/client";
-import { csharp, generates, rust } from "@r_masseater/tarquelo";
+import { endpointContract } from "@r_masseater/local-rpc-server/client";
+import { csharp, generates, rust } from "@r_masseater/schema-bindings";
 import { Record, Schema, pipe } from "effect";
 
 import { declarations, types } from "./csharp-protocol.ts";
