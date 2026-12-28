@@ -141,12 +141,14 @@ namespace Aredoko.Protocol
     public partial class ExtractPayload
     {
         [JsonProperty("assetIds")]
+        [JsonConverter(typeof(DecodeArrayConverter))]
         public long[] AssetIds { get; set; }
     }
 
     public partial class ExtractSuccess
     {
         [JsonProperty("assets")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Assets { get; set; }
 
         [JsonProperty("missing")]
@@ -159,6 +161,7 @@ namespace Aredoko.Protocol
     public partial class FailRenderPayload
     {
         [JsonProperty("assetId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long AssetId { get; set; }
 
         [JsonProperty("reason")]
@@ -180,12 +183,14 @@ namespace Aredoko.Protocol
     public partial class GetPackagePayload
     {
         [JsonProperty("id")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long Id { get; set; }
     }
 
     public partial class GetPreviewPayload
     {
         [JsonProperty("assetId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long AssetId { get; set; }
     }
 
@@ -204,12 +209,14 @@ namespace Aredoko.Protocol
     public partial class ImportFilesSuccess
     {
         [JsonProperty("packages")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Packages { get; set; }
     }
 
     public partial class LinkBoothPayload
     {
         [JsonProperty("packageId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long PackageId { get; set; }
 
         [JsonProperty("url")]
@@ -222,12 +229,15 @@ namespace Aredoko.Protocol
         public AssetKind[] Kinds { get; set; }
 
         [JsonProperty("limit")]
+        [JsonConverter(typeof(TentacledMinMaxValueCheckConverter))]
         public long Limit { get; set; }
 
         [JsonProperty("offset")]
+        [JsonConverter(typeof(StickyMinMaxValueCheckConverter))]
         public long Offset { get; set; }
 
         [JsonProperty("packageId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long? PackageId { get; set; }
     }
 
@@ -237,6 +247,7 @@ namespace Aredoko.Protocol
         public SearchResult[] Assets { get; set; }
 
         [JsonProperty("total")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Total { get; set; }
     }
 
@@ -246,6 +257,7 @@ namespace Aredoko.Protocol
         public bool Analyzing { get; set; }
 
         [JsonProperty("assetId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long AssetId { get; set; }
 
         [JsonProperty("file")]
@@ -261,6 +273,7 @@ namespace Aredoko.Protocol
         public AssetKind Kind { get; set; }
 
         [JsonProperty("packageId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long PackageId { get; set; }
 
         [JsonProperty("packageKind")]
@@ -285,12 +298,14 @@ namespace Aredoko.Protocol
     public partial class Package
     {
         [JsonProperty("assets")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Assets { get; set; }
 
         [JsonProperty("booth")]
         public BoothItem? Booth { get; set; }
 
         [JsonProperty("id")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long Id { get; set; }
 
         [JsonProperty("kind")]
@@ -309,6 +324,7 @@ namespace Aredoko.Protocol
     public partial class BoothItem
     {
         [JsonProperty("id")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long Id { get; set; }
 
         [JsonProperty("name")]
@@ -345,6 +361,7 @@ namespace Aredoko.Protocol
     public partial class KindCount
     {
         [JsonProperty("count")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Count { get; set; }
 
         [JsonProperty("kind")]
@@ -360,6 +377,7 @@ namespace Aredoko.Protocol
     public partial class RenderJob
     {
         [JsonProperty("assetId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long AssetId { get; set; }
 
         [JsonProperty("pathname")]
@@ -375,12 +393,14 @@ namespace Aredoko.Protocol
     public partial class Source
     {
         [JsonProperty("id")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long Id { get; set; }
 
         [JsonProperty("kind")]
         public SourceKind Kind { get; set; }
 
         [JsonProperty("packages")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Packages { get; set; }
 
         [JsonProperty("path")]
@@ -420,6 +440,7 @@ namespace Aredoko.Protocol
     public partial class PutRenderPayload
     {
         [JsonProperty("assetId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long AssetId { get; set; }
 
         [JsonProperty("pngs")]
@@ -429,12 +450,14 @@ namespace Aredoko.Protocol
     public partial class ReadModelPartPayload
     {
         [JsonProperty("assetId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long AssetId { get; set; }
 
         [JsonProperty("file")]
         public string? File { get; set; }
 
         [JsonProperty("offset")]
+        [JsonConverter(typeof(StickyMinMaxValueCheckConverter))]
         public long Offset { get; set; }
     }
 
@@ -447,6 +470,7 @@ namespace Aredoko.Protocol
     public partial class ReadModelPayload
     {
         [JsonProperty("assetId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long AssetId { get; set; }
     }
 
@@ -459,6 +483,7 @@ namespace Aredoko.Protocol
         public string Name { get; set; }
 
         [JsonProperty("size")]
+        [JsonConverter(typeof(StickyMinMaxValueCheckConverter))]
         public long Size { get; set; }
     }
 
@@ -468,12 +493,14 @@ namespace Aredoko.Protocol
         public string Name { get; set; }
 
         [JsonProperty("size")]
+        [JsonConverter(typeof(StickyMinMaxValueCheckConverter))]
         public long Size { get; set; }
     }
 
     public partial class RemoveSourcePayload
     {
         [JsonProperty("id")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long Id { get; set; }
     }
 
@@ -501,6 +528,7 @@ namespace Aredoko.Protocol
     public partial class RpcRequest
     {
         [JsonProperty("id")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Id { get; set; }
 
         [JsonProperty("jsonrpc")]
@@ -528,6 +556,7 @@ namespace Aredoko.Protocol
         public RpcError? Error { get; set; }
 
         [JsonProperty("id")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long? Id { get; set; }
 
         [JsonProperty("jsonrpc")]
@@ -543,6 +572,7 @@ namespace Aredoko.Protocol
         public RpcErrorTag Tag { get; set; }
 
         [JsonProperty("code")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Code { get; set; }
 
         [JsonProperty("data")]
@@ -558,9 +588,11 @@ namespace Aredoko.Protocol
         public AssetKind[] Kinds { get; set; }
 
         [JsonProperty("limit")]
+        [JsonConverter(typeof(TentacledMinMaxValueCheckConverter))]
         public long Limit { get; set; }
 
         [JsonProperty("packageId")]
+        [JsonConverter(typeof(PurpleMinMaxValueCheckConverter))]
         public long? PackageId { get; set; }
 
         [JsonProperty("query")]
@@ -576,6 +608,7 @@ namespace Aredoko.Protocol
     public partial class ServerEndpoint
     {
         [JsonProperty("port")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Port { get; set; }
 
         [JsonProperty("token")]
@@ -585,6 +618,7 @@ namespace Aredoko.Protocol
     public partial class Status
     {
         [JsonProperty("analyzingAssetIds")]
+        [JsonConverter(typeof(DecodeArrayConverter))]
         public long[] AnalyzingAssetIds { get; set; }
 
         [JsonProperty("current")]
@@ -600,6 +634,7 @@ namespace Aredoko.Protocol
         public bool Indexing { get; set; }
 
         [JsonProperty("packages")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Packages { get; set; }
 
         [JsonProperty("step")]
@@ -612,23 +647,25 @@ namespace Aredoko.Protocol
     public partial class Progress
     {
         [JsonProperty("done")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Done { get; set; }
 
         [JsonProperty("total")]
+        [JsonConverter(typeof(FluffyMinMaxValueCheckConverter))]
         public long Total { get; set; }
     }
 
     public enum SourceKind { Folder, Project };
 
-    public enum AssetKind { Animation, Audio, Material, Model, Other, Prefab, Scene, Script, Shader, Texture };
+    public enum AssetKind { Texture, Model, Material, Prefab, Shader, Animation, Audio, Scene, Script, Other };
 
-    public enum PackageKind { Files, Project, Unitypackage };
+    public enum PackageKind { Unitypackage, Project, Files };
 
-    public enum Reason { Failed, Invalid, NotFound };
+    public enum Reason { NotFound, Invalid, Failed };
 
     public enum RequestFailedEncodedTag { RequestFailed };
 
-    public enum RpcCauseReasonTag { Die, Fail, Interrupt };
+    public enum RpcCauseReasonTag { Fail, Die, Interrupt };
 
     public enum Jsonrpc { The20 };
 
@@ -639,12 +676,12 @@ namespace Aredoko.Protocol
         public static ProtocolRoots FromJson(string json) => JsonConvert.DeserializeObject<ProtocolRoots>(json, Aredoko.Protocol.Converter.Settings);
     }
 
-    public static class Serialize
+    public static partial class Serialize
     {
         public static string ToJson(this ProtocolRoots self) => JsonConvert.SerializeObject(self, Aredoko.Protocol.Converter.Settings);
     }
 
-    internal static class Converter
+    internal static partial class Converter
     {
         public static readonly JsonSerializerSettings Settings = new JsonSerializerSettings
         {
@@ -706,6 +743,108 @@ namespace Aredoko.Protocol
         public static readonly SourceKindConverter Singleton = new SourceKindConverter();
     }
 
+    internal class DecodeArrayConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(long[]);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            reader.Read();
+            var value = new List<long>();
+            while (reader.TokenType != JsonToken.EndArray)
+            {
+                var converter = PurpleMinMaxValueCheckConverter.Singleton;
+                var arrayItem = (long)converter.ReadJson(reader, typeof(long), null, serializer);
+                value.Add(arrayItem);
+                reader.Read();
+            }
+            return value.ToArray();
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            var value = (long[])untypedValue;
+            writer.WriteStartArray();
+            foreach (var arrayItem in value)
+            {
+                var converter = PurpleMinMaxValueCheckConverter.Singleton;
+                converter.WriteJson(writer, arrayItem, serializer);
+            }
+            writer.WriteEndArray();
+            return;
+        }
+
+        public static readonly DecodeArrayConverter Singleton = new DecodeArrayConverter();
+    }
+
+    internal class PurpleMinMaxValueCheckConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(long) || t == typeof(long?);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            var value = serializer.Deserialize<long>(reader);
+            if (value <= 9007199254740991)
+            {
+                return value;
+            }
+            throw new Exception("Cannot unmarshal type long");
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            if (untypedValue == null)
+            {
+                serializer.Serialize(writer, null);
+                return;
+            }
+            var value = (long)untypedValue;
+            if (value <= 9007199254740991)
+            {
+                serializer.Serialize(writer, value);
+                return;
+            }
+            throw new Exception("Cannot marshal type long");
+        }
+
+        public static readonly PurpleMinMaxValueCheckConverter Singleton = new PurpleMinMaxValueCheckConverter();
+    }
+
+    internal class FluffyMinMaxValueCheckConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(long) || t == typeof(long?);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            var value = serializer.Deserialize<long>(reader);
+            if (value >= -9007199254740991 && value <= 9007199254740991)
+            {
+                return value;
+            }
+            throw new Exception("Cannot unmarshal type long");
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            if (untypedValue == null)
+            {
+                serializer.Serialize(writer, null);
+                return;
+            }
+            var value = (long)untypedValue;
+            if (value >= -9007199254740991 && value <= 9007199254740991)
+            {
+                serializer.Serialize(writer, value);
+                return;
+            }
+            throw new Exception("Cannot marshal type long");
+        }
+
+        public static readonly FluffyMinMaxValueCheckConverter Singleton = new FluffyMinMaxValueCheckConverter();
+    }
+
     internal class AssetKindConverter : JsonConverter
     {
         public override bool CanConvert(Type t) => t == typeof(AssetKind) || t == typeof(AssetKind?);
@@ -716,26 +855,26 @@ namespace Aredoko.Protocol
             var value = serializer.Deserialize<string>(reader);
             switch (value)
             {
+                case "texture":
+                    return AssetKind.Texture;
+                case "model":
+                    return AssetKind.Model;
+                case "material":
+                    return AssetKind.Material;
+                case "prefab":
+                    return AssetKind.Prefab;
+                case "shader":
+                    return AssetKind.Shader;
                 case "animation":
                     return AssetKind.Animation;
                 case "audio":
                     return AssetKind.Audio;
-                case "material":
-                    return AssetKind.Material;
-                case "model":
-                    return AssetKind.Model;
-                case "other":
-                    return AssetKind.Other;
-                case "prefab":
-                    return AssetKind.Prefab;
                 case "scene":
                     return AssetKind.Scene;
                 case "script":
                     return AssetKind.Script;
-                case "shader":
-                    return AssetKind.Shader;
-                case "texture":
-                    return AssetKind.Texture;
+                case "other":
+                    return AssetKind.Other;
             }
             throw new Exception("Cannot unmarshal type AssetKind");
         }
@@ -750,23 +889,26 @@ namespace Aredoko.Protocol
             var value = (AssetKind)untypedValue;
             switch (value)
             {
+                case AssetKind.Texture:
+                    serializer.Serialize(writer, "texture");
+                    return;
+                case AssetKind.Model:
+                    serializer.Serialize(writer, "model");
+                    return;
+                case AssetKind.Material:
+                    serializer.Serialize(writer, "material");
+                    return;
+                case AssetKind.Prefab:
+                    serializer.Serialize(writer, "prefab");
+                    return;
+                case AssetKind.Shader:
+                    serializer.Serialize(writer, "shader");
+                    return;
                 case AssetKind.Animation:
                     serializer.Serialize(writer, "animation");
                     return;
                 case AssetKind.Audio:
                     serializer.Serialize(writer, "audio");
-                    return;
-                case AssetKind.Material:
-                    serializer.Serialize(writer, "material");
-                    return;
-                case AssetKind.Model:
-                    serializer.Serialize(writer, "model");
-                    return;
-                case AssetKind.Other:
-                    serializer.Serialize(writer, "other");
-                    return;
-                case AssetKind.Prefab:
-                    serializer.Serialize(writer, "prefab");
                     return;
                 case AssetKind.Scene:
                     serializer.Serialize(writer, "scene");
@@ -774,17 +916,82 @@ namespace Aredoko.Protocol
                 case AssetKind.Script:
                     serializer.Serialize(writer, "script");
                     return;
-                case AssetKind.Shader:
-                    serializer.Serialize(writer, "shader");
-                    return;
-                case AssetKind.Texture:
-                    serializer.Serialize(writer, "texture");
+                case AssetKind.Other:
+                    serializer.Serialize(writer, "other");
                     return;
             }
             throw new Exception("Cannot marshal type AssetKind");
         }
 
         public static readonly AssetKindConverter Singleton = new AssetKindConverter();
+    }
+
+    internal class TentacledMinMaxValueCheckConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(long) || t == typeof(long?);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            var value = serializer.Deserialize<long>(reader);
+            if (value >= 1 && value <= 200)
+            {
+                return value;
+            }
+            throw new Exception("Cannot unmarshal type long");
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            if (untypedValue == null)
+            {
+                serializer.Serialize(writer, null);
+                return;
+            }
+            var value = (long)untypedValue;
+            if (value >= 1 && value <= 200)
+            {
+                serializer.Serialize(writer, value);
+                return;
+            }
+            throw new Exception("Cannot marshal type long");
+        }
+
+        public static readonly TentacledMinMaxValueCheckConverter Singleton = new TentacledMinMaxValueCheckConverter();
+    }
+
+    internal class StickyMinMaxValueCheckConverter : JsonConverter
+    {
+        public override bool CanConvert(Type t) => t == typeof(long) || t == typeof(long?);
+
+        public override object ReadJson(JsonReader reader, Type t, object existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null) return null;
+            var value = serializer.Deserialize<long>(reader);
+            if (value >= 0 && value <= 9007199254740991)
+            {
+                return value;
+            }
+            throw new Exception("Cannot unmarshal type long");
+        }
+
+        public override void WriteJson(JsonWriter writer, object untypedValue, JsonSerializer serializer)
+        {
+            if (untypedValue == null)
+            {
+                serializer.Serialize(writer, null);
+                return;
+            }
+            var value = (long)untypedValue;
+            if (value >= 0 && value <= 9007199254740991)
+            {
+                serializer.Serialize(writer, value);
+                return;
+            }
+            throw new Exception("Cannot marshal type long");
+        }
+
+        public static readonly StickyMinMaxValueCheckConverter Singleton = new StickyMinMaxValueCheckConverter();
     }
 
     internal class PackageKindConverter : JsonConverter
@@ -797,12 +1004,12 @@ namespace Aredoko.Protocol
             var value = serializer.Deserialize<string>(reader);
             switch (value)
             {
-                case "files":
-                    return PackageKind.Files;
-                case "project":
-                    return PackageKind.Project;
                 case "unitypackage":
                     return PackageKind.Unitypackage;
+                case "project":
+                    return PackageKind.Project;
+                case "files":
+                    return PackageKind.Files;
             }
             throw new Exception("Cannot unmarshal type PackageKind");
         }
@@ -817,14 +1024,14 @@ namespace Aredoko.Protocol
             var value = (PackageKind)untypedValue;
             switch (value)
             {
-                case PackageKind.Files:
-                    serializer.Serialize(writer, "files");
+                case PackageKind.Unitypackage:
+                    serializer.Serialize(writer, "unitypackage");
                     return;
                 case PackageKind.Project:
                     serializer.Serialize(writer, "project");
                     return;
-                case PackageKind.Unitypackage:
-                    serializer.Serialize(writer, "unitypackage");
+                case PackageKind.Files:
+                    serializer.Serialize(writer, "files");
                     return;
             }
             throw new Exception("Cannot marshal type PackageKind");
@@ -877,12 +1084,12 @@ namespace Aredoko.Protocol
             var value = serializer.Deserialize<string>(reader);
             switch (value)
             {
-                case "Failed":
-                    return Reason.Failed;
-                case "Invalid":
-                    return Reason.Invalid;
                 case "NotFound":
                     return Reason.NotFound;
+                case "Invalid":
+                    return Reason.Invalid;
+                case "Failed":
+                    return Reason.Failed;
             }
             throw new Exception("Cannot unmarshal type Reason");
         }
@@ -897,14 +1104,14 @@ namespace Aredoko.Protocol
             var value = (Reason)untypedValue;
             switch (value)
             {
-                case Reason.Failed:
-                    serializer.Serialize(writer, "Failed");
+                case Reason.NotFound:
+                    serializer.Serialize(writer, "NotFound");
                     return;
                 case Reason.Invalid:
                     serializer.Serialize(writer, "Invalid");
                     return;
-                case Reason.NotFound:
-                    serializer.Serialize(writer, "NotFound");
+                case Reason.Failed:
+                    serializer.Serialize(writer, "Failed");
                     return;
             }
             throw new Exception("Cannot marshal type Reason");
@@ -923,10 +1130,10 @@ namespace Aredoko.Protocol
             var value = serializer.Deserialize<string>(reader);
             switch (value)
             {
-                case "Die":
-                    return RpcCauseReasonTag.Die;
                 case "Fail":
                     return RpcCauseReasonTag.Fail;
+                case "Die":
+                    return RpcCauseReasonTag.Die;
                 case "Interrupt":
                     return RpcCauseReasonTag.Interrupt;
             }
@@ -943,11 +1150,11 @@ namespace Aredoko.Protocol
             var value = (RpcCauseReasonTag)untypedValue;
             switch (value)
             {
-                case RpcCauseReasonTag.Die:
-                    serializer.Serialize(writer, "Die");
-                    return;
                 case RpcCauseReasonTag.Fail:
                     serializer.Serialize(writer, "Fail");
+                    return;
+                case RpcCauseReasonTag.Die:
+                    serializer.Serialize(writer, "Die");
                     return;
                 case RpcCauseReasonTag.Interrupt:
                     serializer.Serialize(writer, "Interrupt");
