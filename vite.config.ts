@@ -49,7 +49,7 @@ export default defineConfig({
       skills: ["systematic-debugging", "verification-before-completion"],
     },
     "shadcn-ui/ui": {
-      commit: "7d685c2bd1f478c9227ccf762c5724d98d15bbcd",
+      commit: "42c55c5e1be513ae0229df1a328816b6bd116e62",
       root: "skills",
       skills: ["shadcn"],
     },
