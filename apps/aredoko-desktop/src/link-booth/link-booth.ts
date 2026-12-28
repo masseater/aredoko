@@ -1,14 +1,21 @@
-import { useMutation } from "@tanstack/react-query";
-import type { UseMutationResult } from "@tanstack/react-query";
-import type { packageSchema } from "aredoko-protocol";
+import { Effect, Schema } from "effect";
+import { Command } from "effect/ui";
 
-import { linkBooth, useRefreshLibrary } from "#/api/index.ts";
+import { ServerError, libraryQueries, linkBooth, withServer } from "#/api/index.ts";
 
-export const useLinkBooth = (): UseMutationResult<
-  ReturnType<typeof packageSchema>["Type"],
-  Error,
-  Readonly<{ packageId: number; url: string }>
-> => {
-  const refresh = useRefreshLibrary();
-  return useMutation({ mutationFn: linkBooth, onSuccess: refresh });
-};
+/** @stability experimental */
+export class LinkBooth extends Command.Service<LinkBooth>()("aredoko/LinkBooth", {
+  args: { packageId: Schema.Int, url: Schema.String },
+  error: ServerError,
+  invalidates: libraryQueries,
+}) {}
+
+/**
+ * @hime5 aredoko-desktop.link-booth.linking-booth
+ * @stability experimental
+ */
+export const linkingBooth = LinkBooth.toLayer(
+  withServer((link: Readonly<{ packageId: number; url: string }>) =>
+    linkBooth(link).pipe(Effect.asVoid, Effect.uninterruptible),
+  ),
+);

@@ -8,9 +8,7 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@effect/atom-react": "catalog:stack",
     "@effect/opentelemetry": "catalog:",
-    "@fontsource-variable/roboto-flex": "catalog:",
     "@opentelemetry/browser-instrumentation": "catalog:",
     "@opentelemetry/browser-sdk": "catalog:",
     "@opentelemetry/exporter-logs-otlp-http": "catalog:",
@@ -19,41 +17,28 @@
     "@opentelemetry/sdk-trace": "catalog:",
     "@pixiv/three-vrm": "catalog:",
     "@r_masseater/desktop-shell": "catalog:",
-    "@r_masseater/react-ui": "catalog:",
+    "@r_masseater/dorvelin": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
-    "@tanstack/react-query": "catalog:stack",
     "@tauri-apps/api": "catalog:",
     "@tauri-apps/plugin-autostart": "catalog:",
     "@tauri-apps/plugin-dialog": "catalog:",
     "@tauri-apps/plugin-opener": "catalog:",
     "aredoko-protocol": "workspace:*",
-    "class-variance-authority": "catalog:",
-    "clsx": "catalog:",
-    "dejavu-fonts-ttf": "catalog:",
     "effect": "catalog:stack",
-    "lucide-react": "catalog:",
-    "radix-ui": "catalog:stack",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "scheduler": "catalog:",
-    "tailwind-merge": "catalog:",
-    "tailwindcss": "catalog:stack",
-    "three": "catalog:",
-    "tw-animate-css": "catalog:"
+    "lucide": "catalog:",
+    "three": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
     "@r_masseater/msch": "catalog:",
-    "@tailwindcss/vite": "catalog:",
     "@tauri-apps/cli": "catalog:",
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
     "@types/three": "catalog:",
-    "@vitejs/plugin-react": "catalog:",
     "@vitest/browser-playwright": "catalog:",
+    "dejavu-fonts-ttf": "catalog:",
     "playwright": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",
-    "vite-plus": "catalog:stack"
+    "vite-plus": "catalog:stack",
+    "vitest": "catalog:"
   }
 }

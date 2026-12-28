@@ -5,7 +5,6 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "moduleDetection": "force",
-    "jsx": "react-jsx",
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
@@ -30,7 +29,6 @@
         "diagnostics": false,
         "allowedExperimentalApis": [],
         "allowedUnstableApis": [
-          "@effect/atom-react",
           "@effect/opentelemetry",
           "@effect/platform-node",
           "@effect/platform-node-shared",

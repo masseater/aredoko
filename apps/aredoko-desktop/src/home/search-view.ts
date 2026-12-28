@@ -1,8 +1,7 @@
 import type { searchResultSchema } from "aredoko-protocol";
 import { Array, Option, pipe } from "effect";
-import type { ComponentProps } from "react";
 
-import type { Notice } from "#/ui/index.ts";
+import type { Tone } from "#/ui/index.ts";
 
 export type Results = readonly ReturnType<typeof searchResultSchema>["Type"][];
 
@@ -15,7 +14,7 @@ export type SearchView =
   | Readonly<{
       status: "message";
       text: string;
-      tone: NonNullable<ComponentProps<typeof Notice>["tone"]>;
+      tone: Tone;
     }>
   | Readonly<{ status: "results"; matches: Results; others: Results }>;
 

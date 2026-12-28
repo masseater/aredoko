@@ -10,7 +10,7 @@ import type {
   sourceKindSchema,
   statusSchema,
 } from "aredoko-protocol";
-import { Array, Duration, Effect, Layer, ManagedRuntime, Option, Schema, pipe } from "effect";
+import { Array, Duration, Effect, Layer, Option, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
 
 import { ServerError } from "./server-error.ts";
@@ -29,6 +29,8 @@ const UNREACHABLE = "接続できません";
 
 const unreachable = (): ServerError => ServerError.make({ message: UNREACHABLE });
 
+type Answer<Value> = Effect.Effect<Value, ServerError, AredokoClient>;
+
 const readEndpoint = Effect.fn(
   function* readEndpoint(name: string) {
     const httpClient = yield* HttpClient.HttpClient;
@@ -44,26 +46,11 @@ const readEndpoint = Effect.fn(
   Effect.provideService(HttpClient.TracerPropagationEnabled, false),
 );
 
-/** @hime5 aredoko-desktop.aredoko.runtime */
-const runtime = ManagedRuntime.make(
-  Layer.mergeAll(aredokoClientLayer(readEndpoint), layerGlobal).pipe(
-    Layer.provide(FetchHttpClient.layer),
-  ),
-);
-
-const run = <Value>(
-  duration: Duration.Duration,
-  request: Effect.Effect<Value, { readonly message: string }, AredokoClient>,
-): Promise<Value> =>
-  runtime.runPromise(
-    request.pipe(
-      Effect.timeoutOrElse({
-        duration,
-        orElse: () => Effect.fail({ message: UNREACHABLE }),
-      }),
-      Effect.mapError(({ message }) => ServerError.make({ message })),
-    ),
-  );
+/** @hime5 aredoko-desktop.aredoko.server */
+export const server: Layer.Layer<AredokoClient> = Layer.mergeAll(
+  aredokoClientLayer(readEndpoint),
+  layerGlobal,
+).pipe(Layer.provide(FetchHttpClient.layer));
 
 const callWithin =
   (duration: Duration.Duration) =>
@@ -71,64 +58,68 @@ const callWithin =
     request: (
       client: typeof AredokoClient.Service,
     ) => Effect.Effect<Value, { readonly message: string }>,
-  ): Promise<Value> =>
-    run(duration, AredokoClient.pipe(Effect.flatMap(request)));
+  ): Answer<Value> =>
+    AredokoClient.pipe(
+      Effect.flatMap(request),
+      Effect.timeoutOrElse({ duration, orElse: () => Effect.fail(unreachable()) }),
+      Effect.mapError(({ message }) => ServerError.make({ message })),
+    );
 
 const call = callWithin(REQUEST_TIMEOUT);
 const callLong = callWithin(LONG_REQUEST_TIMEOUT);
 
-export const getStatus = (): Promise<ReturnType<typeof statusSchema>["Type"]> =>
-  call(({ GetStatus: getStatusRpc }) =>
+export const getStatus: Answer<ReturnType<typeof statusSchema>["Type"]> = call(
+  ({ GetStatus: getStatusRpc }) =>
     getStatusRpc().pipe(
       Effect.timeoutOrElse({
         duration: STATUS_TIMEOUT,
-        orElse: () => Effect.fail({ message: UNREACHABLE }),
+        orElse: () => Effect.fail(unreachable()),
       }),
     ),
-  );
+);
 
-export const listSources = (): Promise<readonly ReturnType<typeof sourceSchema>["Type"][]> =>
-  call(({ ListSources: listSourcesRpc }) => Effect.map(listSourcesRpc(), ({ sources }) => sources));
+export const listSources: Answer<readonly ReturnType<typeof sourceSchema>["Type"][]> = call(
+  ({ ListSources: listSourcesRpc }) => Effect.map(listSourcesRpc(), ({ sources }) => sources),
+);
 
 export const addSource = (source: {
   readonly path: string;
   readonly kind: ReturnType<typeof sourceKindSchema>["Type"];
-}): Promise<ReturnType<typeof sourceSchema>["Type"]> =>
+}): Answer<ReturnType<typeof sourceSchema>["Type"]> =>
   call(({ AddSource: addSourceRpc }) => addSourceRpc(source));
 
-export const removeSource = (id: number): Promise<void> =>
+export const removeSource = (id: number): Answer<void> =>
   call(({ RemoveSource: removeSourceRpc }) => removeSourceRpc({ id }));
 
 /** @hime5 aredoko-desktop.aredoko.library-info */
-export interface LibraryInfo {
-  readonly path: string;
-  readonly assetStore: Option.Option<string>;
-  readonly blm: Option.Option<string>;
-}
+export const LibraryInfoSchema = Schema.Struct({
+  path: Schema.String,
+  assetStore: Schema.Option(Schema.String),
+  blm: Schema.Option(Schema.String),
+});
 
-export const getLibrary = (): Promise<LibraryInfo> =>
-  call(({ GetLibrary: getLibraryRpc }) =>
+export const getLibrary: Answer<typeof LibraryInfoSchema.Type> = call(
+  ({ GetLibrary: getLibraryRpc }) =>
     Effect.map(getLibraryRpc(), ({ path, assetStore, blm }) => ({
       path,
       assetStore: Option.fromNullOr(assetStore),
       blm: Option.fromNullOr(blm),
     })),
-  );
+);
 
-export const importFiles = (paths: readonly string[]): Promise<number> =>
+export const importFiles = (paths: readonly string[]): Answer<number> =>
   callLong(({ ImportFiles: importFilesRpc }) =>
     Effect.map(importFilesRpc({ paths }), ({ packages }) => packages),
   );
 
-export const listPackages = (): Promise<readonly ReturnType<typeof packageSchema>["Type"][]> =>
-  call(({ ListPackages: listPackagesRpc }) =>
-    Effect.map(listPackagesRpc(), ({ packages }) => packages),
-  );
+export const listPackages: Answer<readonly ReturnType<typeof packageSchema>["Type"][]> = call(
+  ({ ListPackages: listPackagesRpc }) => Effect.map(listPackagesRpc(), ({ packages }) => packages),
+);
 
 export const linkBooth = (link: {
   readonly packageId: number;
   readonly url: string;
-}): Promise<ReturnType<typeof packageSchema>["Type"]> =>
+}): Answer<ReturnType<typeof packageSchema>["Type"]> =>
   call(({ LinkBooth: linkBoothRpc }) => linkBoothRpc(link));
 
 export const search = (query: {
@@ -136,7 +127,7 @@ export const search = (query: {
   readonly kinds: readonly ReturnType<typeof assetKindSchema>["Type"][];
   readonly limit: number;
   readonly packageId: number | null;
-}): Promise<readonly ReturnType<typeof searchResultSchema>["Type"][]> =>
+}): Answer<readonly ReturnType<typeof searchResultSchema>["Type"][]> =>
   call(({ Search: searchRpc }) => Effect.map(searchRpc(query), ({ results }) => results));
 
 export const listAssets = (query: {
@@ -144,18 +135,16 @@ export const listAssets = (query: {
   readonly kinds: readonly ReturnType<typeof assetKindSchema>["Type"][];
   readonly offset: number;
   readonly limit: number;
-}): Promise<
+}): Answer<
   Readonly<{ assets: readonly ReturnType<typeof searchResultSchema>["Type"][]; total: number }>
 > => call(({ ListAssets: listAssetsRpc }) => listAssetsRpc(query));
 
 export const extract = (
   assetIds: readonly number[],
-): Promise<Readonly<{ path: string; assets: number }>> =>
+): Answer<Readonly<{ path: string; assets: number }>> =>
   callLong(({ Extract: extractRpc }) => extractRpc({ assetIds }));
 
-export const listRenderJobs = (): Promise<
-  readonly Readonly<{ assetId: number; pathname: string }>[]
-> =>
+export const listRenderJobs: Answer<readonly Readonly<{ assetId: number; pathname: string }>[]> =
   call(({ ListRenderJobs: listRenderJobsRpc }) =>
     Effect.map(listRenderJobsRpc(), ({ jobs }) => jobs),
   );
@@ -213,7 +202,7 @@ const readWhole = <Failure>(
 
 export const readModel = (
   assetId: number,
-): Promise<
+): Answer<
   Readonly<{
     name: string;
     model: Uint8Array;
@@ -239,16 +228,16 @@ export const readModel = (
 export const putRender = (rendered: {
   readonly assetId: number;
   readonly pngs: readonly Uint8Array[];
-}): Promise<void> => call(({ PutRender: putRenderRpc }) => putRenderRpc(rendered));
+}): Answer<void> => call(({ PutRender: putRenderRpc }) => putRenderRpc(rendered));
 
 export const failRender = (failure: {
   readonly assetId: number;
   readonly reason: string;
-}): Promise<void> => call(({ FailRender: failRenderRpc }) => failRenderRpc(failure));
+}): Answer<void> => call(({ FailRender: failRenderRpc }) => failRenderRpc(failure));
 
 const encodeBase64 = Schema.encodeEffect(Schema.Uint8ArrayFromBase64);
 
-export const getPreview = (assetId: number): Promise<string> =>
+export const getPreview = (assetId: number): Answer<string> =>
   call(({ GetPreview: getPreviewRpc }) =>
     getPreviewRpc({ assetId }).pipe(
       Effect.flatMap(({ png }) => encodeBase64(png)),

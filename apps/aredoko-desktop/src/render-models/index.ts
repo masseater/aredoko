@@ -1,1 +1,1 @@
-export { useModelRendering } from "./use-model-rendering.ts";
+export { renderingModels } from "./render-loop.ts";

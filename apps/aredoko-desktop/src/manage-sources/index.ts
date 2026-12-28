@@ -1,6 +1,13 @@
-export { AddKnownFolderButton } from "./add-known-folder-button.tsx";
-export { AddFolderButton } from "./add-folder-button.tsx";
-export { ImportResult } from "./import-result.tsx";
-export { PickFilesButton } from "./pick-files-button.tsx";
-export { SourceList } from "./source-list.tsx";
-export { DropZone } from "./drop-zone.tsx";
+/** @stability experimental */
+export { AddFolders } from "./add-folders.ts";
+export { droppedFiles } from "./dropped-files.ts";
+/** @stability experimental */
+export { ImportResult } from "./import-result.ts";
+/** @stability experimental */
+export { Imports, ImportsMessage } from "./imports.ts";
+/** @stability experimental */
+export { managingSources } from "./loading.ts";
+/** @stability experimental */
+export { PickFilesButton } from "./pick-files-button.ts";
+/** @stability experimental */
+export { SourceList } from "./source-list.ts";

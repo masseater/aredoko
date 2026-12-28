@@ -1,1 +1,2 @@
-export { SearchForm } from "./search-form.tsx";
+/** @stability experimental */
+export { SearchForm } from "./search-form.ts";
