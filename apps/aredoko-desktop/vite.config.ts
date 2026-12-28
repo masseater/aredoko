@@ -4,13 +4,16 @@ import {
   tauriAppTasks,
   tauriCargoTest,
 } from "@r_masseater/desktop-shell/vite";
+import { browserTest } from "@r_masseater/msch/browser-test";
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { lapse } from "@r_masseater/workers-otel/lapse";
-import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 /** @hime5 aredoko-desktop.vite-config.app */
-const app = tauriAppConfig({ devPort: 1420, viewport: Option.none() });
+const app = mergeConfig(
+  tauriAppConfig({ devPort: 1420 }),
+  browserTest({ width: 1200, height: 800 }),
+);
 
 /** @hime5 aredoko-desktop.vite-config.crate */
 const crate = {
@@ -26,10 +29,7 @@ export default defineConfig({
       },
     },
   },
-  ...mergeConfig(app, {
-    plugins: [lapse()],
-    test: { server: { deps: { inline: ["@effect/vitest"] } } },
-  }),
+  ...mergeConfig(app, { plugins: [lapse()] }),
   run: {
     tasks: {
       ...tauriAppTasks(),

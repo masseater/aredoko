@@ -1,1 +1,2 @@
-export { PackageScope } from "./package-scope.tsx";
+/** @stability experimental */
+export { PackageScope } from "./package-scope.ts";

@@ -1,2 +1,4 @@
-export { useAnalysis, useFollowAnalysis } from "./follow-analysis.ts";
-export { IndexingProgress } from "./indexing-progress.tsx";
+/** @stability experimental */
+export { IndexingProgress } from "./indexing-progress.ts";
+/** @stability experimental */
+export { Scanned, analysisOf } from "./scanned.ts";

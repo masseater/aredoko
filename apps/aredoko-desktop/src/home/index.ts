@@ -1,1 +1,2 @@
-export { HomePage } from "./home-page.tsx";
+/** @stability experimental */
+export { HomePage } from "./home-page.ts";

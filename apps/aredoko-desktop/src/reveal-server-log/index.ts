@@ -1,1 +1,2 @@
-export { RevealLogButton } from "./reveal-log-button.tsx";
+/** @stability experimental */
+export { RevealLogButton } from "./reveal-log-button.ts";

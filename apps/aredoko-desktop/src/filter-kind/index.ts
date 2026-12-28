@@ -1,1 +1,2 @@
-export { KindChips } from "./kind-chips.tsx";
+/** @stability experimental */
+export { KindChips } from "./kind-chips.ts";

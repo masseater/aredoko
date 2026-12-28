@@ -1,21 +1,27 @@
-import { useAtomSet, useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
-
-/** @hime5 aredoko-desktop.booth-draft.draft */
-export type Draft = Readonly<{ packageId: number; url: string }>;
+import { Schema } from "effect";
+import { Component, UiSchema } from "effect/ui";
 
 /** @hime5 aredoko-desktop.booth-draft.no-package */
 const NO_PACKAGE = 0;
 
-/** @hime5 aredoko-desktop.booth-draft.draft-atom */
-const draftAtom = Atom.make<Draft>({ packageId: NO_PACKAGE, url: "" });
+/**
+ * @hime5 aredoko-desktop.booth-draft.message
+ * @stability experimental
+ */
+export const BoothDraftMessage = UiSchema.TaggedEnum({
+  EditedUrl: { packageId: Schema.Int, url: Schema.String },
+});
 
-export const useBoothDraft = (packageId: number): string => {
-  const draft = useAtomValue(draftAtom);
-  if (draft.packageId === packageId) {
-    return draft.url;
-  }
-  return "";
-};
-
-export const useSetBoothDraft = (): ((draft: Draft) => void) => useAtomSet(draftAtom);
+/**
+ * @hime5 aredoko-desktop.booth-draft.booth-draft
+ * @stability experimental
+ */
+export const BoothDraft = Component.define({
+  name: "BoothDraft",
+  model: Schema.Struct({ packageId: Schema.Int, url: Schema.String }),
+  message: BoothDraftMessage,
+  shares: { value: ({ model }) => model, receives: ["EditedUrl"] },
+}).make({
+  init: () => ({ packageId: NO_PACKAGE, url: "" }),
+  update: { EditedUrl: (step, { packageId, url }) => step.evolve({ packageId, url }) },
+});
