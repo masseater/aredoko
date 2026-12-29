@@ -1,6 +1,6 @@
 # aredoko
 
-aredoko は、Unity エディタの中でアセットを見た目の言葉で探す検索である。
+aredoko は Unity エディタの中でアセットを見た目の言葉で探す検索である。
 
 ## License
 

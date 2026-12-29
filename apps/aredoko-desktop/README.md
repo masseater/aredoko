@@ -1,14 +1,13 @@
 # aredoko
 
 「あれどこだっけ」を見た目の言葉で探せる Unity エディタ拡張である。
-プロジェクトや unitypackage に入っているモデル・テクスチャ・マテリアルを、「白いフリルのスカート」「古びた木の机」のような日本語で検索できる。
-アセットと検索語は PC の外へ送らない。
+プロジェクトや unitypackage に入っているモデル・テクスチャ・マテリアルを、「白いフリルのスカート」「古びた木の机」のような日本語で検索でき、アセットと検索語は PC の外へ送らない。
 
-動作環境は、VRChat Creator Companion が入れる Unity 2022.3.22f1 と、Windows 10・11 の 64 ビット版である。
+動作環境は VRChat Creator Companion が入れる Unity 2022.3.22f1 と、Windows 10・11 の 64 ビット版である。
 
 ## 導入
 
-aredoko は、検索を受け持つ管理アプリと、Unity のエディタ拡張の 2 つでできている。
+aredoko は検索を受け持つ管理アプリと、Unity のエディタ拡張の 2 つでできている。
 
 1. [Releases](https://github.com/masseater/aredoko/releases) の `aredoko_x.y.z_x64-setup.exe` を実行する。管理アプリは起動するとタスクトレイに常駐する。
 2. Unity の Window → Package Manager を開き、左上の「+」の「Add package from git URL...」に次の URL を入れる。
