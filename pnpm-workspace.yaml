@@ -24,11 +24,11 @@ catalog:
   "@opentelemetry/exporter-logs-otlp-http": 0.303.0
   "@opentelemetry/browser-sdk": 0.11.0
   "@opentelemetry/browser-instrumentation": 0.15.0
-  quicktype-core: 26.1.0
+  quicktype-core: 27.0.0
   sqlite-vec: 0.1.9
   sharp: 0.35.6
   fzstd: 0.1.1
-  "@zip.js/zip.js": 2.28.2
+  "@zip.js/zip.js": 2.29.0
   "@effect/sql-sqlite-node": 4.2.2
   "@types/three": 0.188.0
   three: 0.188.0
